@@ -1,10 +1,16 @@
 <footer class="site-footer">
   <div class="wrap">
     <p class="footer-meta">© {{ site.time | date: '%Y' }} {{ site.author }}　·　用 Jekyll 手写，托管在 GitHub Pages　·　构建 {{ site.time | date: '%m-%d %H:%M' }}</p>
-    {%- if site.widgets.live2d %}
+    {%- assign f_home = false -%}
+    {%- if page.layout == 'home' or page.layout == 'home-sidebar' or page.layout == 'home-list' or page.url == '/' -%}
+      {%- assign f_home = true -%}
+    {%- endif -%}
+    {%- if site.widgets.live2d -%}
+      {%- if f_home or page.url == '/timeline/' %}
     <p class="footer-note">
       Live2D 素材：本内容使用了 Live2D Inc. 拥有著作权的示例素材（shizuku），并按 Live2D Inc. 规定的条款条件使用。本内容本身由作者自行创作。
     </p>
+      {%- endif %}
     {%- endif %}
   </div>
 </footer>
