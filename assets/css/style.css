@@ -411,3 +411,84 @@ details[open] .tl-toggle::before{background:var(--sky)}
   .article-rail{position:static; flex-direction:row; flex-wrap:wrap}
   .article-rail .card{flex:1 1 260px}
 }
+
+/* ── 毛玻璃：卡片半透明 + 背景光晕 ──────────────────── */
+:root{
+  --panel:rgba(255,255,255,.72);
+  --panel-strong:rgba(255,255,255,.84);
+}
+/* 背景只放几处很淡的光晕，不是整屏渐变 */
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(58% 42% at 10% -6%, rgba(146,205,240,.50), transparent 72%),
+    radial-gradient(46% 38% at 94% 6%, rgba(178,222,247,.46), transparent 74%),
+    radial-gradient(44% 40% at 78% 96%, rgba(158,212,244,.38), transparent 72%);
+}
+.card,
+.stat{
+  background:var(--panel);
+  -webkit-backdrop-filter:blur(12px) saturate(1.15);
+  backdrop-filter:blur(12px) saturate(1.15);
+  border-color:rgba(206,224,240,.9);
+}
+.stat{background:var(--panel-strong)}
+.side{
+  background:rgba(255,255,255,.8);
+  -webkit-backdrop-filter:blur(14px) saturate(1.1);
+  backdrop-filter:blur(14px) saturate(1.1);
+  border-right-color:rgba(206,224,240,.85);
+}
+/* 行悬停也改成半透明，不然会在玻璃卡上留一块实色 */
+.post-row:hover,
+.archive-item:hover,
+.old-list a:hover,
+details.tl-entry > summary:hover{background:rgba(240,248,255,.72)}
+.toc a:hover{background:rgba(240,248,255,.7)}
+.side-nav a:hover{background:rgba(240,248,255,.72)}
+.side-nav a.is-active{background:rgba(226,241,253,.9)}
+
+/* 不支持毛玻璃的浏览器退回不透明，保证可读 */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .card,.stat{background:#fff}
+  .side{background:#fff}
+}
+
+/* ── 毛玻璃 v2：背景有存在感，卡片才透得出来 ────────── */
+:root{
+  --bg:#e6f0f9;
+  --panel:rgba(255,255,255,.62);
+  --panel-strong:rgba(255,255,255,.74);
+}
+html{background:var(--bg)}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(52% 40% at 6% -4%, rgba(108,180,228,.55), transparent 70%),
+    radial-gradient(44% 36% at 96% 4%, rgba(126,197,235,.52), transparent 72%),
+    radial-gradient(46% 42% at 84% 88%, rgba(120,190,230,.42), transparent 70%),
+    radial-gradient(40% 34% at 22% 82%, rgba(150,205,238,.34), transparent 72%);
+}
+.card,
+.stat{
+  background:var(--panel);
+  border-color:rgba(255,255,255,.72);
+  -webkit-backdrop-filter:blur(14px) saturate(1.25);
+  backdrop-filter:blur(14px) saturate(1.25);
+  box-shadow:0 1px 2px rgba(16,52,86,.05), inset 0 1px 0 rgba(255,255,255,.7);
+}
+.stat{background:var(--panel-strong)}
+.side{
+  background:rgba(255,255,255,.7);
+  border-right:1px solid rgba(255,255,255,.75);
+  -webkit-backdrop-filter:blur(16px) saturate(1.2);
+  backdrop-filter:blur(16px) saturate(1.2);
+}
+
+/* ── 背景：波点 20px（选定方案 C） ─────────────────── */
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background-color:var(--bg);
+  background-image:radial-gradient(rgba(104,162,208,.32) 1.3px, transparent 1.3px);
+  background-size:20px 20px;
+}
