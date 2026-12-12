@@ -1,0 +1,78 @@
+---
+layout: sidebar
+---
+<section class="card tl-head-card">
+<div class="tl-head">
+  <h1 class="page-title">时间线</h1>
+  <p class="lede">{{ page.description }}</p>
+
+  <div class="tl-filters" role="group" aria-label="按年份筛选">
+    <button class="chip is-on" data-year="all">全部</button>
+    {%- for group in site.data.timeline %}
+    <button class="chip" data-year="{{ group.year }}">{{ group.year }}</button>
+    {%- endfor %}
+    <span class="tl-total">
+      {%- assign total = 0 -%}
+      {%- for group in site.data.timeline -%}{%- assign total = total | plus: group.items.size -%}{%- endfor -%}
+      共 {{ total }} 条
+    </span>
+  </div>
+</div>
+</section>
+
+<div class="tl-groups">
+{%- for group in site.data.timeline %}
+<section class="tl-group card" data-year="{{ group.year }}">
+  <div class="tl-year-row">
+    <span class="tl-year">{{ group.year }}</span>
+    {%- if group.note %}<span class="tl-year-note">{{ group.note }}</span>{% endif %}
+  </div>
+
+  <ol class="tl-list">
+    {%- for item in group.items %}
+    <li class="tl-item">
+      <details class="tl-entry">
+        <summary>
+          <span class="tl-sum-main">
+            <span class="tl-meta">
+              <span class="tl-date">{{ item.date }}</span>
+              {%- if item.kind %}<span class="tl-kind" data-kind="{{ item.kind }}">{{ item.kind }}</span>{% endif %}
+            </span>
+            <span class="tl-title">{{ item.title }}</span>
+          </span>
+          <span class="tl-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="tl-body">
+          {%- if item.summary %}<p class="tl-summary">{{ item.summary }}</p>{% endif %}
+          {{ item.more | markdownify }}
+          {%- if item.href or item.ext %}
+          <p class="tl-links">
+            {%- if item.href %}<a href="{{ item.href | relative_url }}">读全文 →</a>{% endif %}
+            {%- if item.ext %}<a href="{{ item.ext }}" target="_blank" rel="noopener">原文 ↗</a>{% endif %}
+          </p>
+          {%- endif %}
+        </div>
+      </details>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+{%- endfor %}
+</div>
+
+<script>
+(function () {
+  var chips = document.querySelectorAll('.tl-filters .chip');
+  var groups = document.querySelectorAll('.tl-group');
+  chips.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      chips.forEach(function (b) { b.classList.toggle('is-on', b === btn); });
+      var y = btn.getAttribute('data-year');
+      groups.forEach(function (g) {
+        var show = (y === 'all') || (g.getAttribute('data-year') === y);
+        g.style.display = show ? '' : 'none';
+      });
+    });
+  });
+})();
+</script>

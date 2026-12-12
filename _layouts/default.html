@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'zh-CN' }}">
+<head>
+{% include head.html %}
+</head>
+<body class="layout-{{ page.layout }}{% if layout.sidebar %} has-sidebar{% endif %}">
+{% include header.html %}
+<main class="wrap">
+{{ content }}
+</main>
+{% include footer.html %}
+{% include widgets.html %}
+</body>
+</html>

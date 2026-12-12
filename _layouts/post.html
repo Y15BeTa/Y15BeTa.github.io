@@ -1,0 +1,71 @@
+---
+layout: sidebar
+---
+<div class="article-grid">
+  <article class="card article-card">
+    <header class="post-header">
+      <h1 class="post-title">{{ page.title }}</h1>
+      <p class="post-meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y 年 %m 月 %d 日' }}</time>
+        {%- if page.tags.size > 0 %}
+        <span class="post-tags">{% for t in page.tags %}<span class="tag">{{ t }}</span>{% endfor %}</span>
+        {%- endif %}
+      </p>
+    </header>
+
+    <div class="post-content" id="postContent">
+{{ content }}
+    </div>
+
+    <nav class="post-nav">
+      {%- if page.previous %}
+      <a class="prev" href="{{ page.previous.url | relative_url }}"><span>早一篇</span>{{ page.previous.title }}</a>
+      {%- else %}<span></span>{% endif %}
+      {%- if page.next %}
+      <a class="next" href="{{ page.next.url | relative_url }}"><span>新一篇</span>{{ page.next.title }}</a>
+      {%- endif %}
+    </nav>
+
+    <p class="back-home"><a href="{{ '/' | relative_url }}">← 回到文章列表</a></p>
+  </article>
+
+  <aside class="rail article-rail">
+    <section class="card toc-card">
+      <h3 class="rail-title">本文目录</h3>
+      <ul class="toc" id="toc"></ul>
+    </section>
+    <section class="card">
+      <h3 class="rail-title">关于这篇</h3>
+      <ul class="meta-list">
+        <li><span>发布</span><b>{{ page.date | date: '%Y.%m.%d' }}</b></li>
+        <li><span>标签</span><b>{% if page.tags.size > 0 %}{{ page.tags | join: ' / ' }}{% else %}—{% endif %}</b></li>
+        <li><span>字数</span><b>{{ content | strip_html | strip_newlines | size }} 字</b></li>
+      </ul>
+      <p class="rail-links"><a href="{{ '/' | relative_url }}">← 回首页</a></p>
+    </section>
+  </aside>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('postContent');
+  var toc = document.getElementById('toc');
+  if (!root || !toc) return;
+  var hs = root.querySelectorAll('h2, h3');
+  if (!hs.length) {
+    toc.parentElement.style.display = 'none';
+    return;
+  }
+  for (var i = 0; i < hs.length; i++) {
+    var h = hs[i];
+    if (!h.id) h.id = 'sec-' + i;
+    var li = document.createElement('li');
+    li.className = h.tagName === 'H3' ? 'lvl3' : 'lvl2';
+    var a = document.createElement('a');
+    a.href = '#' + h.id;
+    a.textContent = h.textContent;
+    li.appendChild(a);
+    toc.appendChild(li);
+  }
+})();
+</script>

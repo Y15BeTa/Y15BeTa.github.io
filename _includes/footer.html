@@ -1,0 +1,38 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-meta">© {{ site.time | date: '%Y' }} {{ site.author }}　·　用 Jekyll 手写，托管在 GitHub Pages　·　构建 {{ site.time | date: '%m-%d %H:%M' }}</p>
+    {%- if site.widgets.live2d %}
+    <p class="footer-note">
+      Live2D 素材：本内容使用了 Live2D Inc. 拥有著作权的示例素材（shizuku），并按 Live2D Inc. 规定的条款条件使用。本内容本身由作者自行创作。
+    </p>
+    {%- endif %}
+  </div>
+</footer>
+
+<!-- 回顶部：自绘透明猫 -->
+<button id="toTop" title="回到顶部" aria-label="回到顶部">
+  <svg viewBox="0 0 48 48" role="img" aria-hidden="true">
+    <defs>
+      <linearGradient id="catGrad" x1="0.2" y1="0" x2="0.5" y2="1">
+        <stop offset="0%" stop-color="#a8d6f2" stop-opacity=".5"/>
+        <stop offset="55%" stop-color="#62a9d9" stop-opacity=".24"/>
+        <stop offset="100%" stop-color="#3d87c4" stop-opacity=".1"/>
+      </linearGradient>
+    </defs>
+    <g class="bob">
+      <path class="cat-fill" d="M12.4 10.4 L20.6 14.6 L13.6 18.2 Z"/>
+      <path class="cat-fill" d="M35.6 10.4 L27.4 14.6 L34.4 18.2 Z"/>
+      <ellipse class="cat-fill" cx="24" cy="27.6" rx="13.2" ry="10.4"/>
+      <path class="cat-line" d="M13.6 18.2 L12.4 10.4 L20.6 14.6"/>
+      <path class="cat-line" d="M34.4 18.2 L35.6 10.4 L27.4 14.6"/>
+      <ellipse class="cat-line" cx="24" cy="27.6" rx="13.2" ry="10.4"/>
+      <path class="cat-line eye" d="M17.8 26 Q20 23 22.2 26"/>
+      <path class="cat-line eye" d="M25.8 26 Q28 23 30.2 26"/>
+      <path class="cat-line thin" d="M23.1 29 L24.9 29 L24 30.4 Z"/>
+      <path class="cat-line thin" d="M12.4 28.2 L8.4 27.2"/>
+      <path class="cat-line thin" d="M12.4 30.4 L8.6 31.2"/>
+      <path class="cat-line thin" d="M35.6 28.2 L39.6 27.2"/>
+      <path class="cat-line thin" d="M35.6 30.4 L39.4 31.2"/>
+    </g>
+  </svg>
+</button>

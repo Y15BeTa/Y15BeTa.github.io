@@ -1,0 +1,191 @@
+# 时间线数据：改这里就行，不用碰 HTML
+# 每条可用的字段：
+#   date     显示用的日期，随便写（2026.12 / 2019 冬 / 2026.12.13）
+#   kind     标签：里程碑 / 折腾 / 记录 / 收藏
+#   title    标题
+#   summary  展开前的一句话
+#   more     Markdown，展开后显示（可多段）
+#   href     站内文章链接（可选）
+#   ext      外部链接，比如博客园原文（可选）
+
+- year: 2026
+  note: 重新开始
+  items:
+    - date: "2026.12"
+      kind: 里程碑
+      title: 七年之后，第一次真正动工
+      summary: 仓库建了七年，第一次不是为了"看看能不能跑"而打开它。
+      href: /2026/12/13/hello/
+      more: |
+        2019 年那次只是建了个仓库、套了个主题，然后就没有然后了。
+        中间想过很多次"要不要做个主页"，每次都在选框架这一步卡住。
+
+        这次换了个顺序：**先让它上线，再让它变好看**。
+
+    - date: "2026.12"
+      kind: 折腾
+      title: 把收藏夹里那 19 条书签翻了一遍
+      summary: 鼠标粒子、点击烟花、看板娘——中学时收藏的东西，现在终于知道它们是怎么实现的。
+      more: |
+        19 篇里有 9 篇讲鼠标特效，其实只有两种原理：文字上浮和 canvas 粒子。
+        真正值得抄的只有一篇——那个用原生 JS + requestAnimationFrame 写的爱心，
+        不依赖 jQuery，正好适合静态站。
+
+    - date: "2026.12"
+      kind: 记录
+      title: 搞清楚了 Live2D 看板娘的版权怎么算
+      summary: 查完官方三部许可文本，才知道"能不能放"其实是三个问题。
+      href: /2026/12/11/live2d-license/
+      more: |
+        SDK、模型素材、角色形象是三层互相独立的许可。
+        最容易踩的不是收费，而是"禁止转发"——把模型文件下载进自己仓库，
+        正好落在这一条上。
+
+    - date: "2026.12"
+      kind: 折腾
+      title: 排除了几个不喜欢的版式
+      summary: 先是卡片、再是天蓝水色卡片、然后是千禧复古、极简编辑风，最后回到侧栏。
+      more: |
+        看过 jvns.ca 的纯列表、taniarascia.com 的侧栏、joshwcomeau.com 的卡片、
+        maggieappleton.com 的数字花园之后，做了三版同内容对照。
+
+        结论：**卡片需要配图支撑**，我没有图，所以选了侧栏。
+
+    - date: "2026.12"
+      kind: 记录
+      title: 水色到底是哪个色
+      summary: 查和色大辞典才知道"水色"有准确值，也才知道它不能直接当文字色。
+      href: /2026/12/13/colors/
+      more: |
+        水色 `#bce2e8`、空色 `#a0d8ef`，对比度都太低，白底上当正文会糊。
+        最后总结成一句：**浅色做面，深色做点**。
+
+- year: 2025
+  note: "大学 · 单片机"
+  items:
+    - date: "2025.01.24"
+      kind: "记录"
+      title: "单词笔记"
+      summary: "播种sow 缝补sew 锯木头saw 法律law 生的raw 爪子paw 公路highway 高速公路freeway 铁路railway 地铁subway 战役"
+      ext: "https://www.cnblogs.com/Y15BeTa/p/18689672"
+    - date: "2025.01.20"
+      kind: "折腾"
+      title: "Silicon Labs C8051F020 单片机 USB Debug Adapter适配器调试无法连接问题"
+      summary: "在做单片机大作业，使用Keil，使用USB连接开发板。"
+      ext: "https://www.cnblogs.com/Y15BeTa/p/18681039"
+
+- year: 2022
+  note: "零星记录"
+  items:
+    - date: "2022.05.07"
+      kind: "记录"
+      title: "STAR Task 1"
+      ext: "https://www.cnblogs.com/Y15BeTa/p/16244270.html"
+
+- year: 2021
+  note: "高中毕业"
+  items:
+    - date: "2021.12.18"
+      kind: "记录"
+      title: "C语言_通过链表和栈实现简易计算器"
+      summary: "声明：我太菜了，求轻喷qwq 题目 这个是作业9的第五题 代码"
+      ext: "https://www.cnblogs.com/Y15BeTa/p/15704621.html"
+    - date: "2021.08.14"
+      kind: "里程碑"
+      title: "Y15BeTa的Bilibili视频目录"
+      summary: "学习打卡 学习打卡1：记录一上午的学习|开学考试要好好考啊 助人 “蟹 签”：请帮助另一个都美竹 整活 整活0：（反正没人看）普通女高中生用C++让电脑唱歌【创"
+      ext: "https://www.cnblogs.com/Y15BeTa/p/15140508.html"
+    - date: "2021.06.09"
+      kind: "里程碑"
+      title: "2021高考划水祭"
+      summary: "总之考试的两天挺划水的，心态比去年高考严肃不了多少。"
+      ext: "https://www.cnblogs.com/Y15BeTa/p/14865482.html"
+
+- year: 2020
+  note: "高二那年高考"
+  items:
+    - date: "2020.05.01"
+      kind: "记录"
+      title: "通用技术课的准备"
+      summary: "如何说话 秋梨膏 研究生导师如何看待自己的学生有较严重的结巴？"
+      ext: "https://www.cnblogs.com/Y15BeTa/p/jyftxdy.html"
+    - date: "2020.04.30"
+      kind: "记录"
+      title: "浅谈发电厂的环保问题"
+      summary: "前言 在当今时代社会经济发展的同时，也产生了很多环境问题，而电力行业作为我国能源中的支柱型产业，它的一举一动都将影响着我国经济能源发展与自然环境保护的平衡与…"
+      ext: "https://www.cnblogs.com/Y15BeTa/p/12811531.html"
+    - date: "2020.04.18"
+      kind: "记录"
+      title: "啊♂这（）"
+      ext: "https://www.cnblogs.com/Y15BeTa/p/12725439.html"
+    - date: "2020.03.31"
+      kind: "记录"
+      title: "本地MD搬运"
+      summary: "提示 因为MD语法不同，有些直接搬图片 3月29日答YRQ问 3月30日答QL问 3月31日录屏封面 3月31日答QL问 快乐清单（ 魔圆 钢炼 少战 御坂美琴"
+      ext: "https://www.cnblogs.com/Y15BeTa/p/MD.html"
+    - date: "2020.03.01"
+      kind: "记录"
+      title: "高考作文专题"
+      summary: "2020-03-01 从学科网下了一个肥肠新的作文素材。"
+      ext: "https://www.cnblogs.com/Y15BeTa/p/12392165.html"
+    - date: "2020.02.23"
+      kind: "里程碑"
+      title: "如今已是遥远的梦——本不该存在的退役记"
+      ext: "https://www.cnblogs.com/Y15BeTa/p/farewell.html"
+
+- year: 2019
+  note: "OI 时代"
+  items:
+    - date: "2019.11.14"
+      kind: "里程碑"
+      title: "2019CSP-S2专题"
+      summary: "Part I 考前flag回顾 Part II 敲板子 写五三 错误收集 Part III OI日记 洛谷告别帖"
+      ext: "https://www.cnblogs.com/Y15BeTa/p/11863280.html"
+    - date: "2019.11.13"
+      kind: "记录"
+      title: "模拟赛 ——“与”  小象涂色  行动！行动！"
+      summary: "屠龙宝刀点击就送 T1 “与” 挂分记录 这题为什么看了半天才有思路啊 文件名and->add（据统计，我机房OIer普遍打错此题文件，要么没打，要么ans，要"
+      ext: "https://www.cnblogs.com/Y15BeTa/p/11853026.html"
+    - date: "2019.11.12"
+      kind: "记录"
+      title: "一道小模拟——洛谷 P4711 「化学」相对分子质量"
+      summary: "传送门 这一行为了便于点击链接（否则会触发标题鼠标特效） 屠龙宝刀点击就送 这一行为了便于点击链接（否则会触发标题鼠标特效） 题意 给出分子式，求相对分子质量。"
+      ext: "https://www.cnblogs.com/Y15BeTa/p/11846146.html"
+    - date: "2019.11.12"
+      kind: "记录"
+      title: "经典树状数组/线段树思想学习——[SDOI2009]HH的项链/NOI.ac#44. color"
+      summary: "HH的项链 进阶： 屠龙宝刀点击就送 怎么连码风也进阶了"
+      ext: "https://www.cnblogs.com/Y15BeTa/p/11845310.html"
+    - date: "2019.09.25"
+      kind: "里程碑"
+      title: "2019CSP-S2养成任务"
+      summary: "Update: The plus version is posted on the top article. 做完 五三 加油 其他历年真题 看各种纸质和电子书"
+      ext: "https://www.cnblogs.com/Y15BeTa/p/11583965.html"
+    - date: "2019.02.02"
+      kind: "记录"
+      title: "Luogu P3956 棋盘(dfs剪枝)"
+      ext: "https://www.cnblogs.com/Y15BeTa/p/luogu3956.html"
+    - date: "2019.01.27"
+      kind: "里程碑"
+      title: "博客搭建祭"
+      summary: "红红火火恍恍惚惚 颓了三天的博客，终于搭好了 背景迪莫是GIF O_O"
+      ext: "https://www.cnblogs.com/Y15BeTa/p/10326062.html"
+    - date: "2019.01.26"
+      kind: "记录"
+      title: "Luogu1120 小木棍题解dfs剪枝(转)"
+      summary: "原文地址 https://www.luogu.org/blog/complexity/solution-p1120 原文： 这是我第一次写luogu博客，哪里写"
+      ext: "https://www.cnblogs.com/Y15BeTa/p/luogu1120.html"
+    - date: "2019.01.25"
+      kind: "记录"
+      title: "最小生成树Kruskal模板题"
+      ext: "https://www.cnblogs.com/Y15BeTa/p/10319491.html"
+    - date: "2019.01.24"
+      kind: "折腾"
+      title: "Y15BeTa蜂鸣器-演奏版-简化版"
+      summary: "取消手动. 取消清屏。"
+      ext: "https://www.cnblogs.com/Y15BeTa/p/10315364.html"
+    - date: "2019.12"
+      kind: "记录"
+      title: "同年另外 50 篇算法题解没有列在这里"
+      summary: "都是刷题时写的题解和模板，完整列表在归档页。"
+      href: /archive/

@@ -1,0 +1,14 @@
+# 首页统计卡与年份分布（数据来自 2026-12-13 抓取的博客园 72 篇）
+cnblogs_total: 72
+since: 2019
+years:
+  - year: 2025
+    posts: 2
+  - year: 2022
+    posts: 1
+  - year: 2021
+    posts: 3
+  - year: 2020
+    posts: 7
+  - year: 2019
+    posts: 60

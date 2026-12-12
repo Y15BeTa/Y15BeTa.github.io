@@ -1,1 +1,38 @@
-theme: jekyll-theme-slate
+# ── 站点信息 ─────────────────────────────
+title: 我的小屋
+tagline: 猫猫姐姐的博客
+author: Y15BeTa
+bio: 写代码，也写点别人的代码为什么要这么写。这个博客用来放长文章和踩坑记录。
+description: 关于前端、看板娘、以及一个拖了七年才开始的个人主页。
+url: "https://y15beta.github.io"
+baseurl: ""
+lang: zh-CN
+timezone: Asia/Hong_Kong
+
+# ── 写作 ─────────────────────────────────
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+excerpt_separator: "<!--more-->"
+
+# 文章链接：/2026/12/13/hello/
+permalink: /:year/:month/:day/:title/
+
+# GitHub Pages 自带这三个插件，无需 Actions
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+
+# ── 小部件开关（博客以阅读为主，默认只留回顶部小猫）──
+widgets:
+  click_pop: true     # 点击飘字（只在首页生效）
+  particles: true     # 鼠标粒子连线（只在首页）
+  live2d: true        # 看板娘（首页 + 时间线，文章页不打扰阅读）
+
+# 首页简介
+intro: 这里是一个拖延了七年才动工的个人主页。写点前端、写点踩过的坑，也顺手养几只十几年前就想放上去的小玩具。

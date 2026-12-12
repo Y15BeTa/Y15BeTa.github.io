@@ -1,0 +1,110 @@
+---
+layout: sidebar
+---
+<div class="stat-row">
+  <div class="stat">
+    <span class="k">站内文章</span>
+    <span class="v">{{ site.posts | size }}<small>篇</small></span>
+    <span class="s">2026 年重写</span>
+  </div>
+
+  <div class="stat">
+    <span class="k">时间线</span>
+    <span class="v">{%- assign tl = 0 -%}{%- for g in site.data.timeline -%}{%- assign tl = tl | plus: g.items.size -%}{%- endfor -%}{{ tl }}<small>条</small></span>
+    <span class="s">2019 → 2026</span>
+  </div>
+  <div class="stat">
+    <span class="k">博客园旧文</span>
+    <span class="v">{{ site.data.stats.cnblogs_total }}<small>篇</small></span>
+    <span class="s">已全部可查</span>
+  </div>
+  <div class="stat">
+    <span class="k">建站</span>
+    <span class="v">{{ site.data.stats.since }}<small>年</small></span>
+    <span class="s">GitHub Pages</span>
+  </div>
+</div>
+
+<div class="home-grid">
+  <section class="card list-card">
+    <div class="section-label">
+      <span>最近文章</span>
+      <span class="count">{{ site.posts | size }} 篇</span>
+    </div>
+    <ul class="post-rows">
+      {%- for post in site.posts %}
+      <li class="post-row slim">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m.%d' }}</time>
+        <div class="post-row-main">
+          <a class="post-row-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          <p class="post-row-excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncate: 64 }}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+    <p class="panel-foot">
+      <span>共 {{ site.posts | size }} 篇</span>
+      <span class="dot">·</span>
+      <a href="{{ '/archive/' | relative_url }}">全部归档</a>
+      <span class="dot">·</span>
+      <a href="{{ '/timeline/' | relative_url }}">时间线</a>
+      <span class="dot">·</span>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    </p>
+  </section>
+
+  <aside class="rail">
+    <section class="card">
+      <h3 class="rail-title">这个站</h3>
+      <p class="rail-text">
+        2019 年在 GitHub 开了个空仓库，2026 年底才真正动工。
+        之前的文章都在博客园，这里重新写。
+      </p>
+      <p class="rail-links">
+        <a href="{{ '/about/' | relative_url }}">关于我 →</a>
+      </p>
+    </section>
+
+    <section class="card">
+      <h3 class="rail-title">博客园旧文分布</h3>
+      <ul class="bars">
+        {%- assign maxposts = 0 -%}
+        {%- for y in site.data.stats.years -%}{%- if y.posts > maxposts -%}{%- assign maxposts = y.posts -%}{%- endif -%}{%- endfor -%}
+        {%- for y in site.data.stats.years %}
+        <li>
+          <span class="bar-year">{{ y.year }}</span>
+          <span class="bar-track"><span class="bar-fill" style="width:{{ y.posts | times: 100.0 | divided_by: maxposts }}%"></span></span>
+          <span class="bar-num">{{ y.posts }}</span>
+        </li>
+        {%- endfor %}
+      </ul>
+      <p class="rail-links">
+        <a href="{{ '/timeline/' | relative_url }}">看时间线 →</a>
+      </p>
+    </section>
+  </aside>
+</div>
+
+<section class="card old-posts">
+  <div class="section-label">
+    <span>从博客园搬来的旧文</span>
+    <span class="count">{{ site.data.stats.cnblogs_total }} 篇</span>
+  </div>
+  <ul class="old-list">
+    {%- assign shown = 0 -%}
+    {%- for g in site.data.timeline -%}
+      {%- for it in g.items -%}
+        {%- if it.ext and shown < 6 %}
+    <li>
+      <a href="{{ it.ext }}" target="_blank" rel="noopener">
+        <span class="old-year">{{ g.year }}</span>
+        <span class="old-title">{{ it.title }}</span>
+        <span class="old-arrow">↗</span>
+      </a>
+    </li>
+        {%- assign shown = shown | plus: 1 -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  </ul>
+</section>
