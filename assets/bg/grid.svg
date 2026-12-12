@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <g stroke="#c9e2f6" stroke-width="1">
+    <path d="M0 0 H240 M0 40 H240 M0 80 H240 M0 120 H240 M0 160 H240 M0 200 H240"/>
+    <path d="M0 0 V240 M40 0 V240 M80 0 V240 M120 0 V240 M160 0 V240 M200 0 V240"/>
+  </g>
+</svg>

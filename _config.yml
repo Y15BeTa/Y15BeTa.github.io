@@ -39,6 +39,7 @@ ui:
   reveal: true    # 进页面时栏目逐个浮现
   snow: true      # 背景飘雪
   cursor: true    # 自绘像素猫光标
+  bg_random: true # 背景图库随机（?bg=waves 可固定某一张）
 
 # 首页简介
 intro: 这里是一个拖延了七年才动工的个人主页。写点前端、写点踩过的坑，也顺手养几只十几年前就想放上去的小玩具。
