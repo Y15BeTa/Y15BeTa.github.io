@@ -57,14 +57,15 @@
     <summary class="theme-switch-title">音乐 · 22/7</summary>
     <select id="music-select" class="music-select" aria-label="选择 22/7 的歌">
       {%- for sg in site.data.music.songs %}
-      <option value="{{ sg.id }}"{% if forloop.first %} selected{% endif %}>{{ sg.name }}</option>
+      <option value="{{ sg.bvid }}"{% if forloop.first %} selected{% endif %}>{{ sg.name }}</option>
       {%- endfor %}
     </select>
     <div class="music-player">
-      <iframe id="music-frame" title="网易云音乐播放器" loading="lazy"
-        src="https://music.163.com/outchain/player?type=2&id={{ site.data.music.songs[0].id }}&auto=0&height=66"></iframe>
+      <iframe id="music-frame" title="B 站播放器 · 22/7" loading="lazy"
+        src="https://player.bilibili.com/player.html?bvid={{ site.data.music.songs[0].bvid }}&page=1&danmaku=0&autoplay=0" allowfullscreen></iframe>
     </div>
-    <p class="music-link"><a id="music-open" href="https://music.163.com/song?id={{ site.data.music.songs[0].id }}" target="_blank" rel="noopener">在网易云打开 ↗</a></p>
+    <p class="music-link"><a id="music-open" href="https://www.bilibili.com/video/{{ site.data.music.songs[0].bvid }}/" target="_blank" rel="noopener">在 B 站看 ↗</a></p>
+    <style>.music-box .music-player iframe{height:auto;aspect-ratio:16/9}</style>
   </details>
 
   <p class="side-links">
@@ -158,8 +159,8 @@
   if (!sel || !frame) return;
   var open = document.getElementById('music-open');
   sel.addEventListener('change', function () {
-    frame.src = 'https://music.163.com/outchain/player?type=2&id=' + sel.value + '&auto=1&height=66';
-    if (open) open.href = 'https://music.163.com/song?id=' + sel.value;
+    frame.src = 'https://player.bilibili.com/player.html?bvid=' + sel.value + '&page=1&danmaku=0&autoplay=1';
+    if (open) { open.href = 'https://www.bilibili.com/video/' + sel.value + '/'; }
   });
 })();
 </script>

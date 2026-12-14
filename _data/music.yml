@@ -1,12 +1,13 @@
-# 网易云音乐 · 22/7 的歌
-# 第一首是默认曲（曇り空の向こうは晴れている）
-# id 是网易云歌曲 id；选择时用外链播放器 iframe 播放
+# B 站外链播放器 · 22/7 的歌
+# 第一首是默认曲（曇り空の向こうは晴れている，官方 MV）
+# bvid = B 站视频号；选歌时换 iframe src 即可
 songs:
-  - { id: 1962120904, name: "曇り空の向こうは晴れている" }
-  - { id: 507116569, name: "僕は存在していなかった" }
-  - { id: 551335519, name: "シャンプーの匂いがした" }
-  - { id: 1303028256, name: "理解者" }
-  - { id: 1418533676, name: "ムズイ" }
-  - { id: 1385573920, name: "何もしてあげられない" }
-  - { id: 1385577388, name: "君はMoon" }
-  - { id: 1844581865, name: "ヒヤシンス" }
+  - { bvid: "BV13w4m1D7y1", name: "曇り空の向こうは晴れている" }
+  - { bvid: "BV1H94y1Q7CK", name: "僕は存在していなかった" }
+  - { bvid: "BV1p1421B7ax", name: "シャンプーの匂いがした" }
+  - { bvid: "BV1gr14BgEgf", name: "理解者" }
+  - { bvid: "BV1rm4y1T7PZ", name: "ムズイ" }
+  - { bvid: "BV1WqyYBGE7j", name: "何もしてあげられない" }
+  - { bvid: "BV1yeBjBmEU4", name: "君はMoon" }
+  - { bvid: "BV1ziiuBjEXv", name: "ヒヤシンス" }
+  - { bvid: "BV1yz411q7AS", name: "雄蕊雌蕊夜之蝶" }
