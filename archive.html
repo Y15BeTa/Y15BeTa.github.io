@@ -5,8 +5,12 @@ permalink: /archive/
 ---
 <section class="card">
   <h1 class="page-title">全部博文</h1>
-  <p class="lede">站内 {{ site.posts | size }} 篇，博客园旧文 {{ site.data.old_posts | size }} 篇，一共 {{ site.posts.size | plus: site.data.old_posts.size }} 篇。</p>
+  <p class="lede">站内 {{ site.posts | size }} 篇，博客园旧文 {{ site.data.old_posts | size }} 篇，一共 {{ site.posts.size | plus: site.data.old_posts.size }} 篇。<br>按时间往下看，或者点一个标签筛一筛。</p>
 
+  <div class="tl-filters tag-filters" id="tag-filters" role="group" aria-label="按标签筛选"></div>
+  <p class="tag-filter-info" id="tag-filter-info" aria-live="polite" hidden></p>
+
+  <div id="archive-list">
   {%- assign current_year = '' %}
   {%- for post in site.posts %}
     {%- assign year = post.date | date: '%Y' %}
@@ -14,7 +18,7 @@ permalink: /archive/
   <h2 class="year">{{ year }}</h2>
       {%- assign current_year = year %}
     {%- endif %}
-  <div class="archive-item">
+  <div class="archive-item" data-tags="{{ post.tags | join: '|' }}">
     <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m.%d' }}</time>
     <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
   </div>
@@ -27,13 +31,84 @@ permalink: /archive/
   <h2 class="year">{{ year }}<span class="year-src">博客园</span></h2>
       {%- assign current_year = year %}
     {%- endif %}
-  <div class="archive-item">
+  <div class="archive-item" data-tags="{{ p.tags | join: '|' }}">
     <time>{{ p.date | slice: 5, 5 | replace: '-', '.' }}</time>
     <a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.title }}</a>
   </div>
   {%- endfor %}
+  </div>
 
   {%- if site.posts.size == 0 %}
   <p class="empty">还没有文章。</p>
   {%- endif %}
 </section>
+
+<script>
+(function () {
+  var list = document.getElementById('archive-list');
+  var box = document.getElementById('tag-filters');
+  var info = document.getElementById('tag-filter-info');
+  if (!list || !box) return;
+
+  var items = Array.prototype.slice.call(list.querySelectorAll('.archive-item'));
+  var years = Array.prototype.slice.call(list.querySelectorAll('.year'));
+  var counts = {}, total = 0;
+
+  items.forEach(function (it) {
+    var ts = (it.getAttribute('data-tags') || '').split('|').filter(Boolean);
+    if (!ts.length) counts[''] = (counts[''] || 0) + 1;
+    ts.forEach(function (t) { counts[t] = (counts[t] || 0) + 1; });
+    total++;
+  });
+
+  var names = Object.keys(counts).filter(function (k) { return k !== ''; });
+  names.sort(function (a, b) { return counts[b] - counts[a] || a.localeCompare(b, 'zh-Hans-CN'); });
+
+  function makeChip(label, value, n) {
+    var b = document.createElement('button');
+    b.className = 'chip' + (value === 'all' ? ' is-on' : '');
+    b.type = 'button';
+    b.setAttribute('data-tag', value);
+    b.innerHTML = label + '<span class="chip-n">' + n + '</span>';
+    box.appendChild(b);
+    return b;
+  }
+
+  var chips = [makeChip('全部', 'all', total)];
+  names.forEach(function (t) { chips.push(makeChip(t, t, counts[t])); });
+  if (counts['']) chips.push(makeChip('未打标签', '', counts['']));
+
+  function apply(value) {
+    chips.forEach(function (c) { c.classList.toggle('is-on', c.getAttribute('data-tag') === value); });
+    var shown = 0;
+    items.forEach(function (it) {
+      var ts = (it.getAttribute('data-tags') || '').split('|').filter(Boolean);
+      var ok = value === 'all' || (value === '' ? ts.length === 0 : ts.indexOf(value) >= 0);
+      it.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    years.forEach(function (h) {
+      var n = h.nextElementSibling, any = false;
+      while (n && !(n.classList && n.classList.contains('year'))) {
+        if (n.classList && n.classList.contains('archive-item') && n.style.display !== 'none') { any = true; break; }
+        n = n.nextElementSibling;
+      }
+      h.style.display = any ? '' : 'none';
+    });
+    if (value === 'all') {
+      info.hidden = true;
+    } else {
+      info.hidden = false;
+      info.textContent = value === ''
+        ? '未打标签的文章：' + shown + ' 篇'
+        : '标签「' + value + '」：' + shown + ' 篇';
+    }
+  }
+
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('.chip');
+    if (!b) return;
+    apply(b.getAttribute('data-tag'));
+  });
+})();
+</script>
