@@ -101,8 +101,8 @@ html[data-theme="dark"] .panel-foot .dot{color:#4d6075}
 /* ════════════════ Y2K · 蓝天绿草（Frutiger Aero）════════════════ */
 html[data-theme="y2k"]{
   --bg:#c8e9ff;
-  --panel:rgba(255,255,255,.88);
-  --panel-strong:rgba(255,255,255,.95);
+  --panel:rgba(255,255,255,.58);
+  --panel-strong:rgba(255,255,255,.86);
   --ink:#123a5c; --ink-soft:#3f6785; --ink-faint:#7ba0b8;
   --sky:#1b7fd4; --sky-deep:#0e5fae; --sky-tint:#d8edff;
   --amber:#b07d28; --amber-tint:#fdf4e4;
@@ -126,14 +126,46 @@ html[data-theme="y2k"] body::before{
 }
 html[data-theme="y2k"] ::selection{background:#b9e4ff; color:#0c3a5e}
 
+/* 场景层：太阳、高楼、树、水环、水珠 */
+.y2k-scene{display:none}
+html[data-theme="y2k"] .y2k-scene{
+  display:block; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:url("../bg/y2k-scene.svg") center bottom / 100% auto no-repeat;
+}
+.y2k-sun{display:none}
+html[data-theme="y2k"] .y2k-sun{
+  display:block; position:fixed; z-index:30; top:-190px; right:-190px;
+  width:520px; height:520px; border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle, rgba(255,255,255,.82) 0%, rgba(255,252,235,.5) 22%, rgba(255,255,255,.16) 44%, rgba(255,255,255,0) 68%);
+  mix-blend-mode:screen; filter:blur(2px);
+}
+html[data-theme="y2k"] .y2k-scene i{
+  position:absolute; bottom:.5%; width:280px; height:90px; border:2px solid rgba(255,255,255,.85);
+  border-radius:50%; opacity:0; animation:y2k-ripple 7s linear infinite;
+}
+html[data-theme="y2k"] .y2k-scene i:nth-child(1){left:5%}
+html[data-theme="y2k"] .y2k-scene i:nth-child(2){left:9%; animation-delay:2.3s}
+html[data-theme="y2k"] .y2k-scene i:nth-child(3){left:2%; animation-delay:4.6s}
+html[data-theme="y2k"] .y2k-scene i:nth-child(4){left:76%}
+html[data-theme="y2k"] .y2k-scene i:nth-child(5){left:80%; animation-delay:2.3s}
+html[data-theme="y2k"] .y2k-scene i:nth-child(6){left:72%; animation-delay:4.6s}
+@keyframes y2k-ripple{0%{transform:scale(.25); opacity:.9} 100%{transform:scale(1.6); opacity:0}}
+@media (prefers-reduced-motion: reduce){html[data-theme="y2k"] .y2k-scene i{animation:none; opacity:.5}}
+
 /* 面板变成窗口：圆角变小、白边、硬阴影 */
 html[data-theme="y2k"] .card,
 html[data-theme="y2k"] .stat{
   position:relative;
-  border:1px solid #fff;
-  background:var(--panel);
+  border:1px solid rgba(255,255,255,.9);
+  background-color:var(--panel);
+  background-image:url("../bg/y2k-drop.svg"), url("../bg/y2k-drop.svg");
+  background-repeat:no-repeat;
+  background-position:right 14px bottom 12px, right 46px bottom 42px;
+  background-size:30px 38px, 14px 18px;
   border-radius:9px;
-  box-shadow:0 0 0 1px #8fc0e4, 3px 4px 0 rgba(25,85,145,.22);
+  box-shadow:0 0 0 1px #8fc0e4, 3px 4px 0 rgba(25,85,145,.22), inset 0 1px 0 rgba(255,255,255,.75);
+  -webkit-backdrop-filter:blur(10px) saturate(1.15);
+  backdrop-filter:blur(10px) saturate(1.15);
 }
 /* 窗口标题栏（::before） + 三个小按钮（::after） */
 html[data-theme="y2k"] .card::before,
@@ -157,10 +189,25 @@ html[data-theme="y2k"] .stat::after{
 html[data-theme="y2k"] .card{padding-top:42px}
 html[data-theme="y2k"] .stat{padding-top:36px}
 
-/* 侧栏也变窗口 */
-html[data-theme="y2k"] .side{background:#eaf7ff; border-right:1px solid #8fc0e4}
+/* 侧栏：Aero 玻璃窗口 + 标题条 */
+html[data-theme="y2k"] .side{
+  padding-top:44px;
+  background:linear-gradient(180deg, rgba(255,255,255,.82) 0%, rgba(214,243,255,.62) 42%, rgba(255,255,255,.72) 100%);
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);
+  backdrop-filter:blur(14px) saturate(1.2);
+  border-right:1px solid rgba(255,255,255,.8);
+  box-shadow:inset -1px 0 0 rgba(100,170,220,.35), 6px 0 22px rgba(30,100,160,.15);
+}
+html[data-theme="y2k"] .side::before{
+  content:"✿ 我的小屋";
+  position:absolute; left:0; right:0; top:0; height:24px; line-height:24px; padding:0 12px;
+  font-family:var(--mono); font-size:11px; letter-spacing:.05em; color:#fff; text-shadow:0 1px 1px #0b4a86;
+  background:linear-gradient(180deg,#7cc8fb 0%, #3d9ae6 44%, #1f79c8 55%, #2c8ada 100%);
+  border-bottom:1px solid #0f5d9d; box-shadow:inset 0 1px 0 rgba(255,255,255,.65);
+}
 html[data-theme="y2k"] .side-avatar{border-color:#cfe9ff;
-  background:linear-gradient(135deg,#ffffff,#cdeaff)}
+  background:linear-gradient(135deg,#ffffff,#cdeaff);
+  box-shadow:0 0 0 3px rgba(255,255,255,.55), 0 6px 16px rgba(40,120,180,.2)}
 
 /* 按钮：98/XP 立体小按钮 */
 html[data-theme="y2k"] .chip{background:linear-gradient(180deg,#ffffff,#e6f4ff 48%,#cde8fb 52%,#eef9ff);
