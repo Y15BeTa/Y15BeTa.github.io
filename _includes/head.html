@@ -1,5 +1,8 @@
 {%- assign page_title = page.title | default: site.title -%}
 <meta charset="utf-8">
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v=cat1" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}" sizes="180x180">
 <script>document.documentElement.classList.add('js-reveal');</script>
 {% if site.ui.bg_random %}
 <script>

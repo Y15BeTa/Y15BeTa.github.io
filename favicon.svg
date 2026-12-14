@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>蓝流的小屋 · 水蓝猫</title>
+  <defs>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#81faff"/><stop offset=".32" stop-color="#00b6ff"/>
+      <stop offset=".64" stop-color="#0061d1"/><stop offset=".85" stop-color="#008df3"/>
+      <stop offset="1" stop-color="#7cffff"/>
+    </linearGradient>
+    <radialGradient id="pearl" cx=".5" cy=".55" r=".58">
+      <stop stop-color="#fff"/><stop offset=".68" stop-color="#e8ffff"/><stop offset="1" stop-color="#6bdfff"/>
+    </radialGradient>
+    <linearGradient id="shine" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#d3ffff" stop-opacity=".06"/>
+    </linearGradient>
+    <style>@media(max-width:24px){.detail{display:none}.eyes{stroke-width:5.5}.edge{stroke-width:3.8}}</style>
+  </defs>
+  <path class="edge" d="M5 25Q3 16 5 7Q6 3 10 5Q18 8 23 13Q32 11 41 13Q46 8 54 5Q58 3 59 7Q61 16 59 25C68 44 55 59 32 59S-4 44 5 25Z" fill="url(#glass)" stroke="#004baf" stroke-width="2.6"/>
+  <path d="M9 20Q8 14 9 9Q14 11 18 15ZM46 15Q50 11 55 9Q56 14 55 20Z" fill="#0058c5"/>
+  <path d="M8 38C8 26 21 21 32 21S56 26 56 38C56 49 44 54 32 54S8 49 8 38Z" fill="url(#pearl)"/>
+  <path d="M9 30C12 10 50 8 55 30Q32 21 9 30" fill="url(#shine)"/>
+  <g class="detail" fill="#fff">
+    <ellipse cx="20" cy="20" rx="6" ry="2.3" transform="rotate(-23 20 20)"/>
+    <circle cx="29" cy="17.6" r="1.4"/>
+    <path d="M47 14Q48 20 53 21Q48 22 47 28Q46 22 41 21Q46 20 47 14"/>
+    <path d="M15 52Q32 60 49 52Q32 62 15 52" opacity=".85"/>
+  </g>
+  <path class="eyes" d="M16.5 36Q21 28 25.5 36M38.5 36Q43 28 47.5 36" stroke="#003273" stroke-width="4.6" stroke-linecap="round" fill="none"/>
+  <path d="M28 40Q32 39 36 40Q36 43 32 46Q28 43 28 40" fill="#004591"/>
+  <path class="detail" d="M12 42L18 43M46 43L52 42" stroke="#23b8f4" stroke-linecap="round" stroke-width="3"/>
+</svg>
