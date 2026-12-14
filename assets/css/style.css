@@ -325,7 +325,7 @@ details[open] .tl-toggle::before{background:var(--sky)}
 .stat .s{display:block; margin-top:7px; font-size:10.5px; color:var(--sky)}
 
 /* 首页两栏 */
-.home-grid{display:grid; grid-template-columns:minmax(0,1fr) 328px; gap:20px; align-items:start}
+.home-grid{display:grid; grid-template-columns:minmax(0,1fr) 328px; gap:20px; align-items:stretch; margin-bottom:20px}
 .home-grid > .card{display:flex; flex-direction:column; margin-bottom:0}
 .rail{display:flex; flex-direction:column; gap:20px}
 .rail .card{margin-bottom:0}
