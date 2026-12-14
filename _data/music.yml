@@ -1,13 +1,6 @@
-# B 站外链播放器 · 22/7 的歌
-# 第一首是默认曲（曇り空の向こうは晴れている，官方 MV）
-# bvid = B 站视频号；选歌时换 iframe src 即可
+# B 站外链播放器 · 22/7 的歌（每次刷新随机挑一首播放）
+# bvid = B 站视频号
 songs:
   - { bvid: "BV13w4m1D7y1", name: "曇り空の向こうは晴れている" }
-  - { bvid: "BV1H94y1Q7CK", name: "僕は存在していなかった" }
-  - { bvid: "BV1p1421B7ax", name: "シャンプーの匂いがした" }
-  - { bvid: "BV1gr14BgEgf", name: "理解者" }
-  - { bvid: "BV1rm4y1T7PZ", name: "ムズイ" }
-  - { bvid: "BV1WqyYBGE7j", name: "何もしてあげられない" }
-  - { bvid: "BV1yeBjBmEU4", name: "君はMoon" }
-  - { bvid: "BV1ziiuBjEXv", name: "ヒヤシンス" }
   - { bvid: "BV1yz411q7AS", name: "雄蕊雌蕊夜之蝶" }
+  - { bvid: "BV1H94y1Q7CK", name: "僕は存在していなかった" }
