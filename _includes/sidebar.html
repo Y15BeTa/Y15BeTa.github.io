@@ -64,6 +64,7 @@
       <iframe id="music-frame" title="网易云音乐播放器" loading="lazy"
         src="https://music.163.com/outchain/player?type=2&id={{ site.data.music.songs[0].id }}&auto=0&height=66"></iframe>
     </div>
+    <p class="music-link"><a id="music-open" href="https://music.163.com/song?id={{ site.data.music.songs[0].id }}" target="_blank" rel="noopener">在网易云打开 ↗</a></p>
   </details>
 
   <p class="side-links">
@@ -155,8 +156,10 @@
   var sel = document.getElementById('music-select');
   var frame = document.getElementById('music-frame');
   if (!sel || !frame) return;
+  var open = document.getElementById('music-open');
   sel.addEventListener('change', function () {
     frame.src = 'https://music.163.com/outchain/player?type=2&id=' + sel.value + '&auto=1&height=66';
+    if (open) open.href = 'https://music.163.com/song?id=' + sel.value;
   });
 })();
 </script>
