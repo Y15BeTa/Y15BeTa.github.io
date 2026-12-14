@@ -148,11 +148,12 @@
     function frame() {
       ctx.clearRect(0, 0, W, H);
       var LINK = 200, LINK2 = LINK * LINK, MLINK = 240, MLINK2 = MLINK * MLINK;
-      var R = RADIUS > 0 ? RADIUS : Math.max(W, H);
+      var R = RADIUS > 0 ? RADIUS : Math.min(W, H) * 0.42;   // 默认 = 小半个屏幕
       var R2 = R * R;
 
       for (var i = 0; i < pts.length; i++) {
         var p = pts[i];
+        var pulled = false;
 
         // 朝鼠标汇聚：越近拉力越大；太近时轻微排斥，避免全挤成一个点
         if (mouse.x > -999) {
@@ -161,11 +162,18 @@
           if (ad2 < R2 && ad2 > 0.01) {
             var ad = Math.sqrt(ad2);
             var pull = 1 - ad / R;              // 越近越强，但远处也有底力
-            var k = GATHER * 60 * (0.35 + 0.65 * pull);
+            var k = GATHER * 60 * (0.2 + 0.8 * pull);
             if (ad < 42) k = -k * 0.8;          // 靠太近就往外推，聚成一圈
             p.vx += (ax / ad) * k;
             p.vy += (ay / ad) * k;
+            pulled = true;
           }
+        }
+
+        // 没被吸住时：随机游走，让粒子自己散开，不会永远粘成一团
+        if (!pulled) {
+          p.vx += (Math.random() - 0.5) * 0.25;
+          p.vy += (Math.random() - 0.5) * 0.25;
         }
 
         // 阻尼 + 限速，避免越聚越快
@@ -209,7 +217,16 @@
     window.addEventListener('mousemove', function (e) {
       mouse.x = e.clientX; mouse.y = e.clientY;
     }, { passive: true });
-    window.addEventListener('mouseleave', function () { mouse.x = mouse.y = -9999; });
+    window.addEventListener('mouseleave', function () {
+      mouse.x = mouse.y = -9999;
+      // 鼠标移出窗口时把粒子弹散，等于重置一局
+      for (var k = 0; k < pts.length; k++) {
+        var a = Math.random() * Math.PI * 2;
+        var s = 1.5 + Math.random() * 3.5;
+        pts[k].vx += Math.cos(a) * s;
+        pts[k].vy += Math.sin(a) * s;
+      }
+    });
     window.addEventListener('resize', build);
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) { live = false; cancelAnimationFrame(raf); }

@@ -41,8 +41,8 @@ ui:
   snow: true      # 背景飘雪
   cursor: true    # 自绘像素猫光标
   bg_random: true # 背景图库随机（?bg=waves 可固定某一张）
-  particle_gather: 0.055  # 粒子被鼠标吸引的强度（越大越聚）
-  particle_radius: 0      # 吸引力作用半径（px），0 = 全屏
+  particle_gather: 0.03   # 粒子被鼠标吸引的强度（越大越聚）
+  particle_radius: 0      # 吸引力作用半径（px），0 = 自动（小半个屏幕 ≈ min(W,H)×0.42）
 
 # 首页简介
 intro: 这里是一个拖延了七年才动工的个人主页。写点前端、写点踩过的坑，也顺手养几只十几年前就想放上去的小玩具。
