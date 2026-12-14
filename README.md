@@ -25,7 +25,7 @@ assets/
   bg/                背景图库（6 张无缝图案，刷新随机）
 index.html           首页
 timeline.html        时间线 /timeline/
-archive.html         归档 /archive/
+archive.html         全部博文 /archive/
 about.md             关于 /about/
 404.html
 ```
