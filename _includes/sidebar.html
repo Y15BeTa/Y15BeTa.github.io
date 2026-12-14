@@ -53,6 +53,19 @@
     </div>
   </div>
 
+  <details class="music-box">
+    <summary class="theme-switch-title">音乐 · 22/7</summary>
+    <div class="music-list">
+      {%- for sg in site.data.music.songs %}
+      <button type="button" class="music-song" data-id="{{ sg.id }}">{{ sg.name }}</button>
+      {%- endfor %}
+    </div>
+    <div class="music-player">
+      <iframe id="music-frame" title="网易云音乐播放器" loading="lazy"
+        src="https://music.163.com/outchain/player?type=2&id={{ site.data.music.songs[0].id }}&auto=0&height=66"></iframe>
+    </div>
+  </details>
+
   <p class="side-links">
     <a href="https://github.com/Y15BeTa" target="_blank" rel="noopener">GitHub ↗</a>
     <span class="dot">·</span>
@@ -66,6 +79,29 @@
   var root = document.documentElement;
   var btns = document.querySelectorAll('.theme-btn[data-theme-value]');
   function current() { return root.getAttribute('data-theme') || 'water'; }
+
+  var Y2K_KEY = 'site-fx-pre-y2k';
+  function enterY2K() {
+    try {
+      if (sessionStorage.getItem(Y2K_KEY)) return;
+      var s = { particles: window.__fx.is('particles'), snow: window.__fx.is('snow') };
+      sessionStorage.setItem(Y2K_KEY, JSON.stringify(s));
+      window.__fx.set('particles', false, false);
+      window.__fx.set('snow', false, false);
+      if (window.__fxMark) window.__fxMark();
+    } catch (e) {}
+  }
+  function leaveY2K() {
+    try {
+      var raw = sessionStorage.getItem(Y2K_KEY);
+      if (!raw) return;
+      sessionStorage.removeItem(Y2K_KEY);
+      var o = JSON.parse(raw);
+      window.__fx.set('particles', !!o.particles);
+      window.__fx.set('snow', !!o.snow);
+      if (window.__fxMark) window.__fxMark();
+    } catch (e) {}
+  }
   function mark() {
     for (var i = 0; i < btns.length; i++) {
       btns[i].classList.toggle('is-on', btns[i].getAttribute('data-theme-value') === current());
@@ -75,6 +111,9 @@
     btns[i].addEventListener('click', function () {
       var v = this.getAttribute('data-theme-value');
       if (!v) return;
+      var prev = current();
+      if (v === 'y2k' && prev !== 'y2k') enterY2K();
+      else if (prev === 'y2k' && v !== 'y2k') leaveY2K();
       if (v === 'water') root.removeAttribute('data-theme');
       else root.setAttribute('data-theme', v);
       try {
@@ -85,6 +124,7 @@
     });
   }
   mark();
+  if (current() === 'y2k') enterY2K();
 })();
 </script>
 <script>
@@ -105,6 +145,25 @@
       mark();
     });
   }
+  window.__fxMark = mark;
   mark();
+})();
+</script>
+
+<script>
+(function () {
+  var btns = document.querySelectorAll('.music-song');
+  var frame = document.getElementById('music-frame');
+  if (!btns.length || !frame) return;
+  function mark(id) {
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('is-on', btns[i].getAttribute('data-id') === id);
+  }
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].addEventListener('click', function () {
+      var id = this.getAttribute('data-id');
+      frame.src = 'https://music.163.com/outchain/player?type=2&id=' + id + '&auto=1&height=66';
+      mark(id);
+    });
+  }
 })();
 </script>

@@ -42,9 +42,9 @@ window.__fx = (function () {
   return {
     names: NAMES,
     is: function (n) { return state[n] !== false; },
-    set: function (n, on) {
+    set: function (n, on, persist) {
       state[n] = !!on;
-      try { localStorage.setItem('site-fx', JSON.stringify(state)); } catch (e) {}
+      if (persist !== false) { try { localStorage.setItem('site-fx', JSON.stringify(state)); } catch (e) {} }
       apply();
     }
   };
