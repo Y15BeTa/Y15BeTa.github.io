@@ -64,7 +64,7 @@
 <script>
 (function () {
   var root = document.documentElement;
-  var btns = document.querySelectorAll('.theme-btn');
+  var btns = document.querySelectorAll('.theme-btn[data-theme-value]');
   function current() { return root.getAttribute('data-theme') || 'water'; }
   function mark() {
     for (var i = 0; i < btns.length; i++) {
@@ -74,6 +74,7 @@
   for (var i = 0; i < btns.length; i++) {
     btns[i].addEventListener('click', function () {
       var v = this.getAttribute('data-theme-value');
+      if (!v) return;
       if (v === 'water') root.removeAttribute('data-theme');
       else root.setAttribute('data-theme', v);
       try {
