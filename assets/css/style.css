@@ -3,7 +3,7 @@
    渐变只出现在很小的元素上（头像环、激活胶囊），不用来铺整页。
    ─────────────────────────────────────────────────── */
 :root{
-  --bg:#eff4fa;            /* 页面底色：平色，不渐变 */
+  --bg:#dbe9f5;            /* 页面底色：平色，不渐变 */
   --panel:#fff;            /* 面板 */
   --ink:#0f3757; --ink-soft:#587b97; --ink-faint:#8ba8bd;
   --sky:#2f83cc; --sky-deep:#1f6aa8; --sky-tint:#eaf4fd;
@@ -456,7 +456,7 @@ details.tl-entry > summary:hover{background:rgba(240,248,255,.72)}
 
 /* ── 毛玻璃 v2：背景有存在感，卡片才透得出来 ────────── */
 :root{
-  --bg:#e6f0f9;
+  --bg:#dbe9f5;
   --panel:rgba(255,255,255,.62);
   --panel-strong:rgba(255,255,255,.74);
 }

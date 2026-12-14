@@ -298,6 +298,11 @@ if (window.L2Dwidget) {
     for (var j = 0; j < els.length; j++) io.observe(els[j]);
   }
   requestAnimationFrame(function () { requestAnimationFrame(observeAll); });
+
+  // 兜底：2.5 秒后若还有没出现的，直接显示，内容不会永远隐身
+  setTimeout(function () {
+    for (var m = 0; m < els.length; m++) els[m].classList.add('in');
+  }, 2500);
 })();
 </script>
 {% endif %}
