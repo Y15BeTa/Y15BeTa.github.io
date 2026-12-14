@@ -40,6 +40,19 @@
     </div>
   </div>
 
+  <div class="theme-switch fx-switch" role="group" aria-label="特效开关">
+    <span class="theme-switch-title">特效</span>
+    <div class="theme-btns">
+      <button type="button" class="theme-btn fx-btn" data-fx="particles" aria-pressed="true">粒子</button>
+      <button type="button" class="theme-btn fx-btn" data-fx="snow" aria-pressed="true">飘雪</button>
+      <button type="button" class="theme-btn fx-btn" data-fx="click_pop" aria-pressed="true">飘字</button>
+      <button type="button" class="theme-btn fx-btn" data-fx="fireworks" aria-pressed="true">烟花</button>
+      <button type="button" class="theme-btn fx-btn" data-fx="live2d" aria-pressed="true">看板娘</button>
+      <button type="button" class="theme-btn fx-btn" data-fx="reveal" aria-pressed="true">浮现</button>
+      <button type="button" class="theme-btn fx-btn" data-fx="cursor" aria-pressed="true">光标</button>
+    </div>
+  </div>
+
   <p class="side-links">
     <a href="https://github.com/Y15BeTa" target="_blank" rel="noopener">GitHub ↗</a>
     <span class="dot">·</span>
@@ -67,6 +80,27 @@
         if (v === 'water') localStorage.removeItem('site-theme');
         else localStorage.setItem('site-theme', v);
       } catch (e) {}
+      mark();
+    });
+  }
+  mark();
+})();
+</script>
+<script>
+(function () {
+  if (!window.__fx) return;
+  var btns = document.querySelectorAll('.fx-btn');
+  function mark() {
+    for (var i = 0; i < btns.length; i++) {
+      var on = window.__fx.is(btns[i].getAttribute('data-fx'));
+      btns[i].classList.toggle('is-on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].addEventListener('click', function () {
+      var k = this.getAttribute('data-fx');
+      window.__fx.set(k, !window.__fx.is(k));
       mark();
     });
   }

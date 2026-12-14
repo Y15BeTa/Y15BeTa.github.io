@@ -25,6 +25,31 @@
   el.style.setProperty('--bg-size', pick.s);
 })();
 </script>
+<script>
+window.__fx = (function () {
+  var NAMES = ['particles', 'snow', 'click_pop', 'fireworks', 'live2d', 'reveal', 'cursor'];
+  var state = {};
+  for (var i = 0; i < NAMES.length; i++) state[NAMES[i]] = true;
+  try {
+    var saved = JSON.parse(localStorage.getItem('site-fx') || '{}');
+    for (var j = 0; j < NAMES.length; j++) if (saved[NAMES[j]] === false) state[NAMES[j]] = false;
+  } catch (e) {}
+  function apply() {
+    var d = document.documentElement;
+    for (var k = 0; k < NAMES.length; k++) d.classList.toggle('fx-off-' + NAMES[k], state[NAMES[k]] === false);
+  }
+  apply();
+  return {
+    names: NAMES,
+    is: function (n) { return state[n] !== false; },
+    set: function (n, on) {
+      state[n] = !!on;
+      try { localStorage.setItem('site-fx', JSON.stringify(state)); } catch (e) {}
+      apply();
+    }
+  };
+})();
+</script>
 {% endif %}
 
 <meta name="viewport" content="width=device-width,initial-scale=1">

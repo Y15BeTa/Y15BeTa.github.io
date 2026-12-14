@@ -146,3 +146,23 @@ html[data-theme="y2k"] .post-content blockquote{border-left-color:#e9a2e6; backg
 html[data-theme="y2k"] .post-content code{background:#f3e8ff; color:#6f4bb8}
 html[data-theme="y2k"] .post-content pre{background:#faf7ff}
 html[data-theme="y2k"] .post-content th{background:#f6ecff}
+/* ── 特效开关（html.fx-off-*） ─────────────────────────── */
+html.fx-off-particles #nest,
+html.fx-off-snow #snow,
+html.fx-off-live2d #live2d-widget,
+html.fx-off-live2d .live2d-widget-container{display:none !important}
+
+html.fx-off-cursor,
+html.fx-off-cursor body,
+html.fx-off-cursor body *{cursor:revert !important}
+html.fx-off-cursor input,
+html.fx-off-cursor textarea{cursor:text !important}
+
+html.fx-off-reveal .js-reveal .card,
+html.fx-off-reveal .js-reveal .stat,
+html.fx-off-reveal .js-reveal .side,
+html.fx-off-reveal .js-reveal .archive-item,
+html.fx-off-reveal .js-reveal .old-list li,
+html.fx-off-reveal .js-reveal .post-row{opacity:1 !important; transform:none !important; transition:none !important}
+
+.fx-switch{margin-top:12px}

@@ -16,6 +16,7 @@
   var i = 0;
   document.addEventListener('click', function (e) {
     if (e.target.closest('a,button,input,textarea,summary')) return;
+    if (window.__fx && !window.__fx.is('click_pop')) return;
     var span = document.createElement('span');
     span.className = 'pop';
     span.textContent = words[i++ % words.length];
@@ -92,6 +93,7 @@
 
     document.addEventListener('click', function (e) {
       if (e.target.closest('a,button,input,textarea,summary')) return;
+      if (window.__fx && !window.__fx.is('fireworks')) return;
       spawn(e.clientX, e.clientY);
     });
 
@@ -148,6 +150,7 @@
     }
 
     function frame() {
+      if (window.__fx && !window.__fx.is('particles')) { if (live) raf = requestAnimationFrame(frame); return; }
       ctx.clearRect(0, 0, W, H);
       var LINK = 200, LINK2 = LINK * LINK, MLINK = 240, MLINK2 = MLINK * MLINK;
       var R = RADIUS > 0 ? RADIUS : Math.min(W, H) * 0.42;   // 默认 = 小半个屏幕
@@ -283,6 +286,10 @@ if (window.L2Dwidget) {
     '.card, .stat, .side, .archive-item, .old-list li, .post-row'
   );
   if (!els.length) return;
+  if (window.__fx && !window.__fx.is('reveal')) {
+    for (var k0 = 0; k0 < els.length; k0++) els[k0].classList.add('in');
+    return;
+  }
   if (!('IntersectionObserver' in window)) {
     for (var k = 0; k < els.length; k++) els[k].classList.add('in');
     return;
@@ -354,6 +361,7 @@ if (window.L2Dwidget) {
   }
 
   function draw() {
+    if (window.__fx && !window.__fx.is('snow')) { if (running) raf = requestAnimationFrame(draw); return; }
     ctx.clearRect(0, 0, W, H);
     for (var i = 0; i < flakes.length; i++) {
       var f = flakes[i];
