@@ -1,0 +1,105 @@
+<script>
+/* 无刷新切页（PJAX）：站内链接只换 .main-col，aside 与 <audio> 原地保留 → 音乐不中断。
+   F5 / 浏览器刷新仍是整页重载（随机选曲重新开始）。 */
+(function () {
+  if (!window.fetch || !window.history || !window.history.pushState) return;
+  var main = document.querySelector('main.wrap');
+  if (!main) return;
+
+  var busy = false;
+
+  function rememberScroll() {
+    try { history.replaceState({ pjax: 1, y: Math.round(window.scrollY) }, ''); } catch (e) {}
+  }
+
+  function swap(html, url, fromPop) {
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    var newMain = doc.querySelector('main.wrap');
+    if (!newMain) throw new Error('no main');
+    var curCol = main.querySelector('.main-col');
+    var newCol = newMain.querySelector('.main-col');
+
+    if (curCol && newCol) {
+      curCol.innerHTML = newCol.innerHTML;           // 保留 aside（含音乐）
+      var newActive = newMain.querySelectorAll('.side-nav a.is-active');
+      var curLinks = main.querySelectorAll('.side-nav a');
+      for (var i = 0; i < curLinks.length; i++) curLinks[i].classList.remove('is-active');
+      for (var j = 0; j < newActive.length; j++) {
+        var h = newActive[j].getAttribute('href');
+        for (var k = 0; k < curLinks.length; k++) {
+          if (curLinks[k].getAttribute('href') === h) curLinks[k].classList.add('is-active');
+        }
+      }
+    } else {
+      main.innerHTML = newMain.innerHTML;             // 别的布局（如 404）整块换
+    }
+
+    if (doc.title) document.title = doc.title;
+    if (doc.body.className) document.body.className = doc.body.className;
+
+    // 让新内容里的 <script> 真正执行（时间线筛选 / 归档标签 / 文章目录）
+    // 注意：只重跑 .main-col 里的脚本——aside 里的音乐脚本不能重跑，否则音频会被重置
+    var scriptRoot = (curCol && newCol) ? curCol : main;
+    var scripts = scriptRoot.querySelectorAll('script');
+    for (var s = 0; s < scripts.length; s++) {
+      var old = scripts[s];
+      var ns = document.createElement('script');
+      for (var a = 0; a < old.attributes.length; a++) ns.setAttribute(old.attributes[a].name, old.attributes[a].value);
+      ns.textContent = old.textContent;
+      old.parentNode.replaceChild(ns, old);
+    }
+
+    // 浮现动画：新内容直接进 .in
+    var els = main.querySelectorAll('.card, .stat, .archive-item, .old-list li, .post-row');
+    for (var e = 0; e < els.length; e++) els[e].classList.add('in');
+
+    if (fromPop && history.state && typeof history.state.y === 'number') {
+      window.scrollTo(0, history.state.y);
+    } else {
+      window.scrollTo(0, 0);
+    }
+    if (url.indexOf('#') >= 0) {
+      var id = decodeURIComponent(url.split('#')[1]);
+      var t = document.getElementById(id);
+      if (t) t.scrollIntoView();
+    }
+  }
+
+  function go(url, push, fromPop) {
+    if (busy) return;
+    busy = true;
+    fetch(url, { credentials: 'same-origin' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (html) {
+        if (push) history.pushState({ pjax: 1, y: 0 }, '', url);
+        swap(html, url, fromPop);
+        busy = false;
+      })
+      .catch(function () { busy = false; location.href = url; });
+  }
+
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    if (a.target && a.target !== '_self') return;
+    if (a.hasAttribute('download')) return;
+    var href = a.getAttribute('href');
+    if (!href || href.charAt(0) === '#') return;
+    var u;
+    try { u = new URL(href, location.href); } catch (err) { return; }
+    if (u.origin !== location.origin) return;
+    if (/\.[a-z0-9]+$/i.test(u.pathname) && !/\.html?$/i.test(u.pathname)) return;   // 非 HTML 文件
+    var same = u.pathname === location.pathname && u.search === location.search;
+    if (same && u.hash) return;                           // 同页锚点，交给浏览器
+    e.preventDefault();
+    if (same) { window.scrollTo(0, 0); return; }
+    rememberScroll();
+    go(u.href, true, false);
+  }, false);
+
+  window.addEventListener('popstate', function (e) {
+    go(location.href, false, true);
+  });
+})();
+</script>
