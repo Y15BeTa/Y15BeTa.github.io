@@ -1,10 +1,11 @@
 ---
 layout: sidebar
-title: 归档
+title: 全部博文
 permalink: /archive/
 ---
 <section class="card">
-  <h1 class="page-title">归档</h1>
+  <h1 class="page-title">全部博文</h1>
+  <p class="lede">站内 {{ site.posts | size }} 篇，博客园旧文 {{ site.data.old_posts | size }} 篇，一共 {{ site.posts.size | plus: site.data.old_posts.size }} 篇。</p>
 
   {%- assign current_year = '' %}
   {%- for post in site.posts %}
@@ -16,6 +17,19 @@ permalink: /archive/
   <div class="archive-item">
     <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m.%d' }}</time>
     <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+  </div>
+  {%- endfor %}
+
+  {%- assign current_year = '' %}
+  {%- for p in site.data.old_posts %}
+    {%- assign year = p.date | slice: 0, 4 %}
+    {%- if year != current_year %}
+  <h2 class="year">{{ year }}<span class="year-src">博客园</span></h2>
+      {%- assign current_year = year %}
+    {%- endif %}
+  <div class="archive-item">
+    <time>{{ p.date | slice: 5, 5 | replace: '-', '.' }}</time>
+    <a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.title }}</a>
   </div>
   {%- endfor %}
 

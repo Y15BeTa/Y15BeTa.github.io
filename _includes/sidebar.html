@@ -24,9 +24,9 @@
   <p class="side-bio">{{ site.bio }}</p>
 
   <nav class="side-nav">
-    <a href="{{ '/' | relative_url }}"{% if page.url == '/' or page.layout == 'post' %} class="is-active"{% endif %}>文章<span>{{ site.posts | size }}</span></a>
+    <a href="{{ '/' | relative_url }}"{% if page.url == '/' or page.layout == 'post' %} class="is-active"{% endif %}>主页<span>{{ site.posts | size }}</span></a>
     <a href="{{ '/timeline/' | relative_url }}"{% if page.url == '/timeline/' %} class="is-active"{% endif %}>时间线<span>&nbsp;</span></a>
-    <a href="{{ '/archive/' | relative_url }}"{% if page.url == '/archive/' %} class="is-active"{% endif %}>归档<span>&nbsp;</span></a>
+    <a href="{{ '/archive/' | relative_url }}"{% if page.url == '/archive/' %} class="is-active"{% endif %}>全部博文<span>&nbsp;</span></a>
     <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} class="is-active"{% endif %}>关于<span>&nbsp;</span></a>
     <a href="{{ '/feed.xml' | relative_url }}">RSS<span>&nbsp;</span></a>
   </nav>

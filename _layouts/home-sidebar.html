@@ -45,7 +45,7 @@ layout: sidebar
     <p class="panel-foot">
       <span>共 {{ site.posts | size }} 篇</span>
       <span class="dot">·</span>
-      <a href="{{ '/archive/' | relative_url }}">全部归档</a>
+      <a href="{{ '/archive/' | relative_url }}">全部博文</a>
       <span class="dot">·</span>
       <a href="{{ '/timeline/' | relative_url }}">时间线</a>
       <span class="dot">·</span>
@@ -91,20 +91,14 @@ layout: sidebar
     <span class="count">{{ site.data.stats.cnblogs_total }} 篇</span>
   </div>
   <ul class="old-list">
-    {%- assign shown = 0 -%}
-    {%- for g in site.data.timeline -%}
-      {%- for it in g.items -%}
-        {%- if it.ext and shown < 6 %}
+    {%- for p in site.data.old_posts limit: 6 %}
     <li>
-      <a href="{{ it.ext }}" target="_blank" rel="noopener">
-        <span class="old-year">{{ g.year }}</span>
-        <span class="old-title">{{ it.title }}</span>
+      <a href="{{ p.url }}" target="_blank" rel="noopener">
+        <span class="old-year">{{ p.date | slice: 0, 4 }}</span>
+        <span class="old-title">{{ p.title }}</span>
         <span class="old-arrow">↗</span>
       </a>
     </li>
-        {%- assign shown = shown | plus: 1 -%}
-        {%- endif -%}
-      {%- endfor -%}
-    {%- endfor -%}
+    {%- endfor %}
   </ul>
 </section>
