@@ -288,7 +288,7 @@ if (window.L2Dwidget) {
   for (var i = 0; i < els.length; i++) {
     var el = els[i];
     var top = el.getBoundingClientRect().top;
-    el.style.transitionDelay = top < vh ? Math.min(shown++ * 90, 600) + 'ms' : '0ms';
+    el.style.transitionDelay = top < vh ? Math.min(shown++ * 45, 300) + 'ms' : '0ms';
     el.style.setProperty('--rv-i', i);
   }
 
