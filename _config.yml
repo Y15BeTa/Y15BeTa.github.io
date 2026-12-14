@@ -43,3 +43,10 @@ ui:
 
 # 首页简介
 intro: 这里是一个拖延了七年才动工的个人主页。写点前端、写点踩过的坑，也顺手养几只十几年前就想放上去的小玩具。
+
+# 不发布到站点
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
