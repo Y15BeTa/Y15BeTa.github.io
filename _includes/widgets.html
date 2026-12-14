@@ -130,6 +130,15 @@
       '184,216,255',   // 天蓝
       '216,200,255'    // 淡紫
     ];
+    // 连线专用冷色系：天蓝 → 雾蓝 → 淡紫蓝。圆点保留马卡龙色，线统一蓝色系，
+    // 多条线叠在一起也是清爽的蓝，不会混成灰黄。
+    var LINE_COLORS = [
+      '104,163,231',
+      '124,184,240',
+      '146,200,246',
+      '100,177,230',
+      '134,176,240'
+    ];
 
     function rnd(a, b) { return a + Math.random() * (b - a); }
 
@@ -144,7 +153,8 @@
           x: hx, y: hy, hx: hx, hy: hy,
           vx: rnd(-0.22, 0.22), vy: rnd(-0.18, 0.18),
           r: rnd(1.4, 2.5),
-          c: COLORS[i % COLORS.length]
+          c: COLORS[i % COLORS.length],
+          lc: LINE_COLORS[i % LINE_COLORS.length]
         });
       }
     }
@@ -207,8 +217,8 @@
           var q = pts[j];
           var dx = p.x - q.x, dy = p.y - q.y, d2 = dx * dx + dy * dy;
           if (d2 < LINK2) {
-            var a = (1 - d2 / LINK2) * 0.85;
-            ctx.strokeStyle = 'rgba(' + p.c + ',' + a.toFixed(3) + ')';
+            var a = (1 - d2 / LINK2) * 0.72;
+            ctx.strokeStyle = 'rgba(' + p.lc + ',' + a.toFixed(3) + ')';
             ctx.lineWidth = 1.5;
             ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
           }
@@ -216,8 +226,8 @@
 
         var mx = p.x - mouse.x, my = p.y - mouse.y, md2 = mx * mx + my * my;
         if (md2 < MLINK2) {
-          var ma = (1 - md2 / MLINK2) * 1;
-          ctx.strokeStyle = 'rgba(' + p.c + ',' + ma.toFixed(3) + ')';
+          var ma = (1 - md2 / MLINK2) * 0.9;
+          ctx.strokeStyle = 'rgba(' + p.lc + ',' + ma.toFixed(3) + ')';
           ctx.lineWidth = 1.2;
           ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
         }
