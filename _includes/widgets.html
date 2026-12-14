@@ -344,18 +344,20 @@ if (window.L2Dwidget) {
     W = cv.width = window.innerWidth;
     H = cv.height = window.innerHeight;
     // 屏幕越宽雪花越多，但封顶，避免手机上发烫
-    var n = Math.min(140, Math.max(36, Math.round(W / 12)));
+    var n = Math.min(200, Math.max(48, Math.round(W / 7.5)));
     flakes = [];
     for (var i = 0; i < n; i++) {
+      // 大小/透明度都拉宽随机：小的多、大的少；淡的多、亮的少 → 透气
       flakes.push({
         x: rnd(0, W),
         y: rnd(0, H),
-        r: rnd(1.6, 3.8),
-        vy: rnd(0.45, 1.25),
-        vx: rnd(-0.25, 0.35),
-        a: rnd(0.55, 0.95),
+        r: 0.5 + Math.pow(Math.random(), 1.7) * 4.5,
+        vy: rnd(0.28, 1.5),
+        vx: rnd(-0.22, 0.3),
+        a: 0.1 + Math.pow(Math.random(), 1.4) * 0.85,
         ph: rnd(0, Math.PI * 2),
-        sp: rnd(0.004, 0.012)
+        sp: rnd(0.003, 0.012),
+        sw: rnd(0.12, 0.5)
       });
     }
   }
@@ -367,16 +369,16 @@ if (window.L2Dwidget) {
       var f = flakes[i];
       f.ph += f.sp;
       f.y += f.vy;
-      f.x += f.vx + Math.sin(f.ph) * 0.35;
+      f.x += f.vx + Math.sin(f.ph) * f.sw;
       if (f.y > H + 4) { f.y = -4; f.x = rnd(0, W); }
       if (f.x > W + 4) f.x = -4;
       if (f.x < -4) f.x = W + 4;
       ctx.beginPath();
       ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
       // 浅色背景上纯白看不见，加一层淡蓝阴影做出雪花的边缘
-      ctx.shadowColor = 'rgba(74,124,172,.5)';
-      ctx.shadowBlur = f.r * 2.4;
-      ctx.fillStyle = 'rgba(255,255,255,' + f.a + ')';
+      ctx.shadowColor = 'rgba(74,124,172,' + (0.2 + f.a * 0.3).toFixed(2) + ')';
+      ctx.shadowBlur = f.r * 2 + 1;
+      ctx.fillStyle = 'rgba(255,255,255,' + f.a.toFixed(2) + ')';
       ctx.fill();
       ctx.shadowBlur = 0;
     }
