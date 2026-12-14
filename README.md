@@ -76,8 +76,20 @@ ui:
 
 - 看板娘使用 Live2D Inc. 的示例模型 **shizuku**，依据 Live2D 免费素材许可条款用于个人非商业展示；加载模型的页面页脚已附著作权声明。
 - 背景图案、像素猫光标、粒子与飘雪效果均为本项目自绘 / 自写。
-- 文章内容版权归作者所有，转载请注明出处。
+- 文章内容版权归作者所有，转载请先联系并注明出处，不得用于商业用途。
 
 ## 关于时间线
 
 `/timeline/` 里的 2019–2025 记录来自博客园旧文（[cnblogs.com/Y15BeTa](https://www.cnblogs.com/Y15BeTa/)），按年份挑选代表性篇目，点击可展开摘要并跳转原文。
+
+## 授权
+
+这个仓库分两部分授权：
+
+| 范围 | 授权 |
+|---|---|
+| 代码：`_layouts/`、`_includes/`、`assets/`、`_config.yml` | [MIT](./LICENSE) —— 随便用、改、商用，保留版权声明即可 |
+| 内容：`_posts/`、`about.md`、`_data/timeline.yml`、页面文案 | **保留所有权利**，转载请联系作者并注明出处，不得商业使用 |
+| 第三方素材：Live2D 示例模型 `shizuku` | 归 Live2D Inc.，按[免费素材许可](https://www.live2d.com/eula/live2d-free-material-license-agreement_cn.html)使用 |
+
+简单说：**代码欢迎参考，文章请不要搬走商用。**

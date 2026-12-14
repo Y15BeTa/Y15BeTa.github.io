@@ -47,6 +47,7 @@ intro: 这里是一个拖延了七年才动工的个人主页。写点前端、�
 # 不发布到站点
 exclude:
   - README.md
+  - LICENSE
   - Gemfile
   - Gemfile.lock
   - vendor
