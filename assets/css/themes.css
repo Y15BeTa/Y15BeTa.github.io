@@ -114,13 +114,13 @@ html[data-theme="y2k"]{
 }
 /* 天空 + 云 + 草地 */
 html[data-theme="y2k"] body::before{
-  background-color:#a5d8ff;
+  background-color:#3fa3f4;
   background-image:
-    linear-gradient(180deg, transparent 79%, #8ed05e 79%, #62b43c 92%, #4a9c2d 100%),
+    linear-gradient(180deg, transparent 79%, #5ccf37 79%, #3aa723 92%, #2a8a1c 100%),
     radial-gradient(ellipse 300px 74px at 16% 11%, rgba(255,255,255,.95) 0 55%, transparent 72%),
     radial-gradient(ellipse 220px 60px at 55% 5%, rgba(255,255,255,.85) 0 55%, transparent 72%),
     radial-gradient(ellipse 340px 88px at 87% 16%, rgba(255,255,255,.9) 0 55%, transparent 72%),
-    linear-gradient(180deg, #8fd0ff 0%, #c6ecff 42%, #e9fbff 62%, #b7e7ff 78%);
+    linear-gradient(180deg, #1c74d6 0%, #3fa3f4 30%, #7fd0ff 55%, #b9edff 80%);
   background-size:100% 100%;
   background-repeat:no-repeat;
 }
@@ -280,9 +280,9 @@ html.fx-off-reveal .js-reveal .post-row{opacity:1 !important; transform:none !im
 .y2k-city{display:none}
 html[data-theme="y2k"] .y2k-city{
   display:block; position:fixed; left:0; right:0; bottom:0; z-index:-1; pointer-events:none;
-  height:50vw; max-height:700px; min-height:420px;
-  background:url("../bg/y2k-city.jpg") center bottom / cover no-repeat;
-  filter:brightness(1.08) saturate(1.08);
-  -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 16%);
-  mask-image:linear-gradient(to bottom, transparent 0, #000 16%);
+  width:100%; aspect-ratio:1400/572; max-height:60vh;
+  background:url("../bg/y2k-city.jpg") center bottom / 100% auto no-repeat;
+  filter:saturate(1.2) contrast(1.02);
+  -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 7%);
+  mask-image:linear-gradient(to bottom, transparent 0, #000 7%);
 }
