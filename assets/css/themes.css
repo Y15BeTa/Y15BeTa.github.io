@@ -1,0 +1,148 @@
+/* ═══════════════════════════════════════════════════════════════
+   主题切换：默认「水色」= 原样；html[data-theme="tech"] / "y2k" 覆盖
+   只改外观，不改内容结构
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── 侧栏主题按钮（水色下也显示） ───────────────────── */
+.theme-switch{margin-top:22px; padding-top:14px; border-top:1px dashed var(--line)}
+.theme-switch-title{display:block; font-family:var(--mono); font-size:10.5px;
+  letter-spacing:.14em; color:var(--ink-faint); margin-bottom:8px}
+.theme-btns{display:flex; gap:6px; flex-wrap:wrap}
+.theme-btn{font:inherit; font-size:11.5px; line-height:1; padding:6px 11px; border-radius:999px;
+  border:1px solid var(--line-strong); background:#fff; color:var(--ink-soft); cursor:pointer;
+  transition:border-color .15s, background .15s, color .15s}
+.theme-btn:hover{border-color:#b9d8ee; color:var(--sky)}
+.theme-btn.is-on{background:var(--sky); border-color:transparent; color:#fff; font-weight:600}
+
+/* ════════════════ 科技感 ════════════════ */
+html[data-theme="tech"]{
+  --bg:#06121e;
+  --panel:rgba(12,28,43,.74);
+  --panel-strong:rgba(15,36,53,.86);
+  --ink:#d4e8f8; --ink-soft:#8fb4cb; --ink-faint:#6288a1;
+  --sky:#5cd4ff; --sky-deep:#35b3e6; --sky-tint:rgba(92,212,255,.12);
+  --amber:#dcb16d; --amber-tint:rgba(220,177,109,.12);
+  --teal:#57d5bd; --teal-tint:rgba(87,213,189,.12);
+  --violet:#a892ff; --violet-tint:rgba(168,146,255,.13);
+  --line:rgba(92,212,255,.16); --line-strong:rgba(92,212,255,.3);
+  background:#06121e; color-scheme:dark;
+}
+html[data-theme="tech"] body::before{
+  background-color:#06121e;
+  background-image:
+    linear-gradient(rgba(92,212,255,.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(92,212,255,.075) 1px, transparent 1px);
+  background-size:44px 44px;
+}
+html[data-theme="tech"] ::selection{background:rgba(92,212,255,.32); color:#eaf7ff}
+
+/* 卡片 & 侧栏 */
+html[data-theme="tech"] .card,
+html[data-theme="tech"] .stat{ border-color:var(--line); }
+html[data-theme="tech"] .side{background:#081b2c; border-right-color:rgba(92,212,255,.18)}
+html[data-theme="tech"] .side-avatar{border-color:rgba(92,212,255,.35);
+  background:linear-gradient(135deg,#0b2639,#081c2c)}
+
+/* 文字：把硬编码的深色全部换亮 */
+html[data-theme="tech"] .page-title,
+html[data-theme="tech"] .post-title,
+html[data-theme="tech"] .old-list a,
+html[data-theme="tech"] .post-row-title,
+html[data-theme="tech"] .post-card-title,
+html[data-theme="tech"] .tl-title,
+html[data-theme="tech"] .post-content h2,
+html[data-theme="tech"] .post-content h3,
+html[data-theme="tech"] .post-content th,
+html[data-theme="tech"] .stat .v,
+html[data-theme="tech"] .rail-title,
+html[data-theme="tech"] .side-site,
+html[data-theme="tech"] .side-name,
+html[data-theme="tech"] .archive-item a,
+html[data-theme="tech"] .meta-list b,
+html[data-theme="tech"] .post-content strong,
+html[data-theme="tech"] .tl-body strong{color:#d9edfc}
+html[data-theme="tech"] .post-content{color:#c5dbeb}
+html[data-theme="tech"] .post-content blockquote{background:rgba(92,212,255,.07);
+  color:#9bc0d7; border-left-color:rgba(92,212,255,.35)}
+html[data-theme="tech"] .post-content code{background:rgba(92,212,255,.1); color:#9fe4ff}
+html[data-theme="tech"] .post-content pre{background:#081826; border-color:var(--line)}
+html[data-theme="tech"] .post-content pre code{color:#a9d8ef}
+html[data-theme="tech"] .post-content th{background:rgba(92,212,255,.08)}
+html[data-theme="tech"] .tl-summary{color:#89aec6}
+html[data-theme="tech"] .tl-body p{color:#a9c8db}
+html[data-theme="tech"] .tl-body code{background:rgba(92,212,255,.1); color:#9fe4ff}
+html[data-theme="tech"] .tl-list{border-left-color:rgba(92,212,255,.2)}
+html[data-theme="tech"] .tl-toggle::before,
+html[data-theme="tech"] .tl-toggle::after{background:#7fa6c0}
+html[data-theme="tech"] .tl-item::before{background:#081b2c; border-color:rgba(92,212,255,.45)}
+
+/* hover / 选中态 */
+html[data-theme="tech"] .post-row:hover,
+html[data-theme="tech"] .archive-item:hover,
+html[data-theme="tech"] details.tl-entry > summary:hover,
+html[data-theme="tech"] .old-list a:hover,
+html[data-theme="tech"] .toc a:hover,
+html[data-theme="tech"] .side-nav a:hover{background:rgba(92,212,255,.08)}
+html[data-theme="tech"] .side-nav a.is-active{background:rgba(92,212,255,.14); color:#9fe4ff}
+
+/* chips */
+html[data-theme="tech"] .chip{background:rgba(92,212,255,.06); border-color:rgba(92,212,255,.25); color:#9cc4da}
+html[data-theme="tech"] .chip:hover{border-color:rgba(92,212,255,.5); background:rgba(92,212,255,.13)}
+html[data-theme="tech"] .chip.is-on{background:linear-gradient(135deg,#2f9fd0,#1d7fb0); color:#fff}
+
+/* 其他 */
+html[data-theme="tech"] .bar-track{background:rgba(92,212,255,.12)}
+html[data-theme="tech"] .bar-fill{background:linear-gradient(90deg,#2f9fd0,#5cd4ff)}
+html[data-theme="tech"] .footer-meta,
+html[data-theme="tech"] .footer-note{color:#6d93ac}
+html[data-theme="tech"] #toTop{background:#0b2337; border-color:rgba(92,212,255,.3)}
+html[data-theme="tech"] .theme-btn{background:#0b2337; color:#9cc4da; border-color:rgba(92,212,255,.25)}
+html[data-theme="tech"] .theme-btn.is-on{background:var(--sky); color:#062030}
+html[data-theme="tech"] .year{color:var(--sky); background:var(--sky-tint)}
+html[data-theme="tech"] .side-links .dot,
+html[data-theme="tech"] .panel-foot .dot{color:#4b7088}
+
+/* ════════════════ Y2K 千禧年 ════════════════ */
+html[data-theme="y2k"]{
+  --bg:#e4e0ff;
+  --panel:rgba(255,255,255,.78);
+  --panel-strong:rgba(255,255,255,.9);
+  --ink:#1c1a44; --ink-soft:#5b4b8a; --ink-faint:#8c7fb0;
+  --sky:#e24fbd; --sky-deep:#b32c95; --sky-tint:#fae3f4;
+  --amber:#b07d28; --amber-tint:#fdf4e4;
+  --teal:#2b8078; --teal-tint:#e8f6f4;
+  --violet:#6f5bb8; --violet-tint:#f1edfb;
+  --line:#d9c8f4; --line-strong:#c7b2ee;
+  background:#e4e0ff;
+}
+html[data-theme="y2k"] body::before{
+  background-color:#e4e0ff;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,.95) 1.6px, transparent 2.2px),
+    radial-gradient(circle at 70% 70%, rgba(255,140,220,.75) 1.4px, transparent 2px),
+    radial-gradient(circle at 45% 45%, rgba(120,200,255,.65) 1.4px, transparent 2px);
+  background-size:54px 54px, 78px 78px, 96px 96px;
+}
+html[data-theme="y2k"] ::selection{background:#ffc9f0; color:#2a1450}
+html[data-theme="y2k"] .card,
+html[data-theme="y2k"] .stat{border:1px solid #fff;
+  box-shadow:3px 3px 0 rgba(120,90,200,.22)}
+html[data-theme="y2k"] .side{background:#f4f0ff; border-right-color:#d3c4f2}
+html[data-theme="y2k"] .page-title{letter-spacing:.04em;
+  text-shadow:2px 2px 0 #ffd1f4}
+html[data-theme="y2k"] .post-row-title,
+html[data-theme="y2k"] .post-card-title,
+html[data-theme="y2k"] .tl-title{color:#2a1b63}
+html[data-theme="y2k"] .chip.is-on{background:linear-gradient(135deg,#ff7ac8,#e24fbd); color:#fff;
+  box-shadow:0 2px 8px rgba(226,79,189,.3)}
+html[data-theme="y2k"] .side-nav a.is-active{background:#fae3f4; color:#b32c95}
+html[data-theme="y2k"] .theme-btn.is-on{background:#e24fbd; border-color:transparent}
+html[data-theme="y2k"] .bar-fill{background:linear-gradient(90deg,#9fd4ff,#e24fbd)}
+html[data-theme="y2k"] .side-avatar{border-color:#e8d6ff;
+  background:linear-gradient(135deg,#fff5ff,#e6dcff)}
+html[data-theme="y2k"] .footer-meta,
+html[data-theme="y2k"] .footer-note{color:#8c7fb0}
+html[data-theme="y2k"] .post-content blockquote{border-left-color:#e9a2e6; background:#faf0ff}
+html[data-theme="y2k"] .post-content code{background:#f3e8ff; color:#6f4bb8}
+html[data-theme="y2k"] .post-content pre{background:#faf7ff}
+html[data-theme="y2k"] .post-content th{background:#f6ecff}

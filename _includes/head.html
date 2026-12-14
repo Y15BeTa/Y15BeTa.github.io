@@ -32,6 +32,16 @@
 <meta name="description" content="{{ page.description | default: site.description | default: site.intro | strip_html | truncate: 150 }}">
 <meta name="author" content="{{ site.author }}">
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
+<link rel="stylesheet" href="{{ '/assets/css/themes.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
+<script>
+(function () {
+  try {
+    var q = location.search.match(/[?&]theme=(tech|y2k)/);
+    var t = q ? q[1] : localStorage.getItem('site-theme');
+    if (t === 'tech' || t === 'y2k') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
 {% if site.ui.cursor %}
 <style>
   /* 自绘像素猫光标：默认猫头，可点击处变猫爪（PNG，32px，热点在鼻子/掌心） */

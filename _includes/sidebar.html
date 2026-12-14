@@ -31,6 +31,15 @@
     <a href="{{ '/feed.xml' | relative_url }}">RSS<span>&nbsp;</span></a>
   </nav>
 
+  <div class="theme-switch" role="group" aria-label="页面主题">
+    <span class="theme-switch-title">主题</span>
+    <div class="theme-btns">
+      <button type="button" class="theme-btn is-on" data-theme-value="water">水色</button>
+      <button type="button" class="theme-btn" data-theme-value="tech">科技感</button>
+      <button type="button" class="theme-btn" data-theme-value="y2k">Y2K</button>
+    </div>
+  </div>
+
   <p class="side-links">
     <a href="https://github.com/Y15BeTa" target="_blank" rel="noopener">GitHub ↗</a>
     <span class="dot">·</span>
@@ -39,3 +48,28 @@
     <a href="https://y15beta.github.io/">本站</a>
   </p>
 </aside>
+<script>
+(function () {
+  var root = document.documentElement;
+  var btns = document.querySelectorAll('.theme-btn');
+  function current() { return root.getAttribute('data-theme') || 'water'; }
+  function mark() {
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('is-on', btns[i].getAttribute('data-theme-value') === current());
+    }
+  }
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].addEventListener('click', function () {
+      var v = this.getAttribute('data-theme-value');
+      if (v === 'water') root.removeAttribute('data-theme');
+      else root.setAttribute('data-theme', v);
+      try {
+        if (v === 'water') localStorage.removeItem('site-theme');
+        else localStorage.setItem('site-theme', v);
+      } catch (e) {}
+      mark();
+    });
+  }
+  mark();
+})();
+</script>
