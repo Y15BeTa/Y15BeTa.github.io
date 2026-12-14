@@ -70,16 +70,28 @@ window.__fx = (function () {
 </script>
 {% if site.ui.cursor %}
 <style>
-  /* 自绘像素猫光标：默认猫头，可点击处变猫爪（PNG，32px，热点在鼻子/掌心） */
+  /* 像素光标：水色=蓝猫 / 暗色=夜猫 / Y2K=Windows 箭头（PNG 32px，热点已设） */
   body, body *{
     cursor:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAvUlEQVR4nOyXwRFFMBCG971JBa+CV4aDNlSAswYcNeCMCrShEBVogWFmD4nZiRCyZva7xITN7P8n1lJg4Rcn8zpOQ/8BB47GfSEwZHaowMSmyDWOnwOmgrJutrEqcu05U9HZOP4O+IadAwovUDnu3V1UBWj1IbgDkoAkoKgbWMGuvhW2dWQL+J4BXxXRtg5fByjwVI9Zqs3/224bXZ17nwOosN3NR3AGPh0R1dP5guoNpSfk+2f0FPIxCp7AAgAA//9rWaWEAAAABklEQVQDAFzRR7ovfgcjAAAAAElFTkSuQmCC") 15 21, default;
   }
-  a, button, .chip, summary, label, select,
-  .side-nav a, .nav a, .post-card, .old-list a, .toc a, .brand,
-  .post-row-title, .archive-item a, details > summary{
+  a, button, .chip, summary, label, select, .side-nav a, .nav a, .post-card, .old-list a, .toc a, .brand, .post-row-title, .archive-item a, details > summary{
     cursor:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAiUlEQVR4nOyVsQ2AMAwEQ8QEzMMajEDNApQsQM0IrME8rAASkikM6Wy9pfw1kZIUp48d5wQmJzCt3uj64fq7eB57Y3GuiZeAMK/bsy7T6HIuwBP4vEt1NfBalcy9kETidYFUrxe6K+AJUIACFCjOAuv/QPpfz4R4CQjWsyH+NETBNqQABSgAF7gBAAD//wP5wNQAAAAGSURBVAMACegzQgAi4HAAAAAASUVORK5CYII=") 15 15, pointer;
   }
-  input, textarea{ cursor:text; }
+  html[data-theme="dark"] body, html[data-theme="dark"] body *{
+    cursor:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAyUlEQVR4nOyXvQ2DQAyFnegGyQCRksyQIoNEygApUqagpGAAJGoqBqBgBkBiADYBcZILLJ2O4++M5K8x4riT3zPCRoGFJK+6Ib5f9xM4MHXfGTxjzA4VUGyKXPfxc4AqiP4/Hb9BOHqOKpq7j78Da8POAYUXqBxrtxX0++DdAUlAElCmhSa+6Hj9tLAE2zlSAr7vwNLaTz2HrwMmsL8/63J0v7g9dHTtJcdzABVGdCFLYQ78HMAarz0X0NkQkZmQ75/RXkgz8p5ADwAA//+qoYhSAAAABklEQVQDAKDVRbeoQBjfAAAAAElFTkSuQmCC") 15 21, default;
+  }
+  html[data-theme="dark"] a, html[data-theme="dark"] button, html[data-theme="dark"] .chip, html[data-theme="dark"] summary, html[data-theme="dark"] label, html[data-theme="dark"] select, html[data-theme="dark"] .side-nav a, html[data-theme="dark"] .nav a, html[data-theme="dark"] .post-card, html[data-theme="dark"] .old-list a, html[data-theme="dark"] .toc a, html[data-theme="dark"] .brand, html[data-theme="dark"] .post-row-title, html[data-theme="dark"] .archive-item a, html[data-theme="dark"] details > summary{
+    cursor:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAkElEQVR4nOyWsQ2AMAwEk4iB2IJB2ICCkoKSgg0YhC3YCCSkpzAgCmzZxV8TKU7xer1jl+RMSc5U8mJZt/3pYdvUWaMuiecAmIf+PLtxMqmDuA58Kf9bB+4OXMl8S68V6Ip4GUB6rZDZcHeAAiiAAm4zGj+i9n+A/pd7QTwHgPZsCLsR5eQM25ACKIAC3AUcAAAA//+TSt+nAAAABklEQVQDAKEVK7909ifhAAAAAElFTkSuQmCC") 15 15, pointer;
+  }
+  html[data-theme="y2k"] body, html[data-theme="y2k"] body *{
+    cursor:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAk0lEQVR4nNzXTQqAIBBAYQtvofc/mZ6jRHgQ0aLyZ2Z8G1u0mU9B9CGEw5VyzpsTaHfCeT6kJPQIpJTqGmOcKqFHgGZL6BOgWRJ6BWi0hH4BGiVhR4B6S9gToF4SdgWoVcK+AP2VWEeAvkrYESgTuRHpFWBi9vSyt3Vd9za8T8hpfpBY4zbc3r4J+Q8Baj0T4gInAAAA//8LaWD0AAAABklEQVQDAELcbOqKexhBAAAAAElFTkSuQmCC") 0 0, default;
+  }
+  html[data-theme="y2k"] a, html[data-theme="y2k"] button, html[data-theme="y2k"] .chip, html[data-theme="y2k"] summary, html[data-theme="y2k"] label, html[data-theme="y2k"] select, html[data-theme="y2k"] .side-nav a, html[data-theme="y2k"] .nav a, html[data-theme="y2k"] .post-card, html[data-theme="y2k"] .old-list a, html[data-theme="y2k"] .toc a, html[data-theme="y2k"] .brand, html[data-theme="y2k"] .post-row-title, html[data-theme="y2k"] .archive-item a, html[data-theme="y2k"] details > summary{
+    cursor:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAjklEQVR4nOyXYQrAIAiF3egWdf+T1Tk2CAZbTJwiU8HvTxT9qNdLngUIaq3HfT7G2ECRHYxBb3PdvPf+WG+tzVFLCXMF8gB5gAJCtOpDXAVe6sNUhKtEmtDeA6ub/8bPL1hdjUHt49aHuHVgBcsNFPkN/WRCLANy4WbGfAJ/fYHUC9J+IZ/Af2/4lbCp+AQAAP//EJvfYgAAAAZJREFUAwD2LjWgU1sooQAAAABJRU5ErkJggg") 8 1, pointer;
+  }
+  input, textarea,
+  html[data-theme="dark"] input, html[data-theme="dark"] textarea,
+  html[data-theme="y2k"] input, html[data-theme="y2k"] textarea{ cursor:text; }
 </style>
 {% endif %}
 <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
