@@ -101,7 +101,7 @@ html[data-theme="dark"] .panel-foot .dot{color:#4d6075}
 /* ════════════════ Y2K · 蓝天绿草（Frutiger Aero）════════════════ */
 html[data-theme="y2k"]{
   --bg:#c8e9ff;
-  --panel:rgba(255,255,255,.58);
+  --panel:rgba(255,255,255,.8);
   --panel-strong:rgba(255,255,255,.86);
   --ink:#123a5c; --ink-soft:#3f6785; --ink-faint:#7ba0b8;
   --sky:#1b7fd4; --sky-deep:#0e5fae; --sky-tint:#d8edff;
@@ -160,8 +160,8 @@ html[data-theme="y2k"] .stat{
   background-color:var(--panel);
   background-image:url("../bg/y2k-drop.svg"), url("../bg/y2k-drop.svg");
   background-repeat:no-repeat;
-  background-position:right 14px bottom 12px, right 46px bottom 42px;
-  background-size:30px 38px, 14px 18px;
+  background-position:right 14px bottom 12px, right 46px bottom 40px;
+  background-size:30px 30px, 14px 14px;
   border-radius:9px;
   box-shadow:0 0 0 1px #8fc0e4, 3px 4px 0 rgba(25,85,145,.22), inset 0 1px 0 rgba(255,255,255,.75);
   -webkit-backdrop-filter:blur(10px) saturate(1.15);
@@ -276,3 +276,13 @@ html.fx-off-reveal .js-reveal .post-row{opacity:1 !important; transform:none !im
   margin-bottom:8px; cursor:pointer}
 .music-player iframe{width:100%; height:66px; border:0; border-radius:8px; display:block}
 .music-link{margin:6px 0 0; font-size:11px}
+/* Y2K 写实城市带（CC0 照片，Houston Buffalo Bayou Park / Carol M Highsmith） */
+.y2k-city{display:none}
+html[data-theme="y2k"] .y2k-city{
+  display:block; position:fixed; left:0; right:0; bottom:0; z-index:-1; pointer-events:none;
+  height:50vw; max-height:700px; min-height:420px;
+  background:url("../bg/y2k-city.jpg") center bottom / cover no-repeat;
+  filter:brightness(1.08) saturate(1.08);
+  -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 16%);
+  mask-image:linear-gradient(to bottom, transparent 0, #000 16%);
+}
