@@ -40,6 +40,9 @@
     var ctx = cv.getContext('2d');
     var W = 0, H = 0, pts = [], raf = null, live = true;
     var mouse = { x: -9999, y: -9999 };
+    // 吸引力参数：GATHER 越大，粒子越往鼠标聚；RADIUS 是作用范围
+    var GATHER = {{ site.ui.particle_gather | default: 0.055 }};
+    var RADIUS = {{ site.ui.particle_radius | default: 0 }};   // 0 = 全屏
 
     // 马卡龙色：粉 / 奶黄 / 薄荷 / 雾蓝 / 藕紫，饱和度都很低
     var COLORS = [
@@ -69,13 +72,37 @@
 
     function frame() {
       ctx.clearRect(0, 0, W, H);
-      var LINK = 200, LINK2 = LINK * LINK, MLINK = 150, MLINK2 = MLINK * MLINK;
+      var LINK = 200, LINK2 = LINK * LINK, MLINK = 240, MLINK2 = MLINK * MLINK;
+      var R = RADIUS > 0 ? RADIUS : Math.max(W, H);
+      var R2 = R * R;
 
       for (var i = 0; i < pts.length; i++) {
         var p = pts[i];
+
+        // 朝鼠标汇聚：越近拉力越大；太近时轻微排斥，避免全挤成一个点
+        if (mouse.x > -999) {
+          var ax = mouse.x - p.x, ay = mouse.y - p.y;
+          var ad2 = ax * ax + ay * ay;
+          if (ad2 < R2 && ad2 > 0.01) {
+            var ad = Math.sqrt(ad2);
+            var pull = 1 - ad / R;              // 越近越强，但远处也有底力
+            var k = GATHER * 60 * (0.35 + 0.65 * pull);
+            if (ad < 42) k = -k * 0.8;          // 靠太近就往外推，聚成一圈
+            p.vx += (ax / ad) * k;
+            p.vy += (ay / ad) * k;
+          }
+        }
+
+        // 阻尼 + 限速，避免越聚越快
+        p.vx *= 0.94; p.vy *= 0.94;
+        var sp = Math.hypot(p.vx, p.vy);
+        if (sp > 5.5) { p.vx = p.vx / sp * 5.5; p.vy = p.vy / sp * 5.5; }
+
         p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > W) p.vx *= -1;
-        if (p.y < 0 || p.y > H) p.vy *= -1;
+        if (p.x < 0) { p.x = 0; p.vx *= -0.6; }
+        if (p.x > W) { p.x = W; p.vx *= -0.6; }
+        if (p.y < 0) { p.y = 0; p.vy *= -0.6; }
+        if (p.y > H) { p.y = H; p.vy *= -0.6; }
 
         for (var j = i + 1; j < pts.length; j++) {
           var q = pts[j];
@@ -90,7 +117,7 @@
 
         var mx = p.x - mouse.x, my = p.y - mouse.y, md2 = mx * mx + my * my;
         if (md2 < MLINK2) {
-          var ma = (1 - md2 / MLINK2) * 0.8;
+          var ma = (1 - md2 / MLINK2) * 0.9;
           ctx.strokeStyle = 'rgba(' + p.c + ',' + ma.toFixed(3) + ')';
           ctx.lineWidth = 1.2;
           ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
@@ -116,6 +143,16 @@
 
     build();
     frame();
+
+    // 调试钩子：仅 ?nestdebug=1 时暴露，用于逐帧验证物理
+    if (location.search.indexOf('nestdebug') >= 0) {
+      window.__nest = {
+        pts: function () { return pts; },
+        step: frame,
+        mouse: mouse,
+        pause: function () { live = false; }
+      };
+    }
   })();
   {% endif %}
 })();

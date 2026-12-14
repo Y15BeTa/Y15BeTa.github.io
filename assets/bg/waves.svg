@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="240" height="120" viewBox="0 0 240 120">
   <g fill="none" stroke="#b7d8f2" stroke-width="3" stroke-linecap="round">
-    <path d="M0 30 Q30 8 60 30 T120 30 T180 30 T240 30"/>
-    <path d="M0 75 Q30 53 60 75 T120 75 T180 75 T240 75"/>
+    <path d="M0 20 Q30 -2 60 20 T120 20 T180 20 T240 20"/>
+    <path d="M0 80 Q30 58 60 80 T120 80 T180 80 T240 80"/>
   </g>
   <g fill="none" stroke="#d3e8f9" stroke-width="2" stroke-linecap="round">
-    <path d="M0 52 Q30 34 60 52 T120 52 T180 52 T240 52"/>
-    <path d="M0 97 Q30 79 60 97 T120 97 T180 97 T240 97"/>
+    <path d="M0 50 Q30 28 60 50 T120 50 T180 50 T240 50"/>
+    <path d="M0 110 Q30 88 60 110 T120 110 T180 110 T240 110"/>
   </g>
 </svg>
