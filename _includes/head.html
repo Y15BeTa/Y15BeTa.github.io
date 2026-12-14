@@ -61,9 +61,10 @@ window.__fx = (function () {
 <script>
 (function () {
   try {
-    var q = location.search.match(/[?&]theme=(tech|y2k)/);
+    var q = location.search.match(/[?&]theme=(dark|y2k)/);
     var t = q ? q[1] : localStorage.getItem('site-theme');
-    if (t === 'tech' || t === 'y2k') document.documentElement.setAttribute('data-theme', t);
+    if (t === 'tech') t = 'dark';
+    if (t === 'dark' || t === 'y2k') document.documentElement.setAttribute('data-theme', t);
   } catch (e) {}
 })();
 </script>

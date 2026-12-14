@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
-   主题切换：默认「水色」= 原样；html[data-theme="tech"] / "y2k" 覆盖
-   只改外观，不改内容结构
+   主题：水色（默认） / 暗色 / Y2K
+   html[data-theme] 覆盖外观；不改内容结构
    ═══════════════════════════════════════════════════════════════ */
 
 /* ── 侧栏主题按钮（水色下也显示） ───────────────────── */
@@ -14,138 +14,190 @@
 .theme-btn:hover{border-color:#b9d8ee; color:var(--sky)}
 .theme-btn.is-on{background:var(--sky); border-color:transparent; color:#fff; font-weight:600}
 
-/* ════════════════ 科技感 ════════════════ */
-html[data-theme="tech"]{
-  --bg:#06121e;
-  --panel:rgba(12,28,43,.74);
-  --panel-strong:rgba(15,36,53,.86);
-  --ink:#d4e8f8; --ink-soft:#8fb4cb; --ink-faint:#6288a1;
-  --sky:#5cd4ff; --sky-deep:#35b3e6; --sky-tint:rgba(92,212,255,.12);
-  --amber:#dcb16d; --amber-tint:rgba(220,177,109,.12);
-  --teal:#57d5bd; --teal-tint:rgba(87,213,189,.12);
-  --violet:#a892ff; --violet-tint:rgba(168,146,255,.13);
-  --line:rgba(92,212,255,.16); --line-strong:rgba(92,212,255,.3);
-  background:#06121e; color-scheme:dark;
+/* ════════════════ 暗色（准星：GitHub Dark / Catppuccin 那种舒服的暗色） ════════════════ */
+html[data-theme="dark"]{
+  --bg:#141920;
+  --panel:#1b222c;
+  --panel-strong:#212a36;
+  --ink:#d7dee8; --ink-soft:#95a4b5; --ink-faint:#6b7a8a;
+  --sky:#7cb7ff; --sky-deep:#5b9be6; --sky-tint:rgba(124,183,255,.14);
+  --amber:#d6b072; --amber-tint:rgba(214,176,114,.14);
+  --teal:#7cc8b8; --teal-tint:rgba(124,200,184,.14);
+  --violet:#b3a3f0; --violet-tint:rgba(179,163,240,.16);
+  --line:#2a333f; --line-strong:#3a4655;
+  background:#141920; color-scheme:dark;
 }
-html[data-theme="tech"] body::before{
-  background-color:#06121e;
-  background-image:
-    linear-gradient(rgba(92,212,255,.075) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(92,212,255,.075) 1px, transparent 1px);
-  background-size:44px 44px;
+html[data-theme="dark"] body::before{
+  background-color:#141920;
+  background-image:radial-gradient(ellipse 90% 60% at 50% -20%, rgba(124,183,255,.09), transparent 70%);
+  background-size:100% 100%; background-repeat:no-repeat;
 }
-html[data-theme="tech"] ::selection{background:rgba(92,212,255,.32); color:#eaf7ff}
+html[data-theme="dark"] ::selection{background:rgba(124,183,255,.35); color:#f2f6fb}
 
 /* 卡片 & 侧栏 */
-html[data-theme="tech"] .card,
-html[data-theme="tech"] .stat{ border-color:var(--line); }
-html[data-theme="tech"] .side{background:#081b2c; border-right-color:rgba(92,212,255,.18)}
-html[data-theme="tech"] .side-avatar{border-color:rgba(92,212,255,.35);
-  background:linear-gradient(135deg,#0b2639,#081c2c)}
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .stat{border-color:var(--line)}
+html[data-theme="dark"] .side{background:#181f28; border-right-color:var(--line)}
+html[data-theme="dark"] .side-avatar{border-color:#33465a; background:linear-gradient(135deg,#1d2b3a,#17222e)}
 
-/* 文字：把硬编码的深色全部换亮 */
-html[data-theme="tech"] .page-title,
-html[data-theme="tech"] .post-title,
-html[data-theme="tech"] .old-list a,
-html[data-theme="tech"] .post-row-title,
-html[data-theme="tech"] .post-card-title,
-html[data-theme="tech"] .tl-title,
-html[data-theme="tech"] .post-content h2,
-html[data-theme="tech"] .post-content h3,
-html[data-theme="tech"] .post-content th,
-html[data-theme="tech"] .stat .v,
-html[data-theme="tech"] .rail-title,
-html[data-theme="tech"] .side-site,
-html[data-theme="tech"] .side-name,
-html[data-theme="tech"] .archive-item a,
-html[data-theme="tech"] .meta-list b,
-html[data-theme="tech"] .post-content strong,
-html[data-theme="tech"] .tl-body strong{color:#d9edfc}
-html[data-theme="tech"] .post-content{color:#c5dbeb}
-html[data-theme="tech"] .post-content blockquote{background:rgba(92,212,255,.07);
-  color:#9bc0d7; border-left-color:rgba(92,212,255,.35)}
-html[data-theme="tech"] .post-content code{background:rgba(92,212,255,.1); color:#9fe4ff}
-html[data-theme="tech"] .post-content pre{background:#081826; border-color:var(--line)}
-html[data-theme="tech"] .post-content pre code{color:#a9d8ef}
-html[data-theme="tech"] .post-content th{background:rgba(92,212,255,.08)}
-html[data-theme="tech"] .tl-summary{color:#89aec6}
-html[data-theme="tech"] .tl-body p{color:#a9c8db}
-html[data-theme="tech"] .tl-body code{background:rgba(92,212,255,.1); color:#9fe4ff}
-html[data-theme="tech"] .tl-list{border-left-color:rgba(92,212,255,.2)}
-html[data-theme="tech"] .tl-toggle::before,
-html[data-theme="tech"] .tl-toggle::after{background:#7fa6c0}
-html[data-theme="tech"] .tl-item::before{background:#081b2c; border-color:rgba(92,212,255,.45)}
+/* 文字：把硬编码的深色换成浅色 */
+html[data-theme="dark"] .page-title,
+html[data-theme="dark"] .post-title,
+html[data-theme="dark"] .post-row-title,
+html[data-theme="dark"] .post-card-title,
+html[data-theme="dark"] .tl-title,
+html[data-theme="dark"] .post-content h2,
+html[data-theme="dark"] .post-content h3,
+html[data-theme="dark"] .post-content th,
+html[data-theme="dark"] .stat .v,
+html[data-theme="dark"] .rail-title,
+html[data-theme="dark"] .side-site,
+html[data-theme="dark"] .side-name,
+html[data-theme="dark"] .archive-item a,
+html[data-theme="dark"] .old-list a,
+html[data-theme="dark"] .meta-list b,
+html[data-theme="dark"] .post-content strong,
+html[data-theme="dark"] .tl-body strong{color:#e0e7f0}
+html[data-theme="dark"] .post-content{color:#c4d0dd}
+html[data-theme="dark"] .post-content blockquote{background:rgba(124,183,255,.08);
+  color:#9fb3c6; border-left-color:rgba(124,183,255,.35)}
+html[data-theme="dark"] .post-content code{background:rgba(124,183,255,.12); color:#a9ccff}
+html[data-theme="dark"] .post-content pre{background:#10151b; border-color:var(--line)}
+html[data-theme="dark"] .post-content pre code{color:#b6c4d3}
+html[data-theme="dark"] .post-content th{background:rgba(124,183,255,.08)}
+html[data-theme="dark"] .tl-summary{color:#8fa1b2}
+html[data-theme="dark"] .tl-body p{color:#aab8c7}
+html[data-theme="dark"] .tl-body code{background:rgba(124,183,255,.12); color:#a9ccff}
+html[data-theme="dark"] .tl-list{border-left-color:#33414f}
+html[data-theme="dark"] .tl-toggle::before,
+html[data-theme="dark"] .tl-toggle::after{background:#7c93a8}
+html[data-theme="dark"] .tl-item::before{background:#141920; border-color:#4d6a86}
 
 /* hover / 选中态 */
-html[data-theme="tech"] .post-row:hover,
-html[data-theme="tech"] .archive-item:hover,
-html[data-theme="tech"] details.tl-entry > summary:hover,
-html[data-theme="tech"] .old-list a:hover,
-html[data-theme="tech"] .toc a:hover,
-html[data-theme="tech"] .side-nav a:hover{background:rgba(92,212,255,.08)}
-html[data-theme="tech"] .side-nav a.is-active{background:rgba(92,212,255,.14); color:#9fe4ff}
+html[data-theme="dark"] .post-row:hover,
+html[data-theme="dark"] .archive-item:hover,
+html[data-theme="dark"] details.tl-entry > summary:hover,
+html[data-theme="dark"] .old-list a:hover,
+html[data-theme="dark"] .toc a:hover,
+html[data-theme="dark"] .side-nav a:hover{background:rgba(124,183,255,.09)}
+html[data-theme="dark"] .side-nav a.is-active{background:rgba(124,183,255,.16); color:#a9ccff}
 
 /* chips */
-html[data-theme="tech"] .chip{background:rgba(92,212,255,.06); border-color:rgba(92,212,255,.25); color:#9cc4da}
-html[data-theme="tech"] .chip:hover{border-color:rgba(92,212,255,.5); background:rgba(92,212,255,.13)}
-html[data-theme="tech"] .chip.is-on{background:linear-gradient(135deg,#2f9fd0,#1d7fb0); color:#fff}
+html[data-theme="dark"] .chip{background:rgba(124,183,255,.08); border-color:#35475a; color:#a5bdd2}
+html[data-theme="dark"] .chip:hover{border-color:#52749a; background:rgba(124,183,255,.15)}
+html[data-theme="dark"] .chip.is-on{background:linear-gradient(135deg,#4a8fd8,#2f6fb5); color:#fff}
 
 /* 其他 */
-html[data-theme="tech"] .bar-track{background:rgba(92,212,255,.12)}
-html[data-theme="tech"] .bar-fill{background:linear-gradient(90deg,#2f9fd0,#5cd4ff)}
-html[data-theme="tech"] .footer-meta,
-html[data-theme="tech"] .footer-note{color:#6d93ac}
-html[data-theme="tech"] #toTop{background:#0b2337; border-color:rgba(92,212,255,.3)}
-html[data-theme="tech"] .theme-btn{background:#0b2337; color:#9cc4da; border-color:rgba(92,212,255,.25)}
-html[data-theme="tech"] .theme-btn.is-on{background:var(--sky); color:#062030}
-html[data-theme="tech"] .year{color:var(--sky); background:var(--sky-tint)}
-html[data-theme="tech"] .side-links .dot,
-html[data-theme="tech"] .panel-foot .dot{color:#4b7088}
+html[data-theme="dark"] .bar-track{background:rgba(124,183,255,.12)}
+html[data-theme="dark"] .bar-fill{background:linear-gradient(90deg,#3b7fc4,#7cb7ff)}
+html[data-theme="dark"] .footer-meta,
+html[data-theme="dark"] .footer-note{color:#6b7d90}
+html[data-theme="dark"] #toTop{background:#1d2732; border-color:#33465a}
+html[data-theme="dark"] .theme-btn{background:#1d2732; color:#a5bdd2; border-color:#35475a}
+html[data-theme="dark"] .theme-btn.is-on{background:var(--sky); color:#0d2033}
+html[data-theme="dark"] .side-links .dot,
+html[data-theme="dark"] .panel-foot .dot{color:#4d6075}
 
-/* ════════════════ Y2K 千禧年 ════════════════ */
+/* ════════════════ Y2K · 蓝天绿草（Frutiger Aero）════════════════ */
 html[data-theme="y2k"]{
-  --bg:#e4e0ff;
-  --panel:rgba(255,255,255,.78);
-  --panel-strong:rgba(255,255,255,.9);
-  --ink:#1c1a44; --ink-soft:#5b4b8a; --ink-faint:#8c7fb0;
-  --sky:#e24fbd; --sky-deep:#b32c95; --sky-tint:#fae3f4;
+  --bg:#c8e9ff;
+  --panel:rgba(255,255,255,.88);
+  --panel-strong:rgba(255,255,255,.95);
+  --ink:#123a5c; --ink-soft:#3f6785; --ink-faint:#7ba0b8;
+  --sky:#1b7fd4; --sky-deep:#0e5fae; --sky-tint:#d8edff;
   --amber:#b07d28; --amber-tint:#fdf4e4;
   --teal:#2b8078; --teal-tint:#e8f6f4;
   --violet:#6f5bb8; --violet-tint:#f1edfb;
-  --line:#d9c8f4; --line-strong:#c7b2ee;
-  background:#e4e0ff;
+  --line:#bcdcf2; --line-strong:#8fc0e4;
+  background:#9fd4ff;
+  color-scheme:light;
 }
+/* 天空 + 云 + 草地 */
 html[data-theme="y2k"] body::before{
-  background-color:#e4e0ff;
+  background-color:#a5d8ff;
   background-image:
-    radial-gradient(circle at 20% 30%, rgba(255,255,255,.95) 1.6px, transparent 2.2px),
-    radial-gradient(circle at 70% 70%, rgba(255,140,220,.75) 1.4px, transparent 2px),
-    radial-gradient(circle at 45% 45%, rgba(120,200,255,.65) 1.4px, transparent 2px);
-  background-size:54px 54px, 78px 78px, 96px 96px;
+    linear-gradient(180deg, transparent 79%, #8ed05e 79%, #62b43c 92%, #4a9c2d 100%),
+    radial-gradient(ellipse 300px 74px at 16% 11%, rgba(255,255,255,.95) 0 55%, transparent 72%),
+    radial-gradient(ellipse 220px 60px at 55% 5%, rgba(255,255,255,.85) 0 55%, transparent 72%),
+    radial-gradient(ellipse 340px 88px at 87% 16%, rgba(255,255,255,.9) 0 55%, transparent 72%),
+    linear-gradient(180deg, #8fd0ff 0%, #c6ecff 42%, #e9fbff 62%, #b7e7ff 78%);
+  background-size:100% 100%;
+  background-repeat:no-repeat;
 }
-html[data-theme="y2k"] ::selection{background:#ffc9f0; color:#2a1450}
+html[data-theme="y2k"] ::selection{background:#b9e4ff; color:#0c3a5e}
+
+/* 面板变成窗口：圆角变小、白边、硬阴影 */
 html[data-theme="y2k"] .card,
-html[data-theme="y2k"] .stat{border:1px solid #fff;
-  box-shadow:3px 3px 0 rgba(120,90,200,.22)}
-html[data-theme="y2k"] .side{background:#f4f0ff; border-right-color:#d3c4f2}
-html[data-theme="y2k"] .page-title{letter-spacing:.04em;
-  text-shadow:2px 2px 0 #ffd1f4}
-html[data-theme="y2k"] .post-row-title,
-html[data-theme="y2k"] .post-card-title,
-html[data-theme="y2k"] .tl-title{color:#2a1b63}
-html[data-theme="y2k"] .chip.is-on{background:linear-gradient(135deg,#ff7ac8,#e24fbd); color:#fff;
-  box-shadow:0 2px 8px rgba(226,79,189,.3)}
-html[data-theme="y2k"] .side-nav a.is-active{background:#fae3f4; color:#b32c95}
-html[data-theme="y2k"] .theme-btn.is-on{background:#e24fbd; border-color:transparent}
-html[data-theme="y2k"] .bar-fill{background:linear-gradient(90deg,#9fd4ff,#e24fbd)}
-html[data-theme="y2k"] .side-avatar{border-color:#e8d6ff;
-  background:linear-gradient(135deg,#fff5ff,#e6dcff)}
+html[data-theme="y2k"] .stat{
+  position:relative;
+  border:1px solid #fff;
+  background:var(--panel);
+  border-radius:9px;
+  box-shadow:0 0 0 1px #8fc0e4, 3px 4px 0 rgba(25,85,145,.22);
+}
+/* 窗口标题栏（::before） + 三个小按钮（::after） */
+html[data-theme="y2k"] .card::before,
+html[data-theme="y2k"] .stat::before{
+  content:"✿ 我的小屋";
+  position:absolute; left:0; right:0; top:0; height:24px; line-height:24px;
+  padding:0 10px; font-family:var(--mono); font-size:11px; letter-spacing:.05em; color:#fff;
+  text-shadow:0 1px 1px #0b4a86;
+  background:linear-gradient(180deg,#7cc8fb 0%, #3d9ae6 44%, #1f79c8 55%, #2c8ada 100%);
+  border-bottom:1px solid #0f5d9d;
+  border-radius:8px 8px 0 0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65);
+}
+html[data-theme="y2k"] .card::after,
+html[data-theme="y2k"] .stat::after{
+  content:"─  ▢  ✕";
+  position:absolute; top:0; right:9px; height:24px; line-height:24px;
+  font-size:10px; letter-spacing:2px; color:#fff; text-shadow:0 1px 1px #0b4a86;
+  pointer-events:none;
+}
+html[data-theme="y2k"] .card{padding-top:42px}
+html[data-theme="y2k"] .stat{padding-top:36px}
+
+/* 侧栏也变窗口 */
+html[data-theme="y2k"] .side{background:#eaf7ff; border-right:1px solid #8fc0e4}
+html[data-theme="y2k"] .side-avatar{border-color:#cfe9ff;
+  background:linear-gradient(135deg,#ffffff,#cdeaff)}
+
+/* 按钮：98/XP 立体小按钮 */
+html[data-theme="y2k"] .chip{background:linear-gradient(180deg,#ffffff,#e6f4ff 48%,#cde8fb 52%,#eef9ff);
+  border:1px solid #fff; color:#124a70; box-shadow:1px 1px 0 #86b6d8;}
+html[data-theme="y2k"] .chip:hover{background:linear-gradient(180deg,#fff,#e0f2ff 48%,#c0e2fa 52%,#ecf8ff); border-color:#fff}
+html[data-theme="y2k"] .chip.is-on{background:linear-gradient(180deg,#8ed0ff,#2f8fe0 48%,#1e72c4 52%,#3a98e2);
+  color:#fff; border-color:#fff; box-shadow:1px 1px 0 #0f5a9c; text-shadow:0 1px 1px #0b4a86}
+html[data-theme="y2k"] .theme-btn{background:linear-gradient(180deg,#ffffff,#e9f5ff 48%,#d2eafc 52%,#f1faff);
+  border:1px solid #fff; color:#15557f; box-shadow:1px 1px 0 #86b6d8}
+html[data-theme="y2k"] .theme-btn.is-on{background:linear-gradient(180deg,#8ed0ff,#2f8fe0 48%,#1e72c4 52%,#3a98e2);
+  color:#fff}
+html[data-theme="y2k"] .side-nav a.is-active{background:#d8edff; color:#0e5fae}
+html[data-theme="y2k"] .year{background:#d8edff; color:#0e5fae}
+html[data-theme="y2k"] .bar-fill{background:linear-gradient(90deg,#7ec8ff,#2f8fe0)}
+html[data-theme="y2k"] .bar-track{background:#e4f2fd}
 html[data-theme="y2k"] .footer-meta,
-html[data-theme="y2k"] .footer-note{color:#8c7fb0}
-html[data-theme="y2k"] .post-content blockquote{border-left-color:#e9a2e6; background:#faf0ff}
-html[data-theme="y2k"] .post-content code{background:#f3e8ff; color:#6f4bb8}
-html[data-theme="y2k"] .post-content pre{background:#faf7ff}
-html[data-theme="y2k"] .post-content th{background:#f6ecff}
+html[data-theme="y2k"] .footer-note{color:#5c87a5}
+html[data-theme="y2k"] .post-content blockquote{background:#f2fbff; border-left-color:#7dc4f0}
+html[data-theme="y2k"] .post-content code{background:#e6f4fd; color:#12608f}
+html[data-theme="y2k"] .post-content pre{background:#f4fbff}
+html[data-theme="y2k"] .post-content th{background:#e8f5ff}
+
+/* 底部任务栏 */
+html[data-theme="y2k"] body::after{
+  content:"⨀ 开始      ▭ 我的小屋      ▭ 时间线      ▭ 全部博文      ▭ 关于      ▭ RSS";
+  position:fixed; left:0; right:0; bottom:0; z-index:70;
+  height:30px; line-height:30px; padding:0 14px;
+  font-family:var(--mono); font-size:12px; letter-spacing:.03em; color:#fff;
+  text-shadow:0 1px 1px #083a6d; white-space:nowrap; overflow:hidden;
+  background:linear-gradient(180deg,#4aa3ef 0%, #2a7fd2 46%, #1b66b5 54%, #2e87d8 100%);
+  border-top:1px solid #9fd4ff;
+  box-shadow:0 -2px 6px rgba(10,60,110,.25);
+  pointer-events:none;
+}
+html[data-theme="y2k"] body{padding-bottom:40px}
+html[data-theme="y2k"] #toTop{bottom:46px}
+
 /* ── 特效开关（html.fx-off-*） ─────────────────────────── */
 html.fx-off-particles #nest,
 html.fx-off-snow #snow,
