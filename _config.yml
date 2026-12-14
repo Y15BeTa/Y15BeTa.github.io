@@ -36,6 +36,7 @@ widgets:
 
 # 界面动效开关
 ui:
+  fireworks: true # 点击烟花
   reveal: true    # 进页面时栏目逐个浮现
   snow: true      # 背景飘雪
   cursor: true    # 自绘像素猫光标
