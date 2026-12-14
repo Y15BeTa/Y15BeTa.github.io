@@ -247,13 +247,15 @@ details[open] .tl-toggle::before{background:var(--sky)}
 .tl-links a{color:var(--sky)}
 
 /* ── 回顶部小猫 ──────────────────────────────────── */
-#toTop{position:fixed; left:22px; bottom:22px; width:54px; height:54px; padding:0;
+#toTop{position:fixed; right:22px; bottom:22px; width:54px; height:54px; padding:0;
   border-radius:50%; cursor:pointer; z-index:60; display:grid; place-items:center;
   border:1px solid #dbeaf6; background:#fff;
   box-shadow:0 6px 20px rgba(30,90,140,.16);
   opacity:0; transform:translateY(12px) scale(.95); pointer-events:none;
   transition:opacity .26s, transform .26s}
 #toTop.show{opacity:1; transform:none; pointer-events:auto}
+/* 看板娘开着的时候，回到顶部上移避让（右下角 120×220） */
+html:not(.fx-off-live2d) #toTop{bottom:236px}
 #toTop:hover{border-color:#b9d8ee}
 #toTop:active{transform:scale(.96)}
 #toTop svg{width:34px; height:34px; display:block; overflow:visible}
@@ -287,7 +289,7 @@ details[open] .tl-toggle::before{background:var(--sky)}
   .post-row.slim{grid-template-columns:56px minmax(0,1fr)}
   .tl-list{margin-left:10px; padding-left:18px}
   .tl-item::before{left:-23px}
-  #toTop{width:48px; height:48px; left:16px; bottom:16px}
+  #toTop{width:48px; height:48px; right:16px; bottom:16px}
   #toTop svg{width:30px; height:30px}
   .tl-total{margin-left:0; width:100%}
 }

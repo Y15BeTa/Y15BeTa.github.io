@@ -168,8 +168,14 @@
     btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
   }
 
-  function start() {
-    audio.src = sel.value;
+  var loaded = '';   // 当前已载入的 src；同源同曲时 pause/play 不会重设 src → 保留进度
+
+  function start(reset) {
+    var want = sel.value;
+    if (loaded !== want || reset) {
+      loaded = want;
+      audio.src = want;
+    }
     var p = audio.play();
     if (p && p.catch) p.catch(function () { setBtn(); });
   }
@@ -179,15 +185,19 @@
   audio.addEventListener('ended', setBtn);
 
   btn.addEventListener('click', function () {
-    if (!audio.paused) { audio.pause(); audio.currentTime = 0; }
-    else start();
+    if (!audio.paused) {
+      audio.pause();                 // 停止 = 暂停，不归零 → 再点播放从原位置继续
+    } else {
+      if (audio.ended) audio.currentTime = 0;
+      start(false);
+    }
   });
 
-  sel.addEventListener('change', start);
+  sel.addEventListener('change', function () { start(true); });   // 换歌才从头
 
   // 每次刷新随机挑一首
   sel.selectedIndex = Math.floor(Math.random() * sel.options.length);
-  start();
+  start(false);
   setBtn();
 })();
 </script>
