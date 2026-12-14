@@ -1,53 +1,53 @@
 # 博客园旧文全部条目（2026-12-14 从 cnblogs.com/Y15BeTa 抓取，共 72 篇）
 # 字段：date / title / url / tags（tags 来自博客园标签页，按标签页扫到的映射）
 
-- {date: "2025-01-24", title: "单词笔记", url: "https://www.cnblogs.com/Y15BeTa/p/18689672", tags: []}
-- {date: "2025-01-20", title: "Silicon Labs C8051F020 单片机 USB Debug Adapter适配器调试无法连接问题", url: "https://www.cnblogs.com/Y15BeTa/p/18681039", tags: []}
-- {date: "2022-05-07", title: "STAR Task 1", url: "https://www.cnblogs.com/Y15BeTa/p/16244270.html", tags: []}
-- {date: "2021-12-18", title: "C语言_通过链表和栈实现简易计算器", url: "https://www.cnblogs.com/Y15BeTa/p/15704621.html", tags: []}
-- {date: "2021-08-14", title: "Y15BeTa的Bilibili视频目录", url: "https://www.cnblogs.com/Y15BeTa/p/15140508.html", tags: []}
-- {date: "2021-06-09", title: "2021高考划水祭", url: "https://www.cnblogs.com/Y15BeTa/p/14865482.html", tags: []}
-- {date: "2020-05-01", title: "通用技术课的准备", url: "https://www.cnblogs.com/Y15BeTa/p/jyftxdy.html", tags: []}
-- {date: "2020-04-30", title: "浅谈发电厂的环保问题", url: "https://www.cnblogs.com/Y15BeTa/p/12811531.html", tags: []}
-- {date: "2020-04-18", title: "啊♂这（）", url: "https://www.cnblogs.com/Y15BeTa/p/12725439.html", tags: []}
-- {date: "2020-03-31", title: "本地MD搬运", url: "https://www.cnblogs.com/Y15BeTa/p/MD.html", tags: []}
-- {date: "2020-03-01", title: "高考作文专题", url: "https://www.cnblogs.com/Y15BeTa/p/12392165.html", tags: []}
-- {date: "2020-02-23", title: "如今已是遥远的梦——本不该存在的退役记", url: "https://www.cnblogs.com/Y15BeTa/p/farewell.html", tags: []}
-- {date: "2019-11-15", title: "奇奇怪怪的错误收集 （鸽）", url: "https://www.cnblogs.com/Y15BeTa/p/11774446.html", tags: []}
-- {date: "2019-11-14", title: "2019CSP-S2专题", url: "https://www.cnblogs.com/Y15BeTa/p/11863280.html", tags: []}
+- {date: "2025-01-24", title: "单词笔记", url: "https://www.cnblogs.com/Y15BeTa/p/18689672", tags: ["英语"]}
+- {date: "2025-01-20", title: "Silicon Labs C8051F020 单片机 USB Debug Adapter适配器调试无法连接问题", url: "https://www.cnblogs.com/Y15BeTa/p/18681039", tags: ["单片机"]}
+- {date: "2022-05-07", title: "STAR Task 1", url: "https://www.cnblogs.com/Y15BeTa/p/16244270.html", tags: ["大学"]}
+- {date: "2021-12-18", title: "C语言_通过链表和栈实现简易计算器", url: "https://www.cnblogs.com/Y15BeTa/p/15704621.html", tags: ["C语言"]}
+- {date: "2021-08-14", title: "Y15BeTa的Bilibili视频目录", url: "https://www.cnblogs.com/Y15BeTa/p/15140508.html", tags: ["视频"]}
+- {date: "2021-06-09", title: "2021高考划水祭", url: "https://www.cnblogs.com/Y15BeTa/p/14865482.html", tags: ["高考"]}
+- {date: "2020-05-01", title: "通用技术课的准备", url: "https://www.cnblogs.com/Y15BeTa/p/jyftxdy.html", tags: ["高中"]}
+- {date: "2020-04-30", title: "浅谈发电厂的环保问题", url: "https://www.cnblogs.com/Y15BeTa/p/12811531.html", tags: ["作文"]}
+- {date: "2020-04-18", title: "啊♂这（）", url: "https://www.cnblogs.com/Y15BeTa/p/12725439.html", tags: ["随笔"]}
+- {date: "2020-03-31", title: "本地MD搬运", url: "https://www.cnblogs.com/Y15BeTa/p/MD.html", tags: ["随笔"]}
+- {date: "2020-03-01", title: "高考作文专题", url: "https://www.cnblogs.com/Y15BeTa/p/12392165.html", tags: ["作文"]}
+- {date: "2020-02-23", title: "如今已是遥远的梦——本不该存在的退役记", url: "https://www.cnblogs.com/Y15BeTa/p/farewell.html", tags: ["OI"]}
+- {date: "2019-11-15", title: "奇奇怪怪的错误收集 （鸽）", url: "https://www.cnblogs.com/Y15BeTa/p/11774446.html", tags: ["OI"]}
+- {date: "2019-11-14", title: "2019CSP-S2专题", url: "https://www.cnblogs.com/Y15BeTa/p/11863280.html", tags: ["OI"]}
 - {date: "2019-11-13", title: "模拟赛 ——“与” 小象涂色 行动！行动！", url: "https://www.cnblogs.com/Y15BeTa/p/11853026.html", tags: ["位运算", "分层图", "最短路", "期望"]}
 - {date: "2019-11-12", title: "一道小模拟——洛谷 P4711 「化学」相对分子质量", url: "https://www.cnblogs.com/Y15BeTa/p/11846146.html", tags: ["模拟"]}
 - {date: "2019-11-12", title: "经典树状数组/线段树思想学习——[SDOI2009]HH的项链/NOI.ac#44. color", url: "https://www.cnblogs.com/Y15BeTa/p/11845310.html", tags: ["树状数组", "线段树"]}
 - {date: "2019-11-11", title: "Vijos - P1201高低位交换（模拟/位运算）", url: "https://www.cnblogs.com/Y15BeTa/p/11836591.html", tags: ["位运算"]}
 - {date: "2019-11-10", title: "悬线法 洛谷 P1387 最大正方形 P1681 最大正方形II P1736 创意吃鱼法", url: "https://www.cnblogs.com/Y15BeTa/p/11832124.html", tags: ["动态规划", "悬线法"]}
-- {date: "2019-11-05", title: "Y15BeTa——Layz最菜的OIer", url: "https://www.cnblogs.com/Y15BeTa/p/11797762.html", tags: []}
+- {date: "2019-11-05", title: "Y15BeTa——Layz最菜的OIer", url: "https://www.cnblogs.com/Y15BeTa/p/11797762.html", tags: ["OI"]}
 - {date: "2019-11-04", title: "P1840 Color the Axis_NOI导刊2011提高（05）", url: "https://www.cnblogs.com/Y15BeTa/p/11791458.html", tags: ["并查集", "线段树"]}
 - {date: "2019-11-03", title: "Tarjan板子们", url: "https://www.cnblogs.com/Y15BeTa/p/11787301.html", tags: ["割点和桥", "强连通分量", "最近公共祖先"]}
-- {date: "2019-11-02", title: "您已到达6300公里深度 速度8公里/秒 正在穿过地心 （原置顶）", url: "https://www.cnblogs.com/Y15BeTa/p/todo.html", tags: []}
-- {date: "2019-11-01", title: "其实，我可以假装这篇随笔的名字很长，很长", url: "https://www.cnblogs.com/Y15BeTa/p/OI.html", tags: []}
+- {date: "2019-11-02", title: "您已到达6300公里深度 速度8公里/秒 正在穿过地心 （原置顶）", url: "https://www.cnblogs.com/Y15BeTa/p/todo.html", tags: ["随笔"]}
+- {date: "2019-11-01", title: "其实，我可以假装这篇随笔的名字很长，很长", url: "https://www.cnblogs.com/Y15BeTa/p/OI.html", tags: ["随笔"]}
 - {date: "2019-10-26", title: "SegmentTree_2 ( PushDown )", url: "https://www.cnblogs.com/Y15BeTa/p/11745489.html", tags: ["线段树"]}
 - {date: "2019-10-23", title: "传染病控制", url: "https://www.cnblogs.com/Y15BeTa/p/11728577.html", tags: ["搜索"]}
 - {date: "2019-10-22", title: "运输计划（倍增95pts）", url: "https://www.cnblogs.com/Y15BeTa/p/11722161.html", tags: ["二分答案", "最近公共祖先", "树上差分"]}
-- {date: "2019-10-16", title: "现在SimpleMemory的CSS(by BNDong)", url: "https://www.cnblogs.com/Y15BeTa/p/11685646.html", tags: []}
-- {date: "2019-10-14", title: "I AK IOI", url: "https://www.cnblogs.com/Y15BeTa/p/11674364.html", tags: []}
-- {date: "2019-10-03", title: "曾经SimpleMemory的CSS", url: "https://www.cnblogs.com/Y15BeTa/p/11620048.html", tags: []}
+- {date: "2019-10-16", title: "现在SimpleMemory的CSS(by BNDong)", url: "https://www.cnblogs.com/Y15BeTa/p/11685646.html", tags: ["美化"]}
+- {date: "2019-10-14", title: "I AK IOI", url: "https://www.cnblogs.com/Y15BeTa/p/11674364.html", tags: ["OI"]}
+- {date: "2019-10-03", title: "曾经SimpleMemory的CSS", url: "https://www.cnblogs.com/Y15BeTa/p/11620048.html", tags: ["美化"]}
 - {date: "2019-10-02", title: "幼儿园战争", url: "https://www.cnblogs.com/Y15BeTa/p/11617704.html", tags: ["并查集", "模拟"]}
-- {date: "2019-09-30", title: "炸掉卡西欧991CNX", url: "https://www.cnblogs.com/Y15BeTa/p/11612155.html", tags: []}
+- {date: "2019-09-30", title: "炸掉卡西欧991CNX", url: "https://www.cnblogs.com/Y15BeTa/p/11612155.html", tags: ["折腾"]}
 - {date: "2019-09-28", title: "LuoguP1131选择客栈", url: "https://www.cnblogs.com/Y15BeTa/p/11601527.html", tags: ["模拟", "递推"]}
-- {date: "2019-09-25", title: "2019CSP-S2养成任务", url: "https://www.cnblogs.com/Y15BeTa/p/11583965.html", tags: []}
+- {date: "2019-09-25", title: "2019CSP-S2养成任务", url: "https://www.cnblogs.com/Y15BeTa/p/11583965.html", tags: ["OI"]}
 - {date: "2019-09-23", title: "NOIP2013&amp;NOIP2018&amp;USACO 三倍经验铺路题巧妙解法", url: "https://www.cnblogs.com/Y15BeTa/p/11570127.html", tags: ["模拟"]}
 - {date: "2019-09-16", title: "受欢迎的牛（Tarjan缩点模板）", url: "https://www.cnblogs.com/Y15BeTa/p/11525295.html", tags: ["强连通分量"]}
 - {date: "2019-08-29", title: "Luogu P4145 上帝造题的七分钟2 / 花神游历各国", url: "https://www.cnblogs.com/Y15BeTa/p/11430098.html", tags: ["线段树"]}
 - {date: "2019-08-25", title: "Luogu P1077 摆花 NOIP2012pjT3", url: "https://www.cnblogs.com/Y15BeTa/p/11407080.html", tags: ["动态规划"]}
 - {date: "2019-08-24", title: "Nowcoder deco的abs", url: "https://www.cnblogs.com/Y15BeTa/p/11404519.html", tags: ["数论", "模拟"]}
-- {date: "2019-08-23", title: "普天同庆", url: "https://www.cnblogs.com/Y15BeTa/p/11401855.html", tags: []}
-- {date: "2019-08-19", title: "读入优化板子", url: "https://www.cnblogs.com/Y15BeTa/p/inout.html", tags: []}
+- {date: "2019-08-23", title: "普天同庆", url: "https://www.cnblogs.com/Y15BeTa/p/11401855.html", tags: ["OI"]}
+- {date: "2019-08-19", title: "读入优化板子", url: "https://www.cnblogs.com/Y15BeTa/p/inout.html", tags: ["OI"]}
 - {date: "2019-08-18", title: "Luogu P1073 最优贸易（NOIp提高组 2009）分层图最短路写法", url: "https://www.cnblogs.com/Y15BeTa/p/11372897.html", tags: ["分层图", "最短路"]}
 - {date: "2019-08-11", title: "Luogu P4394 [BOI2008]Elect 选举", url: "https://www.cnblogs.com/Y15BeTa/p/11334413.html", tags: ["动态规划", "背包问题"]}
 - {date: "2019-08-09", title: "Luogu P1164小A点菜", url: "https://www.cnblogs.com/Y15BeTa/p/11330081.html", tags: ["动态规划", "背包问题"]}
 - {date: "2019-08-08", title: "Luogu P2055 [ZJOI2009]假期的宿舍", url: "https://www.cnblogs.com/Y15BeTa/p/11324413.html", tags: ["二分图", "匈牙利算法"]}
 - {date: "2019-08-07", title: "CF786B Legacy（线段树优化建图+最短路）", url: "https://www.cnblogs.com/Y15BeTa/p/11318060.html", tags: ["最短路", "线段树"]}
-- {date: "2019-08-06", title: "遇见好链接（我还并没有看）", url: "https://www.cnblogs.com/Y15BeTa/p/11312465.html", tags: []}
+- {date: "2019-08-06", title: "遇见好链接（我还并没有看）", url: "https://www.cnblogs.com/Y15BeTa/p/11312465.html", tags: ["收藏"]}
 - {date: "2019-08-05", title: "LuoguP1113 杂务", url: "https://www.cnblogs.com/Y15BeTa/p/11305817.html", tags: ["递推"]}
 - {date: "2019-08-04", title: "Luogu P1407 [国家集训队]稳定婚姻 （二分图写法）", url: "https://www.cnblogs.com/Y15BeTa/p/11298438.html", tags: ["二分图", "匈牙利算法"]}
 - {date: "2019-08-03", title: "LuoguP1131 [ZJOI2007]时态同步", url: "https://www.cnblogs.com/Y15BeTa/p/11294117.html", tags: ["动态规划", "树形dp"]}
@@ -55,21 +55,21 @@
 - {date: "2019-07-30", title: "战略游戏Luogu2016", url: "https://www.cnblogs.com/Y15BeTa/p/11269027.html", tags: ["动态规划", "树形dp"]}
 - {date: "2019-07-27", title: "Luogu1640 连续攻击游戏", url: "https://www.cnblogs.com/Y15BeTa/p/11255065.html", tags: ["二分图", "匈牙利算法", "并查集"]}
 - {date: "2019-07-24", title: "二分图匹配（Luogu3386）", url: "https://www.cnblogs.com/Y15BeTa/p/11235921.html", tags: ["二分图", "匈牙利算法"]}
-- {date: "2019-07-10", title: "一些神仙的好东西", url: "https://www.cnblogs.com/Y15BeTa/p/11165835.html", tags: []}
+- {date: "2019-07-10", title: "一些神仙的好东西", url: "https://www.cnblogs.com/Y15BeTa/p/11165835.html", tags: ["收藏"]}
 - {date: "2019-06-21", title: "Luogu P3275 糖果", url: "https://www.cnblogs.com/Y15BeTa/p/Luogu3275.html", tags: ["差分约束"]}
 - {date: "2019-06-13", title: "两道递推公式题的解题报告", url: "https://www.cnblogs.com/Y15BeTa/p/11013624.html", tags: ["递推"]}
 - {date: "2019-06-09", title: "Luogu1993小K的农场", url: "https://www.cnblogs.com/Y15BeTa/p/10992728.html", tags: ["差分约束"]}
-- {date: "2019-06-06", title: "博客还需优化", url: "https://www.cnblogs.com/Y15BeTa/p/10987250.html", tags: []}
+- {date: "2019-06-06", title: "博客还需优化", url: "https://www.cnblogs.com/Y15BeTa/p/10987250.html", tags: ["建站"]}
 - {date: "2019-06-04", title: "次短路LuoguP2865", url: "https://www.cnblogs.com/Y15BeTa/p/10976977.html", tags: ["最短路"]}
 - {date: "2019-06-02", title: "飞行路线Luogu4568", url: "https://www.cnblogs.com/Y15BeTa/p/10962183.html", tags: ["分层图", "最短路"]}
 - {date: "2019-06-01", title: "堆优化Dijkstra(Luogu 4779)", url: "https://www.cnblogs.com/Y15BeTa/p/10960139.html", tags: ["最短路"]}
-- {date: "2019-05-12", title: "2019四等奖的清明节征文", url: "https://www.cnblogs.com/Y15BeTa/p/10851174.html", tags: []}
+- {date: "2019-05-12", title: "2019四等奖的清明节征文", url: "https://www.cnblogs.com/Y15BeTa/p/10851174.html", tags: ["作文"]}
 - {date: "2019-03-29", title: "Luogu P1072 Hankson的趣味题", url: "https://www.cnblogs.com/Y15BeTa/p/Luogu1072.html", tags: ["数论"]}
 - {date: "2019-02-07", title: "Loj10022 埃及分数(迭代加深搜索IDDFS)", url: "https://www.cnblogs.com/Y15BeTa/p/loj10022.html", tags: ["搜索"]}
-- {date: "2019-02-06", title: "其实水瓶跟你很合(论证收集)", url: "https://www.cnblogs.com/Y15BeTa/p/Aquarius.html", tags: []}
+- {date: "2019-02-06", title: "其实水瓶跟你很合(论证收集)", url: "https://www.cnblogs.com/Y15BeTa/p/Aquarius.html", tags: ["随笔"]}
 - {date: "2019-02-03", title: "Luogu P1731 生日蛋糕(dfs剪枝)", url: "https://www.cnblogs.com/Y15BeTa/p/luogu1731.html", tags: ["搜索"]}
 - {date: "2019-02-02", title: "Luogu P3956 棋盘(dfs剪枝)", url: "https://www.cnblogs.com/Y15BeTa/p/luogu3956.html", tags: ["搜索"]}
-- {date: "2019-01-27", title: "博客搭建祭", url: "https://www.cnblogs.com/Y15BeTa/p/10326062.html", tags: []}
+- {date: "2019-01-27", title: "博客搭建祭", url: "https://www.cnblogs.com/Y15BeTa/p/10326062.html", tags: ["建站"]}
 - {date: "2019-01-26", title: "Luogu1120 小木棍题解dfs剪枝(转)", url: "https://www.cnblogs.com/Y15BeTa/p/luogu1120.html", tags: ["搜索"]}
 - {date: "2019-01-25", title: "最小生成树Kruskal模板题", url: "https://www.cnblogs.com/Y15BeTa/p/10319491.html", tags: ["最小生成树"]}
-- {date: "2019-01-24", title: "Y15BeTa蜂鸣器-演奏版-简化版", url: "https://www.cnblogs.com/Y15BeTa/p/10315364.html", tags: []}
+- {date: "2019-01-24", title: "Y15BeTa蜂鸣器-演奏版-简化版", url: "https://www.cnblogs.com/Y15BeTa/p/10315364.html", tags: ["蜂鸣器"]}

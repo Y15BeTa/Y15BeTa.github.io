@@ -545,3 +545,15 @@ body::before{
 .tag-filters{margin-top:16px; gap:6px}
 .chip-n{opacity:.55; margin-left:4px; font-size:10px; letter-spacing:0}
 .tag-filter-info{margin:8px 0 0; font-size:12.5px; color:var(--ink-soft)}
+/* ── 全部博文页：标签分类行 ───────────────────────── */
+.tag-filters.tag-groups{display:block; margin-top:16px}
+.tag-row{display:flex; align-items:flex-start; gap:10px; margin-top:7px}
+.tag-row:first-child{margin-top:0}
+.tag-row-name{flex:0 0 58px; padding-top:6px; font-family:var(--mono); font-size:10.5px;
+  letter-spacing:.05em; color:var(--ink-soft); white-space:nowrap}
+.tag-row-chips{display:flex; flex-wrap:wrap; gap:6px; align-items:center; min-width:0}
+.tag-hint{margin-left:2px; font-size:11px; color:var(--ink-faint)}
+@media (max-width:560px){
+  .tag-row{flex-direction:column; gap:4px}
+  .tag-row-name{padding-top:0}
+}

@@ -7,7 +7,7 @@ permalink: /archive/
   <h1 class="page-title">全部博文</h1>
   <p class="lede">站内 {{ site.posts | size }} 篇，博客园旧文 {{ site.data.old_posts | size }} 篇，一共 {{ site.posts.size | plus: site.data.old_posts.size }} 篇。<br>按时间往下看，或者点一个标签筛一筛。</p>
 
-  <div class="tl-filters tag-filters" id="tag-filters" role="group" aria-label="按标签筛选"></div>
+  <div class="tag-filters tag-groups" id="tag-filters" role="group" aria-label="按标签筛选"></div>
   <p class="tag-filter-info" id="tag-filter-info" aria-live="polite" hidden></p>
 
   <div id="archive-list">
@@ -43,6 +43,7 @@ permalink: /archive/
   {%- endif %}
 </section>
 
+<script>window.__tagGroups = {{ site.data.tag_groups.groups | jsonify }};</script>
 <script>
 (function () {
   var list = document.getElementById('archive-list');
@@ -61,8 +62,8 @@ permalink: /archive/
     total++;
   });
 
-  var names = Object.keys(counts).filter(function (k) { return k !== ''; });
-  names.sort(function (a, b) { return counts[b] - counts[a] || a.localeCompare(b, 'zh-Hans-CN'); });
+  var chips = [];
+  var current = 'all';
 
   function makeChip(label, value, n) {
     var b = document.createElement('button');
@@ -70,20 +71,44 @@ permalink: /archive/
     b.type = 'button';
     b.setAttribute('data-tag', value);
     b.innerHTML = label + '<span class="chip-n">' + n + '</span>';
-    box.appendChild(b);
+    chips.push(b);
     return b;
   }
 
-  var chips = [makeChip('全部', 'all', total)];
-  names.forEach(function (t) { chips.push(makeChip(t, t, counts[t])); });
-  if (counts['']) chips.push(makeChip('未打标签', '', counts['']));
+  function addRow(name, nodes) {
+    var row = document.createElement('div');
+    row.className = 'tag-row';
+    var nm = document.createElement('span');
+    nm.className = 'tag-row-name';
+    nm.textContent = name;
+    var wrap = document.createElement('div');
+    wrap.className = 'tag-row-chips';
+    nodes.forEach(function (n) { wrap.appendChild(n); });
+    row.appendChild(nm);
+    row.appendChild(wrap);
+    box.appendChild(row);
+  }
+
+  var top = [makeChip('全部', 'all', total)];
+  var hint = document.createElement('span');
+  hint.className = 'tag-hint';
+  hint.textContent = '点标签筛选 · 再点一次取消';
+  top.push(hint);
+  addRow('筛选', top);
+
+  (window.__tagGroups || []).forEach(function (g) {
+    var nodes = (g.tags || []).filter(function (t) { return counts[t]; })
+      .map(function (t) { return makeChip(t, t, counts[t]); });
+    if (nodes.length) addRow(g.name, nodes);
+  });
 
   function apply(value) {
+    current = value;
     chips.forEach(function (c) { c.classList.toggle('is-on', c.getAttribute('data-tag') === value); });
     var shown = 0;
     items.forEach(function (it) {
       var ts = (it.getAttribute('data-tags') || '').split('|').filter(Boolean);
-      var ok = value === 'all' || (value === '' ? ts.length === 0 : ts.indexOf(value) >= 0);
+      var ok = value === 'all' || ts.indexOf(value) >= 0;
       it.style.display = ok ? '' : 'none';
       if (ok) shown++;
     });
@@ -99,16 +124,15 @@ permalink: /archive/
       info.hidden = true;
     } else {
       info.hidden = false;
-      info.textContent = value === ''
-        ? '未打标签的文章：' + shown + ' 篇'
-        : '标签「' + value + '」：' + shown + ' 篇';
+      info.textContent = '标签「' + value + '」：' + shown + ' 篇';
     }
   }
 
   box.addEventListener('click', function (e) {
     var b = e.target.closest('.chip');
     if (!b) return;
-    apply(b.getAttribute('data-tag'));
+    var v = b.getAttribute('data-tag');
+    apply(v === current ? 'all' : v);
   });
 })();
 </script>
