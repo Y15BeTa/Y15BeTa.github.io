@@ -55,11 +55,11 @@
 
   <details class="music-box">
     <summary class="theme-switch-title">音乐 · 22/7</summary>
-    <div class="music-list">
+    <select id="music-select" class="music-select" aria-label="选择 22/7 的歌">
       {%- for sg in site.data.music.songs %}
-      <button type="button" class="music-song" data-id="{{ sg.id }}">{{ sg.name }}</button>
+      <option value="{{ sg.id }}"{% if forloop.first %} selected{% endif %}>{{ sg.name }}</option>
       {%- endfor %}
-    </div>
+    </select>
     <div class="music-player">
       <iframe id="music-frame" title="网易云音乐播放器" loading="lazy"
         src="https://music.163.com/outchain/player?type=2&id={{ site.data.music.songs[0].id }}&auto=0&height=66"></iframe>
@@ -152,18 +152,11 @@
 
 <script>
 (function () {
-  var btns = document.querySelectorAll('.music-song');
+  var sel = document.getElementById('music-select');
   var frame = document.getElementById('music-frame');
-  if (!btns.length || !frame) return;
-  function mark(id) {
-    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('is-on', btns[i].getAttribute('data-id') === id);
-  }
-  for (var i = 0; i < btns.length; i++) {
-    btns[i].addEventListener('click', function () {
-      var id = this.getAttribute('data-id');
-      frame.src = 'https://music.163.com/outchain/player?type=2&id=' + id + '&auto=1&height=66';
-      mark(id);
-    });
-  }
+  if (!sel || !frame) return;
+  sel.addEventListener('change', function () {
+    frame.src = 'https://music.163.com/outchain/player?type=2&id=' + sel.value + '&auto=1&height=66';
+  });
 })();
 </script>

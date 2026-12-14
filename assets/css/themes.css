@@ -224,9 +224,7 @@ html.fx-off-reveal .js-reveal .post-row{opacity:1 !important; transform:none !im
 .music-box > summary::-webkit-details-marker{display:none}
 .music-box > summary::before{content:"▸ "; color:var(--ink-faint)}
 .music-box[open] > summary::before{content:"▾ "}
-.music-list{display:flex; flex-direction:column; gap:1px; margin-bottom:8px}
-.music-song{font:inherit; font-size:11.5px; text-align:left; line-height:1.5; border:0; background:none;
-  padding:4px 6px; border-radius:6px; color:var(--ink-soft); cursor:pointer}
-.music-song:hover{background:var(--sky-tint); color:var(--sky)}
-.music-song.is-on{background:var(--sky-tint); color:var(--sky-deep); font-weight:600}
+.music-select{display:block; width:100%; font:inherit; font-size:11.5px; padding:5px 8px;
+  border-radius:8px; border:1px solid var(--line-strong); background:var(--panel); color:var(--ink);
+  margin-bottom:8px; cursor:pointer}
 .music-player iframe{width:100%; height:66px; border:0; border-radius:8px; display:block}
