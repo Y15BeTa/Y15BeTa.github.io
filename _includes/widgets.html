@@ -121,11 +121,12 @@
 
     // 马卡龙色：粉 / 奶黄 / 薄荷 / 雾蓝 / 藕紫，饱和度都很低
     var COLORS = [
-      '244,172,197',
-      '242,212,140',
-      '166,222,182',
-      '158,193,242',
-      '196,178,238'
+      '255,200,221',   // 草莓奶
+      '255,214,186',   // 蜜桃
+      '255,229,163',   // 奶黄
+      '184,232,200',   // 薄荷
+      '184,216,255',   // 天蓝
+      '216,200,255'    // 淡紫
     ];
 
     function rnd(a, b) { return a + Math.random() * (b - a); }
@@ -136,10 +137,11 @@
       var n = Math.min(64, Math.max(22, Math.round(W / 24)));
       pts = [];
       for (var i = 0; i < n; i++) {
+        var hx = rnd(0, W), hy = rnd(0, H);
         pts.push({
-          x: rnd(0, W), y: rnd(0, H),
+          x: hx, y: hy, hx: hx, hy: hy,
           vx: rnd(-0.22, 0.22), vy: rnd(-0.18, 0.18),
-          r: rnd(1.2, 2.2),
+          r: rnd(1.4, 2.5),
           c: COLORS[i % COLORS.length]
         });
       }
@@ -172,8 +174,11 @@
 
         // 没被吸住时：随机游走，让粒子自己散开，不会永远粘成一团
         if (!pulled) {
-          p.vx += (Math.random() - 0.5) * 0.25;
-          p.vy += (Math.random() - 0.5) * 0.25;
+          // 缓回原位：鼠标走远后粒子自动散开回原样
+          p.vx += (p.hx - p.x) * 0.0008;
+          p.vy += (p.hy - p.y) * 0.0008;
+          p.vx += (Math.random() - 0.5) * 0.12;
+          p.vy += (Math.random() - 0.5) * 0.12;
         }
 
         // 阻尼 + 限速，避免越聚越快
@@ -191,16 +196,16 @@
           var q = pts[j];
           var dx = p.x - q.x, dy = p.y - q.y, d2 = dx * dx + dy * dy;
           if (d2 < LINK2) {
-            var a = (1 - d2 / LINK2) * 0.62;
+            var a = (1 - d2 / LINK2) * 0.85;
             ctx.strokeStyle = 'rgba(' + p.c + ',' + a.toFixed(3) + ')';
-            ctx.lineWidth = 1.3;
+            ctx.lineWidth = 1.5;
             ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
           }
         }
 
         var mx = p.x - mouse.x, my = p.y - mouse.y, md2 = mx * mx + my * my;
         if (md2 < MLINK2) {
-          var ma = (1 - md2 / MLINK2) * 0.9;
+          var ma = (1 - md2 / MLINK2) * 1;
           ctx.strokeStyle = 'rgba(' + p.c + ',' + ma.toFixed(3) + ')';
           ctx.lineWidth = 1.2;
           ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
@@ -208,7 +213,7 @@
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(' + p.c + ',0.95)';
+        ctx.fillStyle = 'rgb(' + p.c + ')';
         ctx.fill();
       }
       if (live) raf = requestAnimationFrame(frame);
