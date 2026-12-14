@@ -98,152 +98,170 @@ html[data-theme="dark"] .theme-btn.is-on{background:var(--sky); color:#0d2033}
 html[data-theme="dark"] .side-links .dot,
 html[data-theme="dark"] .panel-foot .dot{color:#4d6075}
 
-/* ════════════════ Y2K · 蓝天绿草（Frutiger Aero）════════════════ */
+/* Y2K · Frutiger Aero. Skyline adapted from y2k-city.jpg (Carol M. Highsmith).
+   The globe uses the GSHHG land/sea mask distributed with basemap-data. */
+.aero-toggle{display:none}
+#aero-tools{display:contents}
 html[data-theme="y2k"]{
-  --bg:#c8e9ff;
-  --panel:rgba(255,255,255,.8);
-  --panel-strong:rgba(255,255,255,.86);
-  --ink:#123a5c; --ink-soft:#3f6785; --ink-faint:#7ba0b8;
-  --sky:#1b7fd4; --sky-deep:#0e5fae; --sky-tint:#d8edff;
-  --amber:#b07d28; --amber-tint:#fdf4e4;
-  --teal:#2b8078; --teal-tint:#e8f6f4;
-  --violet:#6f5bb8; --violet-tint:#f1edfb;
-  --line:#bcdcf2; --line-strong:#8fc0e4;
-  background:#9fd4ff;
+  --bg:#0067af; --panel:#f2fbff; --ink:#09365e; --ink-soft:#315a79; --ink-faint:#426e8d;
+  --sky:#0067b6; --sky-deep:#004587; --sky-tint:#d9f0ff; --line:#bfdff2; --line-strong:#7ebce3;
+  --bar:62px; --scene:min(100vw,1920px); --page:min(1140px,92%);
+  --lens:linear-gradient(#faffff,#d6f3ff 47%,#a7dafa 51%,#efffff);
+  --active:linear-gradient(#62e6ff,#139de9 45%,#0066c0 51%,#034caa 73%,#0ebffc);
   color-scheme:light;
 }
-/* 天空 + 云 + 草地 */
+html[data-theme="y2k"] ::selection{background:#99ebfe;color:#033975}
+/* Match the water at the lower edge of the panorama. */
 html[data-theme="y2k"] body::before{
-  background-color:#3fa3f4;
-  background-image:
-    linear-gradient(180deg, transparent 79%, #5ccf37 79%, #3aa723 92%, #2a8a1c 100%),
-    radial-gradient(ellipse 300px 74px at 16% 11%, rgba(255,255,255,.95) 0 55%, transparent 72%),
-    radial-gradient(ellipse 220px 60px at 55% 5%, rgba(255,255,255,.85) 0 55%, transparent 72%),
-    radial-gradient(ellipse 340px 88px at 87% 16%, rgba(255,255,255,.9) 0 55%, transparent 72%),
-    linear-gradient(180deg, #1c74d6 0%, #3fa3f4 30%, #7fd0ff 55%, #b9edff 80%);
-  background-size:100% 100%;
-  background-repeat:no-repeat;
+  background:linear-gradient(#0081c4 calc(var(--bar) + var(--scene)*.4),#004881 max(100%,calc(var(--bar) + var(--scene)*.7)));
 }
-html[data-theme="y2k"] ::selection{background:#b9e4ff; color:#0c3a5e}
-
-/* 场景层：太阳、高楼、树、水环、水珠 */
-.y2k-scene{display:none}
-html[data-theme="y2k"] .y2k-scene{
-  display:block; position:fixed; inset:0; z-index:-1; pointer-events:none;
-  background:url("../bg/y2k-scene.svg") center bottom / 100% auto no-repeat;
+html[data-theme="y2k"] .layout-sidebar{position:relative;isolation:isolate}
+html[data-theme="y2k"] body:not(.has-sidebar) main.wrap{background:var(--panel);padding:28px;border-radius:16px;margin-block:36px}
+html[data-theme="y2k"] .site-footer :is(.footer-meta,.footer-note){color:#dcf6ff}
+html[data-theme="y2k"] .layout-sidebar::before,
+html[data-theme="y2k"] .layout-sidebar::after{
+  content:"";position:absolute;top:var(--bar);left:50%;transform:translateX(-50%);pointer-events:none;z-index:-1;
+  width:var(--scene);aspect-ratio:5/2;background:url(../bg/aero-dawn.webp) center top/100% auto no-repeat;
 }
-.y2k-sun{display:none}
-html[data-theme="y2k"] .y2k-sun{
-  display:block; position:fixed; z-index:30; top:-190px; right:-190px;
-  width:520px; height:520px; border-radius:50%; pointer-events:none;
-  background:radial-gradient(circle, rgba(255,255,255,.82) 0%, rgba(255,252,235,.5) 22%, rgba(255,255,255,.16) 44%, rgba(255,255,255,0) 68%);
-  mix-blend-mode:screen; filter:blur(2px);
+html[data-theme="y2k"] .layout-sidebar::after{
+  background:linear-gradient(105deg, transparent 39%,#a4f6ff66 46%,#fff 50%,#bdffff80 53%,transparent 61%) 160% 0 / 42% 100% no-repeat,
+    url(../bg/aero-caustics.webp) 0 0 / 256px 128px repeat;
+  mask:url(../bg/aero-current.webp) center top / 100% 100% no-repeat;
+  animation:river-light 6s linear infinite;
 }
-html[data-theme="y2k"] .y2k-scene i{
-  position:absolute; bottom:.5%; width:280px; height:90px; border:2px solid rgba(255,255,255,.85);
-  border-radius:50%; opacity:0; animation:y2k-ripple 7s linear infinite;
-}
-html[data-theme="y2k"] .y2k-scene i:nth-child(1){left:5%}
-html[data-theme="y2k"] .y2k-scene i:nth-child(2){left:9%; animation-delay:2.3s}
-html[data-theme="y2k"] .y2k-scene i:nth-child(3){left:2%; animation-delay:4.6s}
-html[data-theme="y2k"] .y2k-scene i:nth-child(4){left:76%}
-html[data-theme="y2k"] .y2k-scene i:nth-child(5){left:80%; animation-delay:2.3s}
-html[data-theme="y2k"] .y2k-scene i:nth-child(6){left:72%; animation-delay:4.6s}
-@keyframes y2k-ripple{0%{transform:scale(.25); opacity:.9} 100%{transform:scale(1.6); opacity:0}}
-@media (prefers-reduced-motion: reduce){html[data-theme="y2k"] .y2k-scene i{animation:none; opacity:.5}}
-
-/* 面板变成窗口：圆角变小、白边、硬阴影 */
-html[data-theme="y2k"] .card,
-html[data-theme="y2k"] .stat{
-  position:relative;
-  border:1px solid rgba(255,255,255,.9);
-  background-color:var(--panel);
-  background-image:url("../bg/y2k-drop.svg"), url("../bg/y2k-drop.svg");
-  background-repeat:no-repeat;
-  background-position:right 14px bottom 12px, right 46px bottom 40px;
-  background-size:30px 30px, 14px 14px;
-  border-radius:9px;
-  box-shadow:0 0 0 1px #8fc0e4, 3px 4px 0 rgba(25,85,145,.22), inset 0 1px 0 rgba(255,255,255,.75);
-  -webkit-backdrop-filter:blur(10px) saturate(1.15);
-  backdrop-filter:blur(10px) saturate(1.15);
-}
-/* 窗口标题栏（::before） + 三个小按钮（::after） */
-html[data-theme="y2k"] .card::before,
-html[data-theme="y2k"] .stat::before{
-  content:"✿ 我的小屋";
-  position:absolute; left:0; right:0; top:0; height:24px; line-height:24px;
-  padding:0 10px; font-family:var(--mono); font-size:11px; letter-spacing:.05em; color:#fff;
-  text-shadow:0 1px 1px #0b4a86;
-  background:linear-gradient(180deg,#7cc8fb 0%, #3d9ae6 44%, #1f79c8 55%, #2c8ada 100%);
-  border-bottom:1px solid #0f5d9d;
-  border-radius:8px 8px 0 0;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.65);
-}
-html[data-theme="y2k"] .card::after,
-html[data-theme="y2k"] .stat::after{
-  content:"─  ▢  ✕";
-  position:absolute; top:0; right:9px; height:24px; line-height:24px;
-  font-size:10px; letter-spacing:2px; color:#fff; text-shadow:0 1px 1px #0b4a86;
-  pointer-events:none;
-}
-html[data-theme="y2k"] .card{padding-top:42px}
-html[data-theme="y2k"] .stat{padding-top:36px}
-
-/* 侧栏：Aero 玻璃窗口 + 标题条 */
+@keyframes river-light{from{background-position:-75% 0,0 0}to{background-position:175% 0,256px 0}}
+@media(prefers-reduced-motion:reduce){html[data-theme="y2k"] .layout-sidebar::after{display:none}}
+/* Reuse the site's navigation and controls, including their saved settings. */
 html[data-theme="y2k"] .side{
-  padding-top:44px;
-  background:linear-gradient(180deg, rgba(255,255,255,.82) 0%, rgba(214,243,255,.62) 42%, rgba(255,255,255,.72) 100%);
-  -webkit-backdrop-filter:blur(14px) saturate(1.2);
-  backdrop-filter:blur(14px) saturate(1.2);
-  border-right:1px solid rgba(255,255,255,.8);
-  box-shadow:inset -1px 0 0 rgba(100,170,220,.35), 6px 0 22px rgba(30,100,160,.15);
+  position:relative;width:100%;height:calc(var(--bar) + var(--scene)*.278);min-height:0;overflow:visible;
+  display:grid;grid-template-columns:auto auto 1fr auto auto;grid-template-rows:var(--bar);align-items:center;
+  gap:0 12px;padding:0 max(calc((100% - 1140px)/2),4%);border:none;background:none;box-shadow:none;z-index:10;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
 }
 html[data-theme="y2k"] .side::before{
-  content:"✿ 我的小屋";
-  position:absolute; left:0; right:0; top:0; height:24px; line-height:24px; padding:0 12px;
-  font-family:var(--mono); font-size:11px; letter-spacing:.05em; color:#fff; text-shadow:0 1px 1px #0b4a86;
-  background:linear-gradient(180deg,#7cc8fb 0%, #3d9ae6 44%, #1f79c8 55%, #2c8ada 100%);
-  border-bottom:1px solid #0f5d9d; box-shadow:inset 0 1px 0 rgba(255,255,255,.65);
+  content:"";position:absolute;inset:0 0 auto;height:var(--bar);z-index:-1;
+  background:linear-gradient(#2588cd,#08539b 48%,#00367c 50%,#0058a2 90%,#079ddd);
+  box-shadow:inset 0 1px #87e7ff,inset 0 -1px #9aefff,0 2px 7px #002f6877;
 }
-html[data-theme="y2k"] .side-avatar{border-color:#cfe9ff;
-  background:linear-gradient(135deg,#ffffff,#cdeaff);
-  box-shadow:0 0 0 3px rgba(255,255,255,.55), 0 6px 16px rgba(40,120,180,.2)}
-
-/* 按钮：98/XP 立体小按钮 */
-html[data-theme="y2k"] .chip{background:linear-gradient(180deg,#ffffff,#e6f4ff 48%,#cde8fb 52%,#eef9ff);
-  border:1px solid #fff; color:#124a70; box-shadow:1px 1px 0 #86b6d8;}
-html[data-theme="y2k"] .chip:hover{background:linear-gradient(180deg,#fff,#e0f2ff 48%,#c0e2fa 52%,#ecf8ff); border-color:#fff}
-html[data-theme="y2k"] .chip.is-on{background:linear-gradient(180deg,#8ed0ff,#2f8fe0 48%,#1e72c4 52%,#3a98e2);
-  color:#fff; border-color:#fff; box-shadow:1px 1px 0 #0f5a9c; text-shadow:0 1px 1px #0b4a86}
-html[data-theme="y2k"] .theme-btn{background:linear-gradient(180deg,#ffffff,#e9f5ff 48%,#d2eafc 52%,#f1faff);
-  border:1px solid #fff; color:#15557f; box-shadow:1px 1px 0 #86b6d8}
-html[data-theme="y2k"] .theme-btn.is-on{background:linear-gradient(180deg,#8ed0ff,#2f8fe0 48%,#1e72c4 52%,#3a98e2);
-  color:#fff}
-html[data-theme="y2k"] .side-nav a.is-active{background:#d8edff; color:#0e5fae}
-html[data-theme="y2k"] .year{background:#d8edff; color:#0e5fae}
-html[data-theme="y2k"] .bar-fill{background:linear-gradient(90deg,#7ec8ff,#2f8fe0)}
-html[data-theme="y2k"] .bar-track{background:#e4f2fd}
-html[data-theme="y2k"] .footer-meta,
-html[data-theme="y2k"] .footer-note{color:#5c87a5}
-html[data-theme="y2k"] .post-content blockquote{background:#f2fbff; border-left-color:#7dc4f0}
-html[data-theme="y2k"] .post-content code{background:#e6f4fd; color:#12608f}
-html[data-theme="y2k"] .post-content pre{background:#f4fbff}
-html[data-theme="y2k"] .post-content th{background:#e8f5ff}
-
-/* 底部任务栏 */
-html[data-theme="y2k"] body::after{
-  content:"⨀ 开始      ▭ 我的小屋      ▭ 时间线      ▭ 全部博文      ▭ 关于      ▭ RSS";
-  position:fixed; left:0; right:0; bottom:0; z-index:70;
-  height:30px; line-height:30px; padding:0 14px;
-  font-family:var(--mono); font-size:12px; letter-spacing:.03em; color:#fff;
-  text-shadow:0 1px 1px #083a6d; white-space:nowrap; overflow:hidden;
-  background:linear-gradient(180deg,#4aa3ef 0%, #2a7fd2 46%, #1b66b5 54%, #2e87d8 100%);
-  border-top:1px solid #9fd4ff;
-  box-shadow:0 -2px 6px rgba(10,60,110,.25);
-  pointer-events:none;
+html[data-theme="y2k"] .side-avatar{width:40px;height:40px;margin:0;background:var(--lens);border:1px solid white;box-shadow:0 2px 5px #002759,0 0 7px #39deff}
+html[data-theme="y2k"] .side-avatar svg{width:33px;height:33px}
+html[data-theme="y2k"] .side-name{margin:0;font:bold italic 22px/1.2 'Trebuchet MS',sans-serif;color:white;text-shadow:0 2px 3px #002657}
+html[data-theme="y2k"] .side-nav{display:flex;flex-flow:row nowrap;justify-content:center;gap:5px;padding:0;margin:0;border:0}
+html[data-theme="y2k"] .side-nav a{background:none;color:#fff;font-size:14px;margin:0;padding:4px clamp(9px,1.25vw,22px);border:1px solid transparent;border-radius:18px;text-shadow:0 1px 2px #002653;white-space:nowrap}
+html[data-theme="y2k"] .side-nav a:hover{background:#64dbff47;border-color:#6bd6f9}
+html[data-theme="y2k"] .side-nav a.is-active{background:linear-gradient(#d9ff95,#9bdf37 47%,#54ac00 52%,#258a00 80%,#70ce00);border-color:#ddffb5;box-shadow:0 1px 4px #012e57;text-shadow:0 1px 3px #225700}
+html[data-theme="y2k"] .side-nav a span,html[data-theme="y2k"] .side>.theme-switch>.theme-switch-title{display:none}
+html[data-theme="y2k"] .side>.theme-switch{margin:0;padding:0;border:0}
+html[data-theme="y2k"] :is(.aero-toggle,.theme-btn,.chip){background:var(--lens);color:#064778;box-shadow:0 1px 3px #00275787,inset 0 0 2px white;border:1px solid #fff;border-radius:18px;font-weight:600;cursor:pointer}
+html[data-theme="y2k"] :is(.aero-toggle,.theme-btn){display:block;font:500 12px/1.3 sans-serif;padding:6px 12px;white-space:nowrap}
+html[data-theme="y2k"] :is(.aero-toggle,.theme-btn,.chip):hover{filter:brightness(1.08)}
+html[data-theme="y2k"] :is(.theme-btn,.chip).is-on,html[data-theme="y2k"] .aero-toggle[aria-expanded=true]{background:var(--active);color:white;text-shadow:0 1px 2px #00376a}
+html[data-theme="y2k"] #aero-tools{display:none}
+html[data-theme="y2k"] .aero-toggle[aria-expanded=true]+#aero-tools{
+  display:block;position:absolute;top:calc(var(--bar) - 3px);right:max(calc((100% - 1140px)/2),4%);width:min(310px,93%);padding:18px;z-index:2;
+  background:linear-gradient(#fbfeff,#cff1ff);border:2px solid #fff;border-radius:15px;box-shadow:0 8px 22px #002d6e70;
 }
-html[data-theme="y2k"] body{padding-bottom:40px}
-html[data-theme="y2k"] #toTop{bottom:46px}
+html[data-theme="y2k"] .fx-switch{margin:0;padding:0;border:0}
+html[data-theme="y2k"] #aero-tools .theme-switch-title{font-size:13px;font-weight:600;color:var(--sky-deep)}
+/* Keep the left sky clear for live type. */
+html[data-theme="y2k"] :is(.side-site,.side-bio,.side-links){position:absolute;left:calc(50% - var(--scene)*.379);margin:0;color:white;text-shadow:0 2px 5px #003e86}
+html[data-theme="y2k"] .side-site{top:calc(var(--bar) + var(--scene)*.036);font-size:calc(var(--scene)*.041);font-weight:900;line-height:1.25;letter-spacing:.07em;text-shadow:0 2px 0 #70ccff,0 4px 1px #004a99,0 5px 14px #002a72}
+html[data-theme="y2k"] .side-site span{ text-shadow:0 2px 4px #003168;font:500 calc(var(--scene)*.013)/1.5 'Trebuchet MS',sans-serif;color:white;letter-spacing:.14em;margin:6px 0 0 4px}
+html[data-theme="y2k"] .side-bio{top:calc(var(--bar) + var(--scene)*.123);font-size:calc(var(--scene)*.0097);margin-left:4px}
+html[data-theme="y2k"] .side-links{top:calc(var(--bar) + var(--scene)*.152);padding:0;border:0;display:flex;gap:7px;text-shadow:none;font:600 12px/1.6 'Trebuchet MS',sans-serif}
+html[data-theme="y2k"] .side-links .dot{display:none}
+html[data-theme="y2k"] .side-links a{color:white;padding:3px 13px;background:linear-gradient(#2b9bdbeb,#0068b9ed 48%,#004d96ef 52%,#078fd8);border:1px solid #ffffffdf;border-radius:22px;box-shadow:0 2px 6px #073c6e40}
+html[data-theme="y2k"] .main-col,html[data-theme="y2k"] .has-sidebar .site-footer .wrap{width:var(--page);margin:0 auto;padding:0 0 24px;min-height:0}
+html[data-theme="y2k"] :is(.card,.stat-row){
+  border:1px solid white;border-radius:16px;box-shadow:0 0 0 1px #0063a676,0 5px 12px #00366a49,inset 0 2px 2px white;
+  background:linear-gradient(160deg,#fff 0%,#f1fbfff5 46%,#e1f5fff5);backdrop-filter:blur(12px);
+}
+html[data-theme="y2k"] .stat-row{gap:0;padding:13px 0;background:linear-gradient(#ffffffed,#d6f5ffec 52%,#bceaffea 53%,#edfdfff0);border:2px solid #fff}
+html[data-theme="y2k"] .stat{
+  display:grid;grid-template-columns:auto auto 1fr;align-items:center;justify-content:center;gap:0 10px;
+  border:0;border-radius:0;background:none;box-shadow:none;backdrop-filter:none;padding:0 0 0 12%;border-right:1px solid #78b8df;
+}
+html[data-theme="y2k"] .stat:last-child{border:0}
+html[data-theme="y2k"] .stat::before{content:"";grid-row:1/3;width:clamp(48px,4.2vw,64px);aspect-ratio:1;background:url(../bg/aero-icons.webp) 0 0/400% 100% no-repeat}
+html[data-theme="y2k"] .stat:nth-child(2)::before{background-position:33.3333% 0}
+html[data-theme="y2k"] .stat:nth-child(3)::before{background-position:66.6667% 0}
+html[data-theme="y2k"] .stat:nth-child(4)::before{background-position:100% 0}
+html[data-theme="y2k"] .stat .k{font-size:13px;margin:0;color:#114b7d;font-weight:600}
+html[data-theme="y2k"] .stat .s{grid-column:2/4;margin:0;font-size:11px;color:#326489}
+html[data-theme="y2k"] .stat .v{font:bold 25px/1.3 'Trebuchet MS',sans-serif;color:#005297;text-shadow:0 1px white}
+html[data-theme="y2k"] .stat .v small{color:#165884}
+html[data-theme="y2k"] :is(.rail-title,.section-label){font-size:16px;letter-spacing:.03em;color:#004681;font-weight:700}
+html[data-theme="y2k"] .rail-text,html[data-theme="y2k"] .post-row-excerpt{font-size:14px}
+html[data-theme="y2k"] .post-row.slim .post-row-title{font-size:18px;color:#004681}
+html[data-theme="y2k"] .post-row.slim .post-row-title:hover{color:#0086d3}
+html[data-theme="y2k"] .post-row time{font-size:12px;background:var(--lens);border:1px solid #91c7e6}
+html[data-theme="y2k"] .bar-fill{background:linear-gradient(#98f1ff,#0aa1f2 45%,#0065c3 52%,#18b3ff)}
+html[data-theme="y2k"] .bar-track{background:#bedfee}
+@media(min-width:861px){
+  html[data-theme="y2k"] .home-grid{grid-template-columns:minmax(0,1fr) 29%}
+  html[data-theme="y2k"] .home-grid .rail{flex-flow:column nowrap}
+  html[data-theme="y2k"] .home-grid .rail .card{flex:auto}
+}
+@media(max-width:1110px){
+  html[data-theme="y2k"] .side-bio{display:none}
+  html[data-theme="y2k"] .side-links{top:calc(var(--bar) + 13vw)}
+  html[data-theme="y2k"] .stat{padding-left:6%;gap:0 6px}
+  html[data-theme="y2k"] .stat .v{font-size:22px}
+}
+@media(max-width:1000px){
+  html[data-theme="y2k"] .stat-row{grid-template-columns:repeat(4,1fr)}
+  html[data-theme="y2k"] .stat::before{width:38px}
+  html[data-theme="y2k"] .stat .k{font-size:12px}
+  html[data-theme="y2k"] .side{gap:0 7px}
+  html[data-theme="y2k"] .side-nav a{padding:4px 8px}
+  html[data-theme="y2k"] .side-name{font-size:18px}
+  html[data-theme="y2k"] .side-links a{padding:2px 8px}
+}
+@media(max-width:860px){
+  html[data-theme="y2k"]{--bar:98px}
+  html[data-theme="y2k"] .side{grid-template-columns:auto 1fr auto auto;grid-template-rows:52px 46px}
+  html[data-theme="y2k"] .side-nav{grid-row:2;grid-column:1/-1;justify-content:space-evenly}
+  html[data-theme="y2k"] .side-nav a{font-size:13px;padding:3px 10px}
+  html[data-theme="y2k"] .side-avatar{width:34px;height:34px}
+  html[data-theme="y2k"] .side-name{font-size:16px}
+  html[data-theme="y2k"] :is(.aero-toggle,.theme-btn){padding:6px 8px;font-size:11px}
+  html[data-theme="y2k"] .stat-row{grid-template-columns:repeat(2,1fr);row-gap:12px}
+  html[data-theme="y2k"] .stat:nth-child(2){border:0}
+  html[data-theme="y2k"] .side-links{top:calc(var(--bar) + 14vw);font-size:11px}
+  html[data-theme="y2k"] .side-site span{font-size:12px}
+  html[data-theme="y2k"] .main-col{padding:0 0 20px}
+}
+@media(max-width:660px){
+  html[data-theme="y2k"] body::before{background:linear-gradient(#0081c4 calc(var(--bar) + 104vw),#004881 max(100%,calc(var(--bar) + 140vw)))}
+  html[data-theme="y2k"] .layout-sidebar::before,html[data-theme="y2k"] .layout-sidebar::after{aspect-ratio:500/520}
+  html[data-theme="y2k"] .layout-sidebar::before{background-image:url(../bg/aero-dawn-mobile.webp)}
+  html[data-theme="y2k"] .layout-sidebar::after{mask-image:url(../bg/aero-current-mobile.webp)}
+  html[data-theme="y2k"] .side{height:calc(var(--bar) + 78vw);padding:0 3%;gap:0 5px}
+  html[data-theme="y2k"] .side-site{top:calc(var(--bar) + 9vw);left:6%;font-size:8.6vw}
+  html[data-theme="y2k"] .side-site span{font-size:3.1vw;margin:4px 0}
+  html[data-theme="y2k"] .side-links{top:calc(var(--bar) + 28vw);left:6%;gap:4px}
+  html[data-theme="y2k"] .side-links a{font-size:clamp(10px,2.55vw,14px);padding:3px 6px}
+  html[data-theme="y2k"] .stat-row{padding:10px 0;margin-bottom:14px}
+  html[data-theme="y2k"] .stat{grid-template-columns:auto 1fr;gap:0 6px;padding-left:9%}
+  html[data-theme="y2k"] .stat::before{width:11vw}
+  html[data-theme="y2k"] .stat .s{display:none}
+  html[data-theme="y2k"] .stat .v{font-size:20px}
+  html[data-theme="y2k"] .card{padding:18px 16px}
+  html[data-theme="y2k"] .post-row.slim{grid-template-columns:1fr;gap:7px;margin:0;padding:14px 0}
+  html[data-theme="y2k"] .post-row.slim .post-row-title{font-size:16px}
+  html[data-theme="y2k"] .post-row time{padding:0 7px;font-size:11px}
+  html[data-theme="y2k"] .panel-foot{gap:7px}
+}
+@media(max-width:380px){
+  html[data-theme="y2k"] .side-avatar{display:none}
+  html[data-theme="y2k"] .side{grid-template-columns:1fr auto auto}
+  html[data-theme="y2k"] .side-nav a{padding:4px 7px}
+  html[data-theme="y2k"] .theme-btns{gap:3px}
+}
+html[data-theme="y2k"] .old-list li{min-width:0}
+@media(min-width:1921px){
+  html[data-theme="y2k"] .layout-sidebar::before{mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+}
 
 /* ── 特效开关（html.fx-off-*） ─────────────────────────── */
 html.fx-off-particles #nest,
@@ -276,13 +294,3 @@ html.fx-off-reveal .js-reveal .post-row{opacity:1 !important; transform:none !im
   margin-bottom:8px; cursor:pointer}
 .music-player iframe{width:100%; height:66px; border:0; border-radius:8px; display:block}
 .music-link{margin:6px 0 0; font-size:11px}
-/* Y2K 写实城市带（CC0 照片，Houston Buffalo Bayou Park / Carol M Highsmith） */
-.y2k-city{display:none}
-html[data-theme="y2k"] .y2k-city{
-  display:block; position:fixed; left:0; right:0; bottom:0; z-index:-1; pointer-events:none;
-  width:100%; aspect-ratio:1400/572; max-height:60vh;
-  background:url("../bg/y2k-city.jpg") center bottom / 100% auto no-repeat;
-  filter:saturate(1.2) contrast(1.02);
-  -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 7%);
-  mask-image:linear-gradient(to bottom, transparent 0, #000 7%);
-}

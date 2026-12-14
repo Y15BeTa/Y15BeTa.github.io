@@ -1,6 +1,6 @@
-# B 站外链播放器 · 22/7 的歌（每次刷新随机挑一首播放）
-# bvid = B 站视频号
+# 音乐 · 22/7 — 本地 mp3（从 B 站视频的音频轨提取）
+# 每次刷新随机挑一首
 songs:
-  - { bvid: "BV13w4m1D7y1", name: "曇り空の向こうは晴れている" }
-  - { bvid: "BV1yz411q7AS", name: "雄蕊雌蕊夜之蝶" }
-  - { bvid: "BV1H94y1Q7CK", name: "僕は存在していなかった" }
+  - { id: "kumorizora", name: "曇り空の向こうは晴れている", file: "/assets/audio/kumorizora.mp3", bvid: "BV13w4m1D7y1" }
+  - { id: "yoru-no-chou", name: "雄蕊雌蕊夜之蝶", file: "/assets/audio/yoru-no-chou.mp3", bvid: "BV1yz411q7AS" }
+  - { id: "bokuwa", name: "僕は存在していなかった", file: "/assets/audio/bokuwa.mp3", bvid: "BV1H94y1Q7CK" }

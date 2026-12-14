@@ -40,33 +40,41 @@
     </div>
   </div>
 
-  <div class="theme-switch fx-switch" role="group" aria-label="特效开关">
-    <span class="theme-switch-title">特效</span>
-    <div class="theme-btns">
-      <button type="button" class="theme-btn fx-btn" data-fx="particles" aria-pressed="true">粒子</button>
-      <button type="button" class="theme-btn fx-btn" data-fx="snow" aria-pressed="true">飘雪</button>
-      <button type="button" class="theme-btn fx-btn" data-fx="click_pop" aria-pressed="true">飘字</button>
-      <button type="button" class="theme-btn fx-btn" data-fx="fireworks" aria-pressed="true">烟花</button>
-      <button type="button" class="theme-btn fx-btn" data-fx="live2d" aria-pressed="true">看板娘</button>
-      <button type="button" class="theme-btn fx-btn" data-fx="reveal" aria-pressed="true">浮现</button>
-      <button type="button" class="theme-btn fx-btn" data-fx="cursor" aria-pressed="true">光标</button>
+  <button type="button" class="aero-toggle" aria-expanded="false" aria-controls="aero-tools">特效与音乐 <span aria-hidden="true">▾</span></button>
+  <div id="aero-tools">
+    <div class="theme-switch fx-switch" role="group" aria-label="特效开关">
+      <span class="theme-switch-title">特效</span>
+      <div class="theme-btns">
+        <button type="button" class="theme-btn fx-btn" data-fx="particles" aria-pressed="true">粒子</button>
+        <button type="button" class="theme-btn fx-btn" data-fx="snow" aria-pressed="true">飘雪</button>
+        <button type="button" class="theme-btn fx-btn" data-fx="click_pop" aria-pressed="true">飘字</button>
+        <button type="button" class="theme-btn fx-btn" data-fx="fireworks" aria-pressed="true">烟花</button>
+        <button type="button" class="theme-btn fx-btn" data-fx="live2d" aria-pressed="true">看板娘</button>
+        <button type="button" class="theme-btn fx-btn" data-fx="reveal" aria-pressed="true">浮现</button>
+        <button type="button" class="theme-btn fx-btn" data-fx="cursor" aria-pressed="true">光标</button>
+      </div>
     </div>
+
+    <div class="music-box">
+      <span class="theme-switch-title">音乐 · 22/7</span>
+      <div class="music-controls">
+        <select id="music-select" class="music-select" aria-label="选择 22/7 的歌">
+          {%- for sg in site.data.music.songs %}
+          <option value="{{ sg.file | relative_url }}"{% if forloop.first %} selected{% endif %}>{{ sg.name }}</option>
+          {%- endfor %}
+        </select>
+        <button type="button" id="music-toggle" class="music-toggle" aria-label="播放">▶ 播放</button>
+      </div>
+      <audio id="music-audio" preload="none"></audio>
+      <style>
+        .music-box .music-controls{display:flex; gap:6px; align-items:center}
+        .music-box .music-controls .music-select{flex:1 1 auto; width:auto; min-width:0; margin:0}
+        .music-box .music-toggle{flex:0 0 auto; font:inherit; font-size:11.5px; padding:5px 8px; border-radius:8px; border:1px solid var(--line-strong); background:var(--panel); color:var(--ink); cursor:pointer; white-space:nowrap}
+        .music-box .music-toggle:hover{border-color:var(--sky); color:var(--sky)}
+      </style>
+    </div>
+
   </div>
-
-  <details class="music-box" open>
-    <summary class="theme-switch-title">音乐 · 22/7</summary>
-    <select id="music-select" class="music-select" aria-label="选择 22/7 的歌">
-      {%- for sg in site.data.music.songs %}
-      <option value="{{ sg.bvid }}"{% if forloop.first %} selected{% endif %}>{{ sg.name }}</option>
-      {%- endfor %}
-    </select>
-    <div class="music-player">
-      <iframe id="music-frame" title="B 站播放器 · 22/7" loading="lazy" allowfullscreen></iframe>
-    </div>
-    <p class="music-link"><a id="music-open" href="https://www.bilibili.com/video/{{ site.data.music.songs[0].bvid }}/" target="_blank" rel="noopener">在 B 站看 ↗</a></p>
-    <style>.music-box .music-player iframe{height:auto;aspect-ratio:16/9}</style>
-  </details>
-
   <p class="side-links">
     <a href="https://github.com/Y15BeTa" target="_blank" rel="noopener">GitHub ↗</a>
     <span class="dot">·</span>
@@ -81,51 +89,46 @@
   var btns = document.querySelectorAll('.theme-btn[data-theme-value]');
   function current() { return root.getAttribute('data-theme') || 'water'; }
 
-  var Y2K_KEY = 'site-fx-pre-y2k';
-  function enterY2K() {
-    try {
-      if (sessionStorage.getItem(Y2K_KEY)) return;
-      var s = { particles: window.__fx.is('particles'), snow: window.__fx.is('snow') };
-      sessionStorage.setItem(Y2K_KEY, JSON.stringify(s));
-      window.__fx.set('particles', false, false);
-      window.__fx.set('snow', false, false);
-      if (window.__fxMark) window.__fxMark();
-    } catch (e) {}
-  }
-  function leaveY2K() {
-    try {
-      var raw = sessionStorage.getItem(Y2K_KEY);
-      if (!raw) return;
-      sessionStorage.removeItem(Y2K_KEY);
-      var o = JSON.parse(raw);
-      window.__fx.set('particles', !!o.particles);
-      window.__fx.set('snow', !!o.snow);
-      if (window.__fxMark) window.__fxMark();
-    } catch (e) {}
-  }
+  var toggle = document.querySelector('.aero-toggle');
+  var tools = document.getElementById('aero-tools');
+  function closeTools() { toggle.setAttribute('aria-expanded', 'false'); }
+  toggle.addEventListener('click', function () {
+    toggle.setAttribute('aria-expanded', toggle.getAttribute('aria-expanded') !== 'true');
+  });
+  document.addEventListener('click', function (e) {
+    if (!toggle.contains(e.target) && !tools.contains(e.target)) closeTools();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      closeTools();
+      toggle.focus();
+    }
+  });
+
   function mark() {
     for (var i = 0; i < btns.length; i++) {
-      btns[i].classList.toggle('is-on', btns[i].getAttribute('data-theme-value') === current());
+      var selected = btns[i].getAttribute('data-theme-value') === current();
+      btns[i].classList.toggle('is-on', selected);
+      btns[i].setAttribute('aria-pressed', selected);
     }
   }
   for (var i = 0; i < btns.length; i++) {
     btns[i].addEventListener('click', function () {
       var v = this.getAttribute('data-theme-value');
       if (!v) return;
-      var prev = current();
-      if (v === 'y2k' && prev !== 'y2k') enterY2K();
-      else if (prev === 'y2k' && v !== 'y2k') leaveY2K();
       if (v === 'water') root.removeAttribute('data-theme');
       else root.setAttribute('data-theme', v);
       try {
         if (v === 'water') localStorage.removeItem('site-theme');
         else localStorage.setItem('site-theme', v);
       } catch (e) {}
+      if (window.__fx) window.__fx.apply();
+      if (window.__fxMark) window.__fxMark();
       mark();
     });
   }
   mark();
-  if (current() === 'y2k') enterY2K();
+
 })();
 </script>
 <script>
@@ -154,16 +157,37 @@
 <script>
 (function () {
   var sel = document.getElementById('music-select');
-  var frame = document.getElementById('music-frame');
-  if (!sel || !frame) return;
-  var open = document.getElementById('music-open');
-  function tune() {
-    frame.src = 'https://player.bilibili.com/player.html?bvid=' + sel.value + '&page=1&danmaku=0&autoplay=1';
-    if (open) { open.href = 'https://www.bilibili.com/video/' + sel.value + '/'; }
+  var audio = document.getElementById('music-audio');
+  var btn = document.getElementById('music-toggle');
+  if (!sel || !audio || !btn) return;
+
+  function setBtn() {
+    var playing = !audio.paused && !audio.ended;
+    btn.textContent = playing ? '⏹ 停止' : '▶ 播放';
+    btn.setAttribute('aria-label', playing ? '停止播放' : '播放');
+    btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
   }
-  // 每次刷新随机挑一首并直接开播
+
+  function start() {
+    audio.src = sel.value;
+    var p = audio.play();
+    if (p && p.catch) p.catch(function () { setBtn(); });
+  }
+
+  audio.addEventListener('play', setBtn);
+  audio.addEventListener('pause', setBtn);
+  audio.addEventListener('ended', setBtn);
+
+  btn.addEventListener('click', function () {
+    if (!audio.paused) { audio.pause(); audio.currentTime = 0; }
+    else start();
+  });
+
+  sel.addEventListener('change', start);
+
+  // 每次刷新随机挑一首
   sel.selectedIndex = Math.floor(Math.random() * sel.options.length);
-  tune();
-  sel.addEventListener('change', tune);
+  start();
+  setBtn();
 })();
 </script>

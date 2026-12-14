@@ -34,17 +34,33 @@ window.__fx = (function () {
     var saved = JSON.parse(localStorage.getItem('site-fx') || '{}');
     for (var j = 0; j < NAMES.length; j++) if (saved[NAMES[j]] === false) state[NAMES[j]] = false;
   } catch (e) {}
+  // Snow and network lines start off in Aero. Keep that choice separate across pages.
+  var aero = { particles: false, snow: false };
+  try {
+    var savedAero = JSON.parse(localStorage.getItem('site-fx-y2k') || '{}');
+    aero.particles = savedAero.particles === true;
+    aero.snow = savedAero.snow === true;
+  } catch (e) {}
+  function settings(n) {
+    return document.documentElement.getAttribute('data-theme') === 'y2k' &&
+      (n === 'particles' || n === 'snow') ? aero : state;
+  }
+  function isOn(n) { return settings(n)[n] !== false; }
   function apply() {
     var d = document.documentElement;
-    for (var k = 0; k < NAMES.length; k++) d.classList.toggle('fx-off-' + NAMES[k], state[NAMES[k]] === false);
+    for (var k = 0; k < NAMES.length; k++) d.classList.toggle('fx-off-' + NAMES[k], !isOn(NAMES[k]));
   }
   apply();
   return {
     names: NAMES,
-    is: function (n) { return state[n] !== false; },
+    apply: apply,
+    is: isOn,
     set: function (n, on, persist) {
-      state[n] = !!on;
-      if (persist !== false) { try { localStorage.setItem('site-fx', JSON.stringify(state)); } catch (e) {} }
+      var target = settings(n);
+      target[n] = !!on;
+      if (persist !== false) {
+        try { localStorage.setItem(target === aero ? 'site-fx-y2k' : 'site-fx', JSON.stringify(target)); } catch (e) {}
+      }
       apply();
     }
   };
@@ -66,6 +82,7 @@ window.__fx = (function () {
     if (t === 'tech') t = 'dark';
     if (t === 'dark' || t === 'y2k') document.documentElement.setAttribute('data-theme', t);
   } catch (e) {}
+  if (window.__fx) window.__fx.apply();
 })();
 </script>
 {% if site.ui.cursor %}
