@@ -259,6 +259,7 @@ if (window.L2Dwidget) {
   }
   var vh = window.innerHeight;
   var shown = 0;
+
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
       if (!en.isIntersecting) return;
@@ -269,11 +270,17 @@ if (window.L2Dwidget) {
 
   for (var i = 0; i < els.length; i++) {
     var el = els[i];
-    // 只给首屏元素做错峰，下面的滚到时直接出现
     var top = el.getBoundingClientRect().top;
-    el.style.transitionDelay = top < vh ? Math.min(shown++ * 70, 420) + 'ms' : '0ms';
-    io.observe(el);
+    el.style.transitionDelay = top < vh ? Math.min(shown++ * 90, 600) + 'ms' : '0ms';
+    el.style.setProperty('--rv-i', i);
   }
+
+  // 关键：先让浏览器画出“隐藏态”，下一帧再开始观察，
+  // 否则 .in 会在首次绘制前就加上，transition 直接被跳过。
+  function observeAll() {
+    for (var j = 0; j < els.length; j++) io.observe(els[j]);
+  }
+  requestAnimationFrame(function () { requestAnimationFrame(observeAll); });
 })();
 </script>
 {% endif %}
@@ -295,16 +302,16 @@ if (window.L2Dwidget) {
     W = cv.width = window.innerWidth;
     H = cv.height = window.innerHeight;
     // 屏幕越宽雪花越多，但封顶，避免手机上发烫
-    var n = Math.min(110, Math.max(28, Math.round(W / 14)));
+    var n = Math.min(140, Math.max(36, Math.round(W / 12)));
     flakes = [];
     for (var i = 0; i < n; i++) {
       flakes.push({
         x: rnd(0, W),
         y: rnd(0, H),
-        r: rnd(1.1, 2.8),
-        vy: rnd(0.35, 1.05),
+        r: rnd(1.6, 3.8),
+        vy: rnd(0.45, 1.25),
         vx: rnd(-0.25, 0.35),
-        a: rnd(0.25, 0.75),
+        a: rnd(0.55, 0.95),
         ph: rnd(0, Math.PI * 2),
         sp: rnd(0.004, 0.012)
       });
@@ -324,9 +331,9 @@ if (window.L2Dwidget) {
       ctx.beginPath();
       ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
       // 浅色背景上纯白看不见，加一层淡蓝阴影做出雪花的边缘
-      ctx.shadowColor = 'rgba(74,124,172,.45)';
+      ctx.shadowColor = 'rgba(74,124,172,.5)';
       ctx.shadowBlur = f.r * 2.4;
-      ctx.fillStyle = 'rgba(255,255,255,' + Math.min(1, f.a + 0.25) + ')';
+      ctx.fillStyle = 'rgba(255,255,255,' + f.a + ')';
       ctx.fill();
       ctx.shadowBlur = 0;
     }
