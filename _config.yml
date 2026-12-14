@@ -1,9 +1,9 @@
 # ── 站点信息 ─────────────────────────────
 title: 我的小屋
-tagline: 蓝流 / Airus 的博客
+tagline: 蓝流 / Airus
 author: Y15BeTa
-bio: 蓝流的小屋。写点东西，也玩点东西。欢迎来玩。
-description: 蓝流的小屋：写点文章，放点踩坑记录，还有一些好玩的小东西。欢迎来玩。
+bio: 欢迎来到蓝流的个人主页！
+description: 蓝流的个人主页。这里有我以前打 OI 写的题解，还有最近给博客装修的记录。
 url: "https://y15beta.github.io"
 baseurl: ""
 lang: zh-CN
@@ -45,7 +45,7 @@ ui:
   particle_radius: 0      # 吸引力作用半径（px），0 = 自动（小半个屏幕 ≈ min(W,H)×0.42）
 
 # 首页简介
-intro: 蓝流的小屋。写点东西，玩点东西，还放了些好玩的小东西。欢迎来玩。
+intro: 如果你也喜欢蓝天、草地、透明的水珠和 Windows Vista，那我们应该很合得来。
 
 # 不发布到站点
 exclude:

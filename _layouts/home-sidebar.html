@@ -5,7 +5,7 @@ layout: sidebar
   <div class="stat">
     <span class="k">站内文章</span>
     <span class="v">{{ site.posts | size }}<small>篇</small></span>
-    <span class="s">2026 年重写</span>
+    <span class="s">最近在写</span>
   </div>
 
   <div class="stat">
@@ -16,7 +16,7 @@ layout: sidebar
   <div class="stat">
     <span class="k">博客园旧文</span>
     <span class="v">{{ site.data.stats.cnblogs_total }}<small>篇</small></span>
-    <span class="s">已全部可查</span>
+    <span class="s">点标题看原文</span>
   </div>
   <div class="stat">
     <span class="k">建站</span>
@@ -57,8 +57,7 @@ layout: sidebar
     <section class="card">
       <h3 class="rail-title">这个站</h3>
       <p class="rail-text">
-        2019 年在 GitHub 开了个空仓库，2026 年底才真正动工。
-        之前的文章都在博客园，这里重新写。
+        {{ site.intro }}
       </p>
       <p class="rail-links">
         <a href="{{ '/about/' | relative_url }}">关于我 →</a>
@@ -87,7 +86,7 @@ layout: sidebar
 
 <section class="card old-posts">
   <div class="section-label">
-    <span>从博客园搬来的旧文</span>
+    <span>以前写在博客园的文章</span>
     <span class="count">{{ site.data.stats.cnblogs_total }} 篇</span>
   </div>
   <ul class="old-list">
