@@ -45,7 +45,7 @@ ui:
   particle_radius: 0      # 吸引力作用半径（px），0 = 自动（小半个屏幕 ≈ min(W,H)×0.42）
 
 # 首页简介
-intro: 如果你也喜欢蓝天、草地、透明的水珠和 Windows Vista，那我们应该很合得来。
+intro: 蓝流 / Airus 的个人博客。平时写点东西，也会把这个小屋装修来装修去。随便逛逛吧～
 
 # 不发布到站点
 exclude:
