@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 498 148" width="498" height="148" role="img" aria-label="我的小屋">
+<title>我的小屋</title>
+<defs>
+  <linearGradient id="blue" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#30c9f8"/><stop offset=".52" stop-color="#0086e0"/><stop offset="1" stop-color="#0055b6"/>
+  </linearGradient>
+  <linearGradient id="ice" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#fff"/><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#d7fcff"/>
+  </linearGradient>
+  <g id="first" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path class="glyph0" transform="translate(0 1) rotate(-6 50 50)" d="M10 17 Q28 15 43 9 M30 15 V82 Q30 95 14 89 M5 39 Q44 37 96 37 M6 68 Q27 63 45 55 M59 6 C59 43 66 73 84 88 Q94 96 96 76 M82 10 L91 19 M88 53 Q76 75 48 89"/>
+    <path class="glyph124" transform="translate(124 2) rotate(3 50 50)" d="M25 7 L19 24 M6 88 V31 Q6 24 13 24 H33 Q40 24 40 31 V80 Q40 86 34 86 H7 M8 55 H38 M72 6 Q67 24 56 36 M68 24 H89 Q98 24 97 35 L94 76 Q92 99 72 90"/>
+    <path class="glyph245" transform="translate(245 1) rotate(-5 50 50)" d="M49 12 V81 C49 96 35 91 27 87 M21 36 Q17 55 5 68 M78 35 Q82 51 94 66"/>
+  </g>
+  <g id="last" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path class="glyph365" transform="translate(365 1) rotate(3 50 50)" d="M4 91 Q16 73 16 37 V8 Q16 1 23 1 H88 Q95 1 95 8 V14 Q95 20 89 20 H18 M31 39 H97 M54 39 L38 58 L89 56 M83 49 L94 61 M63 59 V96 M39 77 H89 M26 96 H99"/>
+  </g>
+  <g id="type"><use href="#first"/><use href="#last"/></g>
+  <path id="star" d="M0 -10Q1 -1 9 0Q1 1 0 10Q-1 1 -9 0Q-1 -1 0 -10Z"/>
+  <radialGradient id="shine"><stop stop-color="white"/><stop offset="1" stop-color="#70f4ff" stop-opacity="0"/></radialGradient>
+  <style>@media(max-width:220px){.rim{stroke-width:16} .edge{stroke-width:12.4} .type{stroke-width:8.4} .shadow{display:none}}@media(max-width:220px) and (max-resolution:1.25dppx){.rim,.lastRim{display:none} .edge{stroke-width:15.2} .type{stroke-width:10.6}}</style>
+</defs>
+<g transform="translate(17 30)">
+  <g transform="translate(365 1) rotate(3 50 50)" stroke-linejoin="round">
+    <path d="M18 8 L19 -16 Q19 -21 24 -18 L48 2 M64 2 L87 -18 Q92 -21 92 -15 L94 8" fill="#78eeff" stroke="#fff" stroke-width="5"/>
+  </g>
+  <use href="#first" class="shadow" stroke="#003b91" stroke-width="16.4" y="2.3"/>
+  <use href="#last" class="shadow" stroke="#003b91" stroke-width="14.5" y="2"/>
+  <use href="#first" class="rim" stroke="white" stroke-width="17.4"/>
+  <use href="#last" class="lastRim" stroke="white" stroke-width="15.2"/>
+  <use href="#type" class="edge" stroke="url(#blue)" stroke-width="12.4"/>
+  <use href="#type" class="type" stroke="url(#ice)" stroke-width="7.8" y="-.3"/>
+  <path transform="translate(194 57) rotate(-8)" d="M0 -5C-6 -15 -18 -6 -9 3L0 12L10 2C18 -7 6 -15 0 -5Z" fill="#75f2ff" stroke="white" stroke-width="3.2" stroke-linejoin="round"/>
+  <circle cx="356" cy="23" r="14" fill="url(#shine)"/>
+  <use href="#star" x="356" y="23" fill="#fff"/>
+  <use href="#star" transform="translate(240 13) scale(.63)" fill="#9afaff"/>
+</g></svg>

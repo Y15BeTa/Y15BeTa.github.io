@@ -163,7 +163,10 @@ html[data-theme="y2k"] .aero-toggle[aria-expanded=true]+#aero-tools{
 }
 html[data-theme="y2k"] .fx-switch{margin:0;padding:0;border:0}
 html[data-theme="y2k"] #aero-tools .theme-switch-title{font-size:13px;font-weight:600;color:var(--sky-deep)}
-/* Keep the left sky clear for live type. */
+/* Cat-ear lettering in the Y2K sky. */
+.side-site .site-title-text{font-weight:inherit}
+html[data-theme="y2k"] .site-title-text{display:none}
+html[data-theme="y2k"] .site-title-neko{display:block;width:5.15em;height:auto;margin:-.155em 0 max(-6px,-.115em) -.15em;filter:drop-shadow(0 4px 5px #00288180)}
 html[data-theme="y2k"] :is(.side-site,.side-bio,.side-links){position:absolute;left:calc(50% - var(--scene)*.379);margin:0;color:white;text-shadow:0 2px 5px #003e86}
 html[data-theme="y2k"] .side-site{top:calc(var(--bar) + var(--scene)*.036);font-size:calc(var(--scene)*.041);font-weight:900;line-height:1.25;letter-spacing:.07em;text-shadow:0 2px 0 #70ccff,0 4px 1px #004a99,0 5px 14px #002a72}
 html[data-theme="y2k"] .side-site span{ text-shadow:0 2px 4px #003168;font:500 calc(var(--scene)*.013)/1.5 'Trebuchet MS',sans-serif;color:white;letter-spacing:.14em;margin:6px 0 0 4px}
@@ -234,6 +237,7 @@ html[data-theme="y2k"] .post-row.slim .post-row-title:hover{color:#005fa9;text-d
   html[data-theme="y2k"] .layout-sidebar::after{mask-image:url(../bg/aero-current-mobile.webp?v=flow2)}
   html[data-theme="y2k"] .side{height:calc(var(--bar) + 78vw);padding:0 3%;gap:0 5px}
   html[data-theme="y2k"] .side-site{top:calc(var(--bar) + 9vw);left:6%;font-size:8.6vw}
+  html[data-theme="y2k"] .site-title-neko{width:min(5.42em,49vw);margin-bottom:max(-4px,-.12em)}
   html[data-theme="y2k"] .side-site span{font-size:3.1vw;margin:4px 0}
   html[data-theme="y2k"] .side-links{top:calc(var(--bar) + 28vw);left:6%;gap:4px}
   html[data-theme="y2k"] .side-links a{font-size:clamp(10px,2.55vw,14px);padding:3px 6px}
