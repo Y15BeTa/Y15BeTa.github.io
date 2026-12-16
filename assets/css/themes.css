@@ -131,6 +131,35 @@ html[data-theme="y2k"] .layout-sidebar::after{
 }
 @keyframes river-light{from{background-position:-75% 0,0 0}to{background-position:175% 0,256px 0}}
 @media(prefers-reduced-motion:reduce){html[data-theme="y2k"] .layout-sidebar::after{display:none}}
+/* Water on glass: a clear centre, blue rim and reflected highlights. */
+html[data-theme="y2k"] #fw, html:not([data-theme="y2k"]) .aero-splash,
+html.fx-off-fireworks .aero-splash{display:none}
+.aero-splash{position:fixed;z-index:9998;width:0;height:0;pointer-events:none}
+.aero-splash i{
+  position:absolute;left:0;top:0;border-radius:50%;
+  background:radial-gradient(ellipse 21% 14% at 31% 21%,white 38%,#fff0 100%),
+    radial-gradient(circle at 69% 75%,#fff 2%,#aaffffad 9%,transparent 28%),
+    radial-gradient(ellipse 54% 33% at 39% 15%,#dbffffb8,transparent 95%),
+    radial-gradient(circle at 48% 44%,#32b6ff22 22%,#0088dd88 52%,#005ebaaa 60%,#77eaff 68%,white 72%);
+  box-shadow:inset 0 0 0 1px #ffffffdf,0 1px 2px #004f9f8c,0 0 4px #9efaff8c;
+}
+.aero-splash i:nth-child(5)::before{
+  content:"";position:absolute;left:1px;top:-3px;width:12px;height:12px;
+  background:white;clip-path:polygon(50% 0,59% 40%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 40%);
+}
+.aero-splash::before,.aero-splash::after{
+  content:"";position:absolute;left:-50px;top:-17px;width:100px;height:34px;
+  box-sizing:border-box;border:2px solid #efffff;border-radius:50%;
+  box-shadow:0 1px 2px #0068bcbb,inset 0 2px 4px #42d9ff,0 0 6px #70eaff;
+  animation:water-ring .68s ease-out both;
+}
+.aero-splash::after{animation-delay:.11s;animation-duration:.49s;border-width:1px}
+@keyframes water-ring{
+  from{transform:scale(.08);opacity:0}
+  14%{opacity:1}
+  to{transform:scale(1.2);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){.aero-splash{display:none}}
 /* Reuse the site's navigation and controls, including their saved settings. */
 html[data-theme="y2k"] .side{
   position:relative;width:100%;height:calc(var(--bar) + var(--scene)*.278);min-height:0;overflow:visible;

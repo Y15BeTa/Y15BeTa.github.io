@@ -49,6 +49,47 @@
     fit();
     window.addEventListener('resize', fit);
 
+    // Horizontal range, height at the crest and diameter, in CSS pixels.
+    var drops = [[-118,37,7],[-89,68,19],[-57,102,9],[-32,41,6],
+                 [73,81,23],[52,48,12],[119,59,6],[104,24,9]];
+    function splash(x, y) {
+      var active = document.querySelectorAll('.aero-splash');
+      if (active.length >= 5) active[0].remove();
+      var burst = document.createElement('div');
+      burst.className = 'aero-splash';
+      burst.setAttribute('aria-hidden', 'true');
+      burst.style.left = x + 'px';
+      burst.style.top = y + 'px';
+      document.body.appendChild(burst);
+
+      var flip = Math.random() < .5 ? -1 : 1;
+      var spread = Math.min(1, innerWidth / 455);
+      drops.forEach(function (shape) {
+        var bead = document.createElement('i');
+        var dx = flip * shape[0] * spread * (.9 + Math.random() * .2);
+        var height = shape[1] * spread * (.88 + Math.random() * .24);
+        bead.style.width = bead.style.height = shape[2] + 'px';
+        burst.appendChild(bead);
+        // Sample a parabola. The beads stretch at launch and round out at the crest.
+        var frames = [];
+        for (var j = 0; j <= 12; j++) {
+          var t = j / 12;
+          var rise = 4 * height * t * (1 - t);
+          var scale = Math.min(1, .38 + 3 * t, 1.58 - t);
+          frames.push({
+            transform: 'translate(-50%,-50%) translate(' + dx*t + 'px,' + (-rise) + 'px) ' +
+              'rotate(' + dx * Math.max(0, .35-t) + 'deg) scale(' + scale + ',' + (scale + Math.max(0, .65-2*t)) + ')',
+            opacity: Math.min(1, 12*t, 3*(1-t))
+          });
+        }
+        bead.animate(frames, { duration: 320 + 48 * Math.sqrt(height), fill: 'both' });
+      });
+      // Keep the ripple and all its droplets on one short-lived layer.
+      burst.animate([{opacity:1}, {opacity:1,offset:.88}, {opacity:0}], 880).onfinish = function () {
+        burst.remove();
+      };
+    }
+
     function spawn(x, y) {
       var n = 26 + Math.floor(Math.random() * 12);
       for (var k = 0; k < n; k++) {
@@ -94,7 +135,11 @@
     document.addEventListener('click', function (e) {
       if (e.target.closest('a,button,input,textarea,summary')) return;
       if (window.__fx && !window.__fx.is('fireworks')) return;
-      spawn(e.clientX, e.clientY);
+      if (document.documentElement.dataset.theme === 'y2k') {
+        if (!e.target.closest('select,label,[contenteditable]')) splash(e.clientX, e.clientY);
+      } else {
+        spawn(e.clientX, e.clientY);
+      }
     });
 
     if (location.search.indexOf('fwdebug') >= 0) {

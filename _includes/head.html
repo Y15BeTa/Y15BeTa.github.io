@@ -37,16 +37,17 @@ window.__fx = (function () {
     var saved = JSON.parse(localStorage.getItem('site-fx') || '{}');
     for (var j = 0; j < NAMES.length; j++) if (saved[NAMES[j]] === false) state[NAMES[j]] = false;
   } catch (e) {}
-  // Snow and network lines start off in Aero. Keep that choice separate across pages.
-  var aero = { particles: false, snow: false };
+  // Aero has its own click effect, snow and network preferences.
+  var aero = { particles: false, snow: false, fireworks: true };
   try {
     var savedAero = JSON.parse(localStorage.getItem('site-fx-y2k') || '{}');
     aero.particles = savedAero.particles === true;
     aero.snow = savedAero.snow === true;
+    aero.fireworks = savedAero.fireworks !== false;
   } catch (e) {}
   function settings(n) {
     return document.documentElement.getAttribute('data-theme') === 'y2k' &&
-      (n === 'particles' || n === 'snow') ? aero : state;
+      Object.prototype.hasOwnProperty.call(aero, n) ? aero : state;
   }
   function isOn(n) { return settings(n)[n] !== false; }
   function apply() {

@@ -137,7 +137,9 @@
   var btns = document.querySelectorAll('.fx-btn');
   function mark() {
     for (var i = 0; i < btns.length; i++) {
-      var on = window.__fx.is(btns[i].getAttribute('data-fx'));
+      var key = btns[i].getAttribute('data-fx');
+      if (key === 'fireworks') btns[i].textContent = document.documentElement.dataset.theme === 'y2k' ? '水珠' : '烟花';
+      var on = window.__fx.is(key);
       btns[i].classList.toggle('is-on', on);
       btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
     }
