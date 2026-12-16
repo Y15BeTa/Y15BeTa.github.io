@@ -111,26 +111,41 @@ html[data-theme="y2k"]{
   color-scheme:light;
 }
 html[data-theme="y2k"] ::selection{background:#99ebfe;color:#033975}
-/* Match the water at the lower edge of the panorama. */
-html[data-theme="y2k"] body::before{
-  background:linear-gradient(#0081c4 calc(var(--bar) + var(--scene)*.4),#004881 max(100%,calc(var(--bar) + var(--scene)*.7)));
+/* The depth gradient starts at the panorama's waterline and ends at the footer. */
+html[data-theme="y2k"] body{
+  position:relative;
+  --waterline:calc(var(--bar) + var(--scene)*.4);
+  --reef:url(../bg/aero-reef.webp);
+  --reef-height:min(28.89vw,670px);
+  --shore:clamp(104px,10vw,232px);
 }
-html[data-theme="y2k"] .layout-sidebar{position:relative;isolation:isolate}
+html[data-theme="y2k"] body:not(.has-sidebar){--waterline:0px}
+html[data-theme="y2k"] body::before{
+  position:absolute;top:var(--waterline);
+  background:
+    var(--reef) center bottom / 100% var(--reef-height) no-repeat,
+    url(../bg/aero-drift.webp) left top / 900px 860px repeat,
+    url(../bg/aero-sunrays.webp) center top / 100% min(670px,75%) no-repeat,
+    linear-gradient(#0080c5,#0066b6 18%,#004698 42%,#062964 68%,#03163e 94%);
+}
+html[data-theme="y2k"] .site-footer{padding-bottom:var(--shore)}
+html[data-theme="y2k"] .site-footer .wrap{text-align:center;text-shadow:0 1px 4px #001539}
+html[data-theme="y2k"] main > .layout-sidebar{position:relative;isolation:isolate}
 html[data-theme="y2k"] body:not(.has-sidebar) main.wrap{background:var(--panel);padding:28px;border-radius:16px;margin-block:36px}
 html[data-theme="y2k"] .site-footer :is(.footer-meta,.footer-note){color:#dcf6ff}
-html[data-theme="y2k"] .layout-sidebar::before,
-html[data-theme="y2k"] .layout-sidebar::after{
+html[data-theme="y2k"] main > .layout-sidebar::before,
+html[data-theme="y2k"] main > .layout-sidebar::after{
   content:"";position:absolute;top:var(--bar);left:50%;transform:translateX(-50%);pointer-events:none;z-index:-1;
   width:var(--scene);aspect-ratio:5/2;background:url(../bg/aero-dawn.webp?v=flow2) center top/100% auto no-repeat;
 }
-html[data-theme="y2k"] .layout-sidebar::after{
+html[data-theme="y2k"] main > .layout-sidebar::after{
   background:linear-gradient(105deg, transparent 39%,#a4f6ff66 46%,#fff 50%,#bdffff80 53%,transparent 61%) 160% 0 / 42% 100% no-repeat,
     url(../bg/aero-caustics.webp) 0 0 / 256px 128px repeat;
   mask:url(../bg/aero-current.webp?v=flow2) center top / 100% 100% no-repeat;
   animation:river-light 6s linear infinite;
 }
 @keyframes river-light{from{background-position:-75% 0,0 0}to{background-position:175% 0,256px 0}}
-@media(prefers-reduced-motion:reduce){html[data-theme="y2k"] .layout-sidebar::after{display:none}}
+@media(prefers-reduced-motion:reduce){html[data-theme="y2k"] main > .layout-sidebar::after{display:none}}
 /* Water on glass: a clear centre, blue rim and reflected highlights. */
 html[data-theme="y2k"] #fw, html:not([data-theme="y2k"]) .aero-splash,
 html.fx-off-fireworks .aero-splash{display:none}
@@ -260,10 +275,15 @@ html[data-theme="y2k"] .post-row.slim .post-row-title:hover{color:#005fa9;text-d
   html[data-theme="y2k"] .main-col{padding:0 0 20px}
 }
 @media(max-width:660px){
-  html[data-theme="y2k"] body::before{background:linear-gradient(#0081c4 calc(var(--bar) + 104vw),#004881 max(100%,calc(var(--bar) + 140vw)))}
-  html[data-theme="y2k"] .layout-sidebar::before,html[data-theme="y2k"] .layout-sidebar::after{aspect-ratio:500/520}
-  html[data-theme="y2k"] .layout-sidebar::before{background-image:url(../bg/aero-dawn-mobile.webp?v=flow2)}
-  html[data-theme="y2k"] .layout-sidebar::after{mask-image:url(../bg/aero-current-mobile.webp?v=flow2)}
+  html[data-theme="y2k"] body{
+    --waterline:calc(var(--bar) + 104vw);
+    --reef:url(../bg/aero-reef-mobile.webp);
+    --reef-height:65.79vw;
+    --shore:29vw;
+  }
+  html[data-theme="y2k"] main > .layout-sidebar::before,html[data-theme="y2k"] main > .layout-sidebar::after{aspect-ratio:500/520}
+  html[data-theme="y2k"] main > .layout-sidebar::before{background-image:url(../bg/aero-dawn-mobile.webp?v=flow2)}
+  html[data-theme="y2k"] main > .layout-sidebar::after{mask-image:url(../bg/aero-current-mobile.webp?v=flow2)}
   html[data-theme="y2k"] .side{height:calc(var(--bar) + 78vw);padding:0 3%;gap:0 5px}
   html[data-theme="y2k"] .side-site{top:calc(var(--bar) + 9vw);left:6%;font-size:8.6vw}
   html[data-theme="y2k"] .site-title-neko{width:min(5.42em,49vw);margin-bottom:max(-4px,-.12em)}
@@ -287,7 +307,7 @@ html[data-theme="y2k"] .post-row.slim .post-row-title:hover{color:#005fa9;text-d
 }
 html[data-theme="y2k"] .old-list li{min-width:0}
 @media(min-width:1921px){
-  html[data-theme="y2k"] .layout-sidebar::before{mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  html[data-theme="y2k"] main > .layout-sidebar::before{mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 }
 
 /* Aero panel chrome. Keep the decoration outside the reading column. */
