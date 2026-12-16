@@ -180,9 +180,22 @@
     if (p && p.catch) p.catch(function () { setBtn(); });
   }
 
+  function nextRandom() {
+    var n = sel.options.length;
+    if (n < 2) return false;
+    var cur = sel.selectedIndex;
+    var i = Math.floor(Math.random() * (n - 1));
+    if (i >= cur) i++;                 // 避开刚播完的那一首
+    sel.selectedIndex = i;
+    start(true);
+    return true;
+  }
+
   audio.addEventListener('play', setBtn);
   audio.addEventListener('pause', setBtn);
-  audio.addEventListener('ended', setBtn);
+  audio.addEventListener('ended', function () {
+    if (!nextRandom()) setBtn();       // 只有一首时回到「播放」
+  });
 
   btn.addEventListener('click', function () {
     if (!audio.paused) {
