@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
-   主题：水色（默认） / 暗色 / Y2K
-   html[data-theme] 覆盖外观；不改内容结构
+   主题：Frutiger Aero（默认，data-theme="y2k"） / 水色 / 暗色
+   html[data-theme] 覆盖外观；不改内容结构。y2k 是旧 id，保留兼容
    ═══════════════════════════════════════════════════════════════ */
 
 /* ── 侧栏主题按钮（水色下也显示） ───────────────────── */
@@ -98,7 +98,7 @@ html[data-theme="dark"] .theme-btn.is-on{background:var(--sky); color:#0d2033}
 html[data-theme="dark"] .side-links .dot,
 html[data-theme="dark"] .panel-foot .dot{color:#4d6075}
 
-/* Y2K · Frutiger Aero. Skyline adapted from y2k-city.jpg (Carol M. Highsmith).
+/* Frutiger Aero (id: y2k). Skyline adapted from y2k-city.jpg (Carol M. Highsmith).
    The globe uses the GSHHG land/sea mask distributed with basemap-data. */
 .aero-toggle{display:none}
 #aero-tools{display:contents}

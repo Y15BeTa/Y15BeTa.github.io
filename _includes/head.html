@@ -79,18 +79,22 @@ window.__fx = (function () {
 <link rel="stylesheet" href="{{ '/assets/css/themes.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
 <script>
 (function () {
+  var html = document.documentElement;
   try {
-    var q = location.search.match(/[?&]theme=(dark|y2k)/);
+    var q = location.search.match(/[?&]theme=(dark|y2k|water)/);
     var t = q ? q[1] : localStorage.getItem('site-theme');
     if (t === 'tech') t = 'dark';
-    if (t === 'dark' || t === 'y2k') document.documentElement.setAttribute('data-theme', t);
-  } catch (e) {}
+    if (t === 'water') html.removeAttribute('data-theme');
+    else html.setAttribute('data-theme', t === 'dark' ? 'dark' : 'y2k');
+  } catch (e) {
+    html.setAttribute('data-theme', 'y2k');
+  }
   if (window.__fx) window.__fx.apply();
 })();
 </script>
 {% if site.ui.cursor %}
 <style>
-  /* 像素光标：水色=蓝猫 / 暗色=夜猫 / Y2K=Windows 箭头（PNG 32px，热点已设） */
+  /* 像素光标：水色=蓝猫 / 暗色=夜猫 / Aero=Windows 箭头（PNG 32px，热点已设） */
   body, body *{
     cursor:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAvUlEQVR4nOyXwRFFMBCG971JBa+CV4aDNlSAswYcNeCMCrShEBVogWFmD4nZiRCyZva7xITN7P8n1lJg4Rcn8zpOQ/8BB47GfSEwZHaowMSmyDWOnwOmgrJutrEqcu05U9HZOP4O+IadAwovUDnu3V1UBWj1IbgDkoAkoKgbWMGuvhW2dWQL+J4BXxXRtg5fByjwVI9Zqs3/224bXZ17nwOosN3NR3AGPh0R1dP5guoNpSfk+2f0FPIxCp7AAgAA//9rWaWEAAAABklEQVQDAFzRR7ovfgcjAAAAAElFTkSuQmCC") 15 21, default;
   }

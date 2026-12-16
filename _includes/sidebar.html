@@ -34,9 +34,9 @@
   <div class="theme-switch" role="group" aria-label="页面主题">
     <span class="theme-switch-title">主题</span>
     <div class="theme-btns">
-      <button type="button" class="theme-btn is-on" data-theme-value="water">水色</button>
+      <button type="button" class="theme-btn" data-theme-value="water">水色</button>
       <button type="button" class="theme-btn" data-theme-value="dark">暗色</button>
-      <button type="button" class="theme-btn" data-theme-value="y2k">Y2K</button>
+      <button type="button" class="theme-btn is-on" data-theme-value="y2k" title="Frutiger Aero">Aero</button>
     </div>
   </div>
 
@@ -118,10 +118,7 @@
       if (!v) return;
       if (v === 'water') root.removeAttribute('data-theme');
       else root.setAttribute('data-theme', v);
-      try {
-        if (v === 'water') localStorage.removeItem('site-theme');
-        else localStorage.setItem('site-theme', v);
-      } catch (e) {}
+      try { localStorage.setItem('site-theme', v); } catch (e) {}
       if (window.__fx) window.__fx.apply();
       if (window.__fxMark) window.__fxMark();
       mark();
