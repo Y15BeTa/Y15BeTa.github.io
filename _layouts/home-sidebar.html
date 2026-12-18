@@ -84,6 +84,8 @@ layout: sidebar
   </aside>
 </div>
 
+{% if site.visitor_endpoint %}{% include visitors.html %}{% endif %}
+
 <section class="card old-posts">
   <div class="section-label">
     <span>以前写在博客园的文章</span>

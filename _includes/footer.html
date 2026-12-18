@@ -1,6 +1,12 @@
 <footer class="site-footer">
   <div class="wrap">
     <p class="footer-meta">© {{ site.time | date: '%Y' }} {{ site.author }}　·　用 Jekyll 手写，托管在 GitHub Pages　·　构建 {{ site.time | date: '%m-%d %H:%M' }}</p>
+    {% if site.visitor_endpoint %}
+    <p class="footer-note" id="visit-privacy" hidden>
+      小屋用每日随机编号统计访问，按国家或地区、来源和设备汇总。统计库不保存原始 IP。
+      <button type="button" style="font:inherit;color:inherit;background:none;border:0;text-decoration:underline;cursor:pointer"></button>
+    </p>
+    {% endif %}
     {%- if site.widgets.live2d %}
     <p class="footer-note">
       Live2D 素材：本内容使用了 Live2D Inc. 拥有著作权的示例素材（shizuku），并按 Live2D Inc. 规定的条款条件使用。本内容本身由作者自行创作。

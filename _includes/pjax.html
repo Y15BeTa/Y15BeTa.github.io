@@ -7,6 +7,7 @@
   if (!main) return;
 
   var busy = false;
+  var displayedPath = location.pathname;
 
   function rememberScroll() {
     try { history.replaceState({ pjax: 1, y: Math.round(window.scrollY) }, ''); } catch (e) {}
@@ -73,6 +74,10 @@
       .then(function (html) {
         if (push) history.pushState({ pjax: 1, y: 0 }, '', url);
         swap(html, url, fromPop);
+        if (displayedPath !== location.pathname) {
+          displayedPath = location.pathname;
+          document.dispatchEvent(new Event('blog:pageview'));
+        }
         busy = false;
       })
       .catch(function () { busy = false; location.href = url; });
@@ -90,7 +95,8 @@
     try { u = new URL(href, location.href); } catch (err) { return; }
     if (u.origin !== location.origin) return;
     if (/\.[a-z0-9]+$/i.test(u.pathname) && !/\.html?$/i.test(u.pathname)) return;   // 非 HTML 文件
-    var same = u.pathname === location.pathname && u.search === location.search;
+    // The home link drops theme/background preview parameters without replacing the page.
+    var same = u.pathname === location.pathname && (u.search === location.search || !u.search);
     if (same && u.hash) return;                           // 同页锚点，交给浏览器
     e.preventDefault();
     if (same) { window.scrollTo(0, 0); return; }
@@ -99,7 +105,8 @@
   }, false);
 
   window.addEventListener('popstate', function (e) {
-    go(location.href, false, true);
+    // 浏览器已经处理同页锚点的前进与后退，保留当前内容和访客簿。
+    if (location.pathname !== displayedPath) go(location.href, false, true);
   });
 })();
 </script>

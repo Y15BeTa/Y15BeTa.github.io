@@ -47,6 +47,9 @@ ui:
 # 首页简介
 intro: 蓝流 / Airus 的个人博客。平时写点东西，也会把这个小屋装修来装修去。随便逛逛吧～
 
+# 访客统计 POST 接口（留空时不加载、不采集，勿填私钥）
+visitor_endpoint: null
+
 # 不发布到站点
 exclude:
   - README.md

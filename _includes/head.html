@@ -75,6 +75,10 @@ window.__fx = (function () {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{% if page.title %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }} · {{ site.tagline }}{% endif %}</title>
 <meta name="description" content="{{ page.description | default: site.description | default: site.intro | strip_html | truncate: 150 }}">
+{% if site.visitor_endpoint %}
+<link rel="stylesheet" href="{{ '/assets/css/visitors.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<script defer src="{{ '/assets/visitors.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-endpoint="{{ site.visitor_endpoint | escape }}"></script>
+{% endif %}
 <meta name="author" content="{{ site.author }}">
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
 <link rel="stylesheet" href="{{ '/assets/css/themes.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
