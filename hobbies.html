@@ -1,0 +1,15 @@
+---
+layout: sidebar
+title: 收集袋
+permalink: /hobbies/
+---
+<section class="card bag-column">
+  <h1 class="page-title">今天玩点什么好呢？</h1>
+  <p class="lede">挑一颗喜欢的泡泡，帮它攒一点愿望值。拿不定主意就摇一摇吧～</p>
+  {% include hobbies.html %}
+</section>
+<style>
+  .bag-column .page-title{margin-bottom:6px}
+  .bag-column .lede{margin:0 0 18px;max-width:none}
+  @media(max-width:540px){.card.bag-column{padding:16px 10px}.bag-column .lede,.bag-column .page-title{padding-inline:5px}}
+</style>

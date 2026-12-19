@@ -560,3 +560,10 @@ body::before{
   .tag-row{flex-direction:column; gap:4px}
   .tag-row-name{padding-top:0}
 }
+/* Wide interactive posts keep the main navigation, without a second reading rail. */
+.post-pin{display:inline-block;vertical-align:2px;margin-right:7px;padding:3px 7px;border-radius:6px;
+  color:var(--sky-deep);background:var(--sky-tint);font-weight:600;font-size:11px;line-height:1.2}
+.article-grid.article-wide{display:block;max-width:1130px;margin:auto}
+.article-wide .article-card :is(.post-header,.post-content,.post-nav,.back-home){max-width:none}
+.article-wide .article-card .post-header{margin-bottom:16px}
+@media(max-width:720px){.article-wide .article-card{padding:20px 14px}}

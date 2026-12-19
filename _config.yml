@@ -50,6 +50,9 @@ intro: 蓝流 / Airus 的个人博客。平时写点东西，也会把这个小�
 # 访客统计 POST 接口（留空时不加载、不采集，勿填私钥）
 visitor_endpoint: https://y15beta-visitors.y15betagg.workers.dev/view
 
+# 愿望值独立于访客统计开关，留空时只在本地演示
+hobby_origin: https://y15beta-visitors.y15betagg.workers.dev
+
 # 不发布到站点
 exclude:
   - README.md

@@ -1,0 +1,562 @@
+<style>
+.hb{--pen:#214d7b;--soft:#42648a;--paper:#f9fdff;--edge:#94c9eb;--blue:#2074c8;--light:#4cb5f6;--cloud:#fff;
+  --air:radial-gradient(ellipse at 88% 15%,#ffe3eea8,transparent 48%),linear-gradient(157deg,#d5f1ff,#e5f7ff 48%,#e7ebff 83%,#ffeef6);
+  color:var(--pen);font:15px/1.5 -apple-system,'PingFang SC','Microsoft YaHei',sans-serif;display:block;
+  isolation:isolate;position:relative;container-type:inline-size;max-width:1050px;margin:16px auto 10px}
+[data-theme=dark] .hb{--pen:#e8ecff;--soft:#bac7ec;--paper:#1f2b4c;--edge:#516895;--blue:#6050c2;--light:#9583ff;--cloud:#2d3c62;
+  --air:radial-gradient(ellipse at 75% 100%,#323151,transparent 55%),linear-gradient(160deg,#101938,#152443 60%,#212c4e)}
+[data-theme=y2k] .hb{--pen:#053b70;--soft:#145681;--edge:#419cdd;--blue:#0059af;--light:#28bff5;--paper:#edfcff;
+  --air:radial-gradient(ellipse at 28% 20%,#ffffff80,transparent 39%),linear-gradient(160deg,#4bb5ff,#63ebfa 53%,#089ddd 85%,#256de0)}
+.hb *{box-sizing:border-box}
+.hb [hidden]{display:none!important}
+.hb button{font:inherit;cursor:pointer;line-height:1.3;color:inherit;transition:box-shadow .2s,background-color .2s;padding:0;border:none;background:none;-webkit-tap-highlight-color:transparent}
+.hb button:focus-visible{outline:3px solid #f28334;outline-offset:3px}
+.hb button:disabled{cursor:default;opacity:.66}
+.hb .hb-world{border:1px solid var(--edge);border-radius:24px;position:relative;background:var(--air);box-shadow:inset 0 0 0 3px #ffffff54,inset 0 -25px 60px #9bc9ff40}
+.hb-sky{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;
+ background:radial-gradient(circle,#fff 0 1px,transparent 2px) 30px 40px/107px 117px,radial-gradient(circle,#fffb 0 2px,transparent 3px) 0 0/173px 153px}
+.hb-sky svg{position:absolute;bottom:0;left:0;width:100%;height:48%;color:var(--cloud)}
+.hb-star{position:absolute;color:#fff;line-height:1;text-shadow:0 0 7px white}
+.hb-top{display:flex;align-items:center;gap:14px;position:relative;padding:18px 24px 0}
+.hb-mascot{width:87px;flex:none;transform:rotate(-7deg)}
+.hb-title{font-weight:750;font-size:clamp(19px,3cqw,25px);letter-spacing:.04em}
+.hb-hint{font-size:13px;color:var(--soft);text-wrap:balance}
+.hb .hb-primary{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:linear-gradient(var(--light),var(--blue));
+  color:white;text-shadow:0 1px 2px #15316e66;box-shadow:inset 0 1px 2px #fff9,0 3px 0 var(--blue),0 6px 14px #164f9940;
+  border:1.5px solid #fffe;padding:12px 19px;font-weight:700;border-radius:32px;white-space:nowrap}
+.hb .hb-shake{margin-left:auto;font-size:16px;transform:rotate(2deg)}
+.hb .hb-primary:hover{filter:brightness(1.08)}
+.hb .hb-primary:active{transform:translateY(2px)}
+.hb-field{position:relative;margin:6px 2%;touch-action:pan-y}
+.hb .hb-ball{position:absolute;display:grid;align-content:center;justify-items:center;gap:4%;border-radius:50%;
+ width:var(--diam);height:var(--diam);left:var(--x);top:var(--y);translate:-50% -50%;touch-action:none;user-select:none;-webkit-user-select:none;
+ cursor:grab;font-size:var(--label);font-weight:650;white-space:nowrap;color:hsl(var(--h) 58% 26%);
+ background:linear-gradient(150deg,hsl(var(--h) 90% var(--core)),hsl(var(--h) 82% calc(var(--rim) + 5%)));
+ border:1px solid hsl(var(--h) 58% calc(var(--rim) - 8%));box-shadow:0 3px 6px #4676a00b;
+ animation:hb-float var(--period) ease-in-out var(--delay) infinite alternate;
+ transition:width .35s,height .35s,scale .2s,box-shadow .25s}
+.hb-ball svg,.hb-emblem svg{height:calc(var(--diam)*.34);width:auto;max-width:100%;display:block;fill:#fff8;stroke:hsl(var(--h) 60% 36%);stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.hb-ball>*{pointer-events:none}
+.hb .hb-total{display:table;padding:5px 15px;margin:0 auto 18px;background:#ffe5ef;color:#972653;font-weight:650;border-radius:20px;font-variant-numeric:tabular-nums}
+[data-theme=dark] .hb .hb-total{background:#513049;color:#ffcde7}
+[data-theme=y2k] .hb .hb-total{background:linear-gradient(#fff,#d8ff9e);color:#27600c;border:1px solid #8ac444}
+/* Soft paper colours by day, muted ink at night. Reserve glass for Y2K. */
+:root:not([data-theme=y2k]) .hb .hb-world{box-shadow:none}
+:root:not([data-theme=y2k]) .hb-sky{background:none}
+:root:not([data-theme=y2k]) .hb-star{opacity:.55;text-shadow:none;font-size:13px!important}
+:root:not([data-theme=y2k]) .hb-star:nth-child(even){display:none}
+:root:not([data-theme=y2k]) .hb .hb-primary{background:var(--blue);border:0;text-shadow:none;box-shadow:none;transform:none}
+:where(:root:not([data-theme=y2k])) .hb .hb-emblem{background:hsl(var(--h) 80% 92%);border:1px solid hsl(var(--h) 60% 80%);box-shadow:none}
+:root:not([data-theme=y2k]) .hb-ball svg,:root:not([data-theme=y2k]) .hb-emblem svg{fill:none}
+[data-theme=dark] .hb .hb-ball,[data-theme=dark] .hb .hb-chip,[data-theme=dark] .hb .hb-emblem{
+ background:hsl(var(--h) 30% calc(22% + var(--level,0)*10%));color:hsl(var(--h) 74% 91%);
+ border:1px solid hsl(var(--h) 34% calc(43% + var(--level,0)*16%));box-shadow:none}
+[data-theme=dark] .hb-ball svg,[data-theme=dark] .hb-emblem svg{stroke:hsl(var(--h) 76% 79%)}
+[data-theme=y2k] .hb .hb-ball{text-shadow:0 1px 2px #fff;
+ background:radial-gradient(ellipse 24% 12% at 33% 12%,#fff 8%,#fffa 49%,transparent 72%),
+ radial-gradient(circle at 70% 17%,white 2.5%,transparent 4%),radial-gradient(ellipse 45% 14% at 50% 92%,#fffc,transparent 75%),
+ radial-gradient(circle at 47% 41%,hsl(var(--h) 100% var(--core)/.93) 16%,hsl(var(--h) 95% var(--rim)/.93) 61%,hsl(var(--h) 90% calc(var(--rim) - 12%)) 80%);
+ filter:saturate(1.35);border:2px solid #fffd;box-shadow:inset 3px 4px 7px #fffa,inset -4px -6px 8px hsl(var(--h) 94% 47%/.48),0 4px 7px #0154aa61}
+.hb .hb-ball[aria-pressed=true]::after{content:'✓';position:absolute;right:2%;top:1%;font-size:14px;border-radius:50%;background:#087c73;color:white;text-shadow:none;border:2px solid white;width:20px;line-height:20px}
+@keyframes hb-float{from{transform:translate(-1px,-3px)}to{transform:translate(2px,3px)}}
+@media(hover:hover){.hb .hb-ball:hover{scale:1.06;animation-play-state:paused;z-index:2}}
+.hb .hb-ball.hb-moving{cursor:grabbing;animation:none;pointer-events:none;z-index:8;opacity:.92;scale:1.06;box-shadow:0 9px 30px #30447766}
+.hb-bag{position:sticky;bottom:10px;z-index:5;margin:8px auto 16px;display:flex;align-items:center;gap:14px;width:92%;max-width:740px;
+ background:var(--paper);border-radius:22px;border:2px solid var(--edge);outline:1.5px dashed var(--edge);outline-offset:-6px;
+ padding:12px 20px;box-shadow:0 5px 14px #32579326;transition:scale .18s}
+.hb-bag.hb-over{scale:1.03;box-shadow:0 0 0 6px #43eabd80}
+.hb-pouch{width:59px;flex:none}
+.hb-label{font-size:16px;font-weight:700;white-space:nowrap}
+.hb-count{font:600 12px/1.5 var(--mono,monospace);color:var(--soft)}
+.hb-pocket{display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-height:98px;overflow:auto;font-size:13px;color:var(--soft);padding:5px;flex:1}
+.hb .hb-chip{border-radius:18px;padding:6px 11px;color:hsl(var(--h) 64% 25%);background:hsl(var(--h) 90% 91%);border:1px solid hsl(var(--h) 80% 78%);font-weight:600}
+.hb button.hb-chip:hover{text-decoration:line-through}
+.hb-foot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:11px 3px;font-size:13px;color:var(--ink-soft,var(--soft))}
+.hb .hb-link{font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.hb dialog{width:min(354px,90vw);text-align:center;background:var(--paper);color:var(--pen);border-radius:28px;padding:26px 24px;border:3px solid var(--edge);box-shadow:0 18px 70px #12285344;overflow:auto}
+.hb dialog::backdrop{background:#122c5859;backdrop-filter:blur(5px)}
+.hb .hb-x{position:absolute;right:12px;top:10px;font-size:24px;width:36px;height:36px}
+.hb-emblem{--diam:126px;display:grid;place-items:center;margin:8px auto;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 25%,white,hsl(var(--h) 94% 80%));border:2px solid white;box-shadow:0 4px 14px #346ba73b}
+.hb-detail{margin:10px auto 18px;font-size:15px;line-height:1.8}
+.hb-caption{font-size:13px;color:var(--soft);margin-bottom:9px}
+.hb-actions{display:flex;align-items:center;justify-content:center;gap:18px}
+.hb .hb-ball.hb-draft::after{content:'♥';background:#c34776}
+.hb .hb-bag{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:5px 14px}
+.hb-sign{display:flex;align-items:center;gap:10px;min-width:0}
+.hb-nick{display:flex;align-items:center;gap:6px;min-width:0;width:180px;padding:0 12px;height:41px;
+ border-radius:24px;background:var(--cloud);border:1px solid var(--edge);color:var(--soft);font-size:12px;white-space:nowrap;cursor:text}
+.hb-nick:focus-within{border-color:var(--light);box-shadow:0 0 0 3px color-mix(in srgb,var(--light) 28%,transparent)}
+.hb .hb-nick input{display:block;flex:1;min-width:0;width:0;border:0;padding:0;margin:0;outline:0;box-shadow:none;
+ color:var(--pen);background:transparent;font:inherit;font-size:16px;line-height:1.4}
+.hb-nick input::placeholder{color:var(--pen);opacity:1}
+.hb-nick input:focus::placeholder{color:#818998}
+[data-theme=dark] .hb-nick input:focus::placeholder{color:#adb5c7}
+[data-theme=y2k] .hb-nick{box-shadow:inset 0 2px 5px #278dc831;background:linear-gradient(#d2f5ff,#fff)}
+[data-theme=y2k] .hb-nick:focus-within{outline:2px solid var(--light)}
+.hb-entry strong{overflow-wrap:anywhere;min-width:0;unicode-bidi:isolate}
+.hb-disclosure{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px dashed var(--edge);padding-top:7px;font-size:12px;color:var(--soft)}
+.hb-disclosure strong{display:block;color:var(--pen);font-weight:650}
+.hb .hb-trace{white-space:nowrap;display:inline-flex;align-items:center;gap:4px;padding:5px 0;font-size:13px;font-weight:700}
+.hb .hb-trace:hover{text-decoration:underline}
+.hb .hb-history{width:min(470px,94vw);padding:22px 18px;text-align:left}
+.hb-history .hb-caption{margin:4px 0 12px}
+.hb-entries{overflow:auto;max-height:55vh;overscroll-behavior:contain;font-size:14px}
+.hb .hb-more{display:block;margin:4px auto;padding:8px 18px;color:var(--soft)}
+.hb-entry{padding:13px 0;display:flex;align-items:center;gap:7px;flex-wrap:wrap;border-top:1px dashed var(--edge)}
+.hb-entry time{font-size:12px;color:var(--soft);margin-left:auto;font-variant-numeric:tabular-nums}
+.hb-entry div{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.hb-entry .hb-chip{font-size:13px;padding:4px 9px}
+@container(max-width:700px){
+ .hb .hb-bag{grid-template-columns:auto auto minmax(0,1fr);gap:6px 8px}
+ .hb-sign{grid-column:1/-1;gap:8px}.hb-nick{flex:1;width:auto;height:38px}
+ .hb .hb-submit{padding:9px 14px;font-size:14px}
+ .hb-pocket{padding:2px}.hb-disclosure{font-size:11px;padding-top:4px}
+}
+@container(max-width:590px){
+ .hb-top{padding:15px 12px 3px;gap:8px;flex-wrap:wrap}.hb-mascot{width:53px}.hb-title{font-size:17px}
+ .hb-hint{font-size:12px}.hb .hb-shake{font-size:14px;padding:9px 13px;gap:3px}
+ .hb-bag{padding:10px 13px;gap:7px;bottom:6px;width:96%}.hb-label{font-size:13px}.hb-pocket{font-size:12px;max-height:77px}.hb-pouch{width:38px}
+ .hb .hb-chip{padding:5px 7px}.hb-count{font-size:11px}
+}
+@container(max-width:415px){.hb-top{display:grid;grid-template-columns:auto 1fr auto}.hb-top>div{display:contents}.hb-hint{grid-column:1/-1;text-align:center}.hb .hb-shake{grid-row:1;grid-column:3}.hb-mascot{width:42px}.hb .hb-shake svg{display:none}}
+@container(max-width:305px){.hb-nick{padding:0 7px;gap:3px}.hb .hb-submit{padding-inline:10px}.hb-mascot{width:31px}.hb-top{gap:5px;padding-inline:8px}.hb .hb-shake{padding:8px 10px}.hb-title{font-size:15px}.hb-hint{font-size:11px}.hb-bag{gap:5px}.hb-pouch{width:30px}}
+@media(prefers-reduced-motion:reduce){.hb .hb-ball,.hb *{transition:none;animation:none}}
+</style>
+<hobby-bubbles class="hb" data-origin="{{ site.hobby_origin | escape }}">
+  <div class="hb-world">
+    <div class="hb-sky" aria-hidden="true">
+      <svg viewBox="0 0 1000 300" preserveAspectRatio="none">
+        <path fill="currentColor" opacity=".42" d="M0 45Q61 33 77 103Q140 73 171 155Q265 114 301 210Q372 169 440 219Q487 129 574 195Q645 90 687 171Q723 100 810 124Q803 61 896 70Q937 0 1000 29V300H0Z"/>
+        <path fill="currentColor" opacity=".64" d="M0 155Q50 131 92 187Q182 160 197 221Q268 189 321 263Q380 211 472 250Q583 196 677 229Q716 116 808 205Q865 123 910 158Q941 94 1000 121V300H0Z"/>
+      </svg>
+    </div>
+    <div class="hb-top">
+      <svg class="hb-mascot" viewBox="0 0 100 79" aria-hidden="true" stroke="#385e91" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+        <path fill="#fffdfb" d="M16 37Q13 31 19 9Q21 2 40 18Q56 14 65 18Q85 2 86 12L87 36Q103 69 51 68Q-1 68 16 37Z"/>
+        <path fill="#ffb0bf" stroke="none" d="M22 26L24 14L33 21ZM72 21L81 14L81 27Z"/>
+        <path fill="none" stroke-width="4" d="M36 36v4m30-4v4"/><path fill="none" d="M44 45q3 5 7 0q4 5 7 0"/>
+        <path stroke="#ffa6b4" stroke-width="5" d="M26 45h6m38 0h6"/>
+        <path fill="#96e5fe" d="M10 55Q52 69 90 54L86 64Q50 80 14 65Z"/>
+        <path fill="#fff" d="M19 62Q14 48 27 51Q36 53 30 64Q24 68 19 62ZM70 62Q66 50 77 50Q87 51 82 62Q77 68 70 62Z"/>
+        <path fill="#ffde73" stroke="#bd8137" stroke-width="1.6" d="M75 6l4 6 7 1-5 5 1 7-7-3-6 3 1-7-5-5 7-1z"/>
+      </svg>
+      <div><div class="hb-title">爱好泡泡</div><div class="hb-hint" title="同一浏览器按香港时间每天零点重置">点开看看，或拖进心愿单。<wbr>每人每天每颗限一次。</div></div>
+      <button type="button" class="hb-primary hb-shake"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><g transform="rotate(-18 12 12)"><rect x="4" y="5" width="15" height="15" rx="4"/><path stroke-width="3" stroke-linecap="round" d="M8 9h.01M15 16h.01M11.5 12.5h.01"/></g><path d="M17 1q4 0 5 4M1 16q0 4 4 6"/></svg>摇一摇</button>
+    </div>
+    <div class="hb-field" role="group" aria-label="我的爱好"></div>
+    <div class="hb-bag">
+      <svg class="hb-pouch" viewBox="0 0 80 78" aria-hidden="true" stroke="#975577" stroke-width="2.3" stroke-linejoin="round">
+        <path fill="#ffaaca" d="M27 23L16 7Q22 1 33 8Q41 -1 48 8Q62 1 65 9L54 24Q91 66 56 71Q41 76 21 71Q-9 65 27 23Z"/>
+        <path fill="#ffdaec" stroke="none" d="M34 27Q9 61 23 66Q54 74 65 58Q57 62 61 45Q43 26 34 27Z"/>
+        <path fill="#ffefab" d="M25 20Q41 23 55 20Q60 24 55 27Q39 30 25 27Q19 24 25 20Z"/>
+        <path fill="#fff5f8" d="M40 44C24 32 22 52 40 60C58 52 56 32 40 44Z"/>
+        <path fill="none" d="M53 24Q72 7 72 22Q71 31 53 24Q74 29 69 39Q61 45 53 24Z"/>
+      </svg>
+      <div><div class="hb-label">替猫猫许愿</div><div class="hb-count"></div></div>
+      <div class="hb-pocket" aria-live="polite"></div>
+      <div class="hb-sign">
+        <label class="hb-nick">昵称<input type="text" maxlength="16" autocomplete="off" spellcheck="false" aria-describedby="hb-notice" title="可以改昵称，留空就用今天的随机昵称"></label>
+        <button type="button" class="hb-primary hb-submit" disabled aria-describedby="hb-reward hb-notice">许个愿</button>
+      </div>
+      <div class="hb-disclosure"><div><strong id="hb-reward">提交后，选中的泡泡愿望值各 +1。</strong><span id="hb-notice">昵称、时间和泡泡会公开展示。</span></div>
+        <button type="button" class="hb-trace" aria-haspopup="dialog"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg>心愿足迹</button>
+      </div>
+    </div>
+  </div>
+  <div class="hb-foot"><span>一起来把心愿泡泡养大吧！</span><span class="hb-status" role="status"></span><button type="button" class="hb-link hb-retry" hidden>重新读取</button></div>
+  <dialog class="hb-info" aria-labelledby="hb-name">
+    <button type="button" aria-label="关闭" class="hb-x">×</button>
+    <div class="hb-caption hb-kicker"></div><div class="hb-emblem"></div>
+    <div class="hb-title" id="hb-name"></div><div class="hb-detail"></div>
+    <div class="hb-caption hb-total"></div>
+    <div class="hb-actions"><button type="button" class="hb-link hb-again">再摇一次</button><button type="button" class="hb-primary hb-choose"></button></div>
+  </dialog>
+  <dialog class="hb-history" aria-labelledby="hb-log-title">
+    <button type="button" aria-label="关闭心愿足迹" class="hb-x">×</button>
+    <div class="hb-title" id="hb-log-title">心愿足迹</div>
+    <div class="hb-caption">大家许过的愿 · 香港时间</div>
+    <div class="hb-entries" tabindex="0">
+      <div class="hb-records" aria-live="polite"></div>
+      <button type="button" class="hb-link hb-more" hidden>加载更多</button>
+    </div>
+  </dialog>
+</hobby-bubbles>
+<script>
+(() => {
+  // IDs are permanent, even if the display names or their order change.
+  const hobbies = [
+    ['makeup','化妆',333,'最近喜欢研究日系妆！向女声优女地偶学化妆——','M10 16h12v13H10zM12 16V8l8-5v13M10 20h12M25 8h5m-2-3v6M2 13h5M4.5 10v6'],
+    ['drums','练架子鼓',206,'组少女乐队到底是什么感觉！我将拿起女神姐姐送的鼓棒～','M3 14q13-6 26 0v10q-13 7-26 0zM3 14q13 6 26 0M6 16l5 11 5-10 5 10 5-11M2 4l11 7M30 3l-11 8'],
+    ['doll-dress','做娃衣',270,'希望毕业后能买缝纫机放在小屋，注意要做好防护哦！','M12 4q4 7 8 0l8 5-4 6-3-2-1 3 7 12H5l7-12-1-3-3 2-4-6zM12 16h8M16 17v5M11 24l-1 2m11-2 1 2'],
+    ['tea','喝奶茶',25,' 买买买！抹茶、果茶、奶盖、橙子、草莓、宝珠奶酪，或是黑糖珍珠牛奶。','M6 10h20l-3 19H9zM4 10V7h24v3zM16 7l4-5h4M9 16q4-3 7 0t8 0M13 21h.5m6 2h.5M15 26h.5'],
+    ['draw','画画',165,'记得拿起平板打开画世界Pro（懒得画画就去约小零食稿吧x','M16 3C1 3-2 24 12 28Q22 31 19 23Q17 18 24 19C34 20 29 3 16 3ZM8 16a1.5 1.5 0 1 0 0 .1M12 10a1.5 1.5 0 1 0 0 .1M19 9a1.5 1.5 0 1 0 0 .1M24 14a1.5 1.5 0 1 0 0 .1'],
+    ['cos','出cos',346,'单纯喜欢自己动手的每个过程～ 还可以和姐姐们一起玩！','M6 6l10 8L26 6l3 12-13 10L3 18zM8 14q2 5 6 4M24 14q-2 5-6 4M16 2v6m-3-3h6'],
+    ['anime','看番',217,'今天打算看什么呢～ 去B站看看收藏已久的经典老番吧！或是问问朋友们的推荐。','M4 9h24v17H4zM10 3l6 6 6-6M8 26v3m16-3v3M13 13v9l8-5z'],
+    ['wig','做假发',184,'向关注已久的女神们学习！对着角色图一点一点扣细节。','M4 27L5 14C5 0 27 0 27 14l1 13-6-2 1-10-7-6-7 8 1 8zM10 20q6 9 12 0M16 4l-4 8'],
+    ['photo','拍妹妹',338,'拍妹妹到底是什么感觉ww 想去漫展抓人。','M3 10h7l2-4h8l2 4h7v16H3zM22 18a6 6 0 1 1-12 0 6 6 0 1 1 12 0M25 13h1'],
+    ['japanese','学日语',43,'今天从哪里开始呢。周业繁，课本，多邻国，还是短视频？','M4 7h16M12 3v4m4 0C15 15 9 20 3 22M7 11q3 6 9 9M16 28l6-15 6 15M18 23h8'],
+    ['dance','学宅舞',246,'找个舞房，活动活动手脚吧！学学喜欢的曲子，就可以和姐姐妹妹们一起跳舞了～','M7 4h7v10l5 5 9 3v5H5Q3 24 7 16zM6 17q6 4 11 0M5 23h21M20 8h9m-4-5v10'],
+    ['bake','烘焙甜点',16,'巴斯克、提拉米苏... 都好好吃！先去准备必需的材料吧～','M7 17h18l-3 12H10zM7 17q-6-6 2-8Q9 4 16 6Q25 4 24 11q7 1 1 6M14 6q2-7 5-2M13 21l1 5m5-5-1 5'],
+    ['maimai','舞萌',198,'走走走。立马带手套、带耳机、带卡出门。','M29 16a13 13 0 1 1-26 0 13 13 0 1 1 26 0M24 16a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 3v5m0 16v5M3 16h5m16 0h5M13 16l2 2 4-5'],
+    ['yuri','看百合',313,'今天看动画，漫画还是电影呢？感觉有很多收藏已久却一直没看完的！','M16 11Q9 5 3 9v17q7-3 13 1 6-4 13-1V9q-6-4-13 2zM16 11v16M9 14q-5-3-3 2l3 3 3-3q2-5-3-2M20 15l6-2m-6 7 6-2'],
+    ['model','学建模',213,'可以给娃娃创作脸蛋，头壳，小配件耶！最近有没有什么想法呢！','M16 2l13 7v14l-13 7-13-7V9zM3 9l13 7 13-7M16 16v14M10 6l13 7v13'],
+    ['date-sis','找姐姐约会',356,'嘿嘿！！！今天有没有姐姐愿意和我出去玩呀，去逛街、吃饭、聊天，好幸福ww','M3 8h26v21H3zM3 13h26M10 4v6m12-6v6M16 18q-7-4-5 2l5 5 5-5q2-6-5-2'],
+    ['eyes','做娃眼',176,'树脂眼、水贴眼、压眼、眼片、金属眼… 各有各的好处。','M2 16Q16-4 30 16Q16 36 2 16ZM23 16a7 7 0 1 1-14 0 7 7 0 1 1 14 0M16 12v8m-4-4h8'],
+    ['sing','学唱歌',268,'大胆唱吧，从最近经常听的歌开始。','M19 17a7 7 0 1 0-5-5L3 25l4 4zM13 6l12 12M5 27l-2 2M11 15l5 5'],
+    ['maid','去仆咖',333,'今天去哪一家好呢～ 准备好画个妆和女仆一起合影吧！','M4 12h20v6A10 9 0 0 1 4 18zM24 14q10-2 4 6l-5 1M3 28h25M10 9Q6 6 11 3m6 6q-4-3 1-6M14 17q-5-3-3 1l3 3 3-3q2-4-3-1'],
+    ['sleep','睡大觉',225,'把闹钟关掉，手机翻个面，被子裹起来。晚安宝贝','M14 4C-3 8 3 32 21 28Q28 26 29 19Q11 24 14 4ZM19 5h7l-7 8h7'],
+    ['doll-photo','拍娃娃',31,'白棚、黑棚、渐变棚、木板、托盘、波点布、亚麻布、迪士尼... 锻炼拍照技术和审美、装修漂亮的小红书主页吧！','M9 8C4 0-2 12 5 14Q0 29 16 29Q32 29 27 14C34 12 28 0 23 8Q16 5 9 8ZM10 16v1m12-1v1M13 21l3 2 3-2z'],
+    ['idol','看地偶',285,'这周有没有活动呢，走走走！找找喜欢的小偶像～','M6 16L16 3l7 5-10 13zM7 17L2 26l4 3 6-9M22 17h8m-4-4v8M5 5v6M2 8h6'],
+    ['taiko','太鼓',6,'立马出勤哦耶，带好鼓棒和机厅卡，可以带着护指绷带哦。','M16 5h4a11 11 0 0 1 0 22h-4M25 16a11 11 0 1 1-22 0 11 11 0 1 1 22 0M9 13v2m10-2v2M10 19q4 6 8 0'],
+    ['doll-face','画娃头',194,'这次一定会有进步呢，耐心慢慢来，先准备好丙烯、拉线笔、色粉、消光罩光、参考图、台灯、bgm吧。','M21 6Q5 0 4 16Q6 33 22 26Q26 23 26 18M9 14q2 3 4 0m4 0q2 3 4 0M13 21h4M17 12L27 2l3 3-10 9z'],
+    ['dress','买裙子',345,'水色最可爱了！去煤炉翻翻 MerryJenny，找找Lolita、蕾服、运动服。','M11 4h10l2 7 6 15Q16 31 3 26l6-15zM9 11h14M14 14l-3 12m7-12 3 12M12 7h8'],
+    ['date','和女孩约会',159,'嘿嘿！！！今天有没有姐姐愿意和我出去玩呀，去逛街、吃饭、聊天，好幸福ww','M16 12C9 2 1 8 4 16Q6 21 16 28Q29 19 28 12C27 5 20 5 16 12ZM23 4v7m-4-3h8']
+  ];
+  if (customElements.get('hobby-bubbles')) return;
+  customElements.define('hobby-bubbles', class extends HTMLElement {
+    connectedCallback() {
+      // On PJAX navigation the element may be upgraded before its children are parsed.
+      this.timer = setTimeout(() => this.start());
+    }
+    disconnectedCallback() {
+      clearTimeout(this.timer);
+      this.stop?.();
+    }
+    start() {
+      const find = selector => this.querySelector(selector);
+      const field = find('.hb-field'), pocket = find('.hb-pocket'), bag = find('.hb-bag');
+      const dialog = find('.hb-info'), choose = find('.hb-choose'), shake = find('.hb-shake');
+      const status = find('.hb-status'), retry = find('.hb-retry');
+      const origin = this.dataset.origin;
+      const submit=find('.hb-submit'), history=find('.hb-history'), entries=find('.hb-entries');
+      const demoKey='cottage.wishes.preview.v2';
+      const draftKey='cottage.wishes.draft';
+      const draft=new Set();
+      const nickname=find('.hb-nick input');
+      // The placeholder is also the submitted fallback. Never prefill a previous custom name.
+      function defaultName(date) {
+        const key='cottage.wishes.nickname';
+        try {
+          const saved=JSON.parse(localStorage.getItem(key));
+          if (saved?.day===date && typeof saved.name==='string' && /^[一-龥]{4}\d{3}$/.test(saved.name)) return saved.name;
+        } catch {}
+        const colors=['薄荷','蜜桃','青柠','星空','海盐','奶油','琥珀','月光'];
+        const animals=['小猫','海豹','小鹿','水母','白鲸','小兔','海獭','企鹅'];
+        const pick=list=>list[Math.floor(Math.random()*list.length)];
+        const name=pick(colors)+pick(animals)+String(Math.floor(Math.random()*1000)).padStart(3,'0');
+        try {localStorage.setItem(key,JSON.stringify({day:date,name}));} catch {}
+        return name;
+      }
+      function submittedName() {
+        const name=nickname.value.replace(/[\p{Cc}\p{Cs}\p{Zl}\p{Zp}\p{Bidi_Control}]/gu,'').trim();
+        return /[\p{L}\p{N}\p{P}\p{S}]/u.test(name) ? name : nickname.placeholder;
+      }
+      nickname.onblur=()=>{if (!nickname.value.trim()) nickname.value='';};
+      if (!origin) find('#hb-notice').textContent='本地预览，足迹只保存在本机。';
+      const visitorKey = 'cottage.wishes.today';
+      // Create a separate, daily random id only when someone first contributes.
+      function visitor(date,create) {
+        try {
+          const [saved,id] = (localStorage.getItem(visitorKey)||'').split(':');
+          if (date===saved && /^[a-f0-9]{32}$/.test(id)) return id;
+          if (create) {
+            const fresh=crypto.randomUUID().replace(/-/g,'');
+            localStorage.setItem(visitorKey,date+':'+fresh);
+            return fresh;
+          }
+        } catch { if (create) throw Error('Storage unavailable'); }
+      }
+      const day = () => new Date(Date.now()+28800000).toISOString().slice(0,10);
+      const quiet = matchMedia('(prefers-reduced-motion: reduce)');
+      let current, drag, stopped = false, rolling = false, busy = false, ready = false, timer;
+      let state = {day:day(), today:[], counts:{}};
+      nickname.placeholder=defaultName(state.day);
+      // A tab-local draft survives reloads without publishing tentative choices.
+      try {
+        const saved=JSON.parse(sessionStorage.getItem(draftKey));
+        if (saved?.day===state.day) for (const [id] of hobbies) if (saved.items.includes(id)) draft.add(id);
+      } catch {}
+      function saveDraft() {
+        try {
+          if (draft.size) sessionStorage.setItem(draftKey,JSON.stringify({day:state.day,items:[...draft]}));
+          else sessionStorage.removeItem(draftKey);
+        } catch {}
+      }
+      const balls = hobbies.map(([id,name,hue,description,path],i) => {
+        const ball = document.createElement('button');
+        ball.type = 'button';
+        ball.className = 'hb-ball';
+        ball.dataset.id = id;
+        ball.style.setProperty('--h',hue);
+        ball.style.setProperty('--period', (2.3 + (i*7%11)*.19)+'s');
+        ball.style.setProperty('--delay', -(i*3.1)+'s');
+        ball.innerHTML = `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="${path}"/></svg><span>${name}</span>`;
+        ball.onclick = () => {
+          if (rolling) return;
+          open(i,false);
+        };
+        field.append(ball);
+        return ball;
+      });
+      for (let i=0;i<23;i++) {
+        const star = document.createElement('span');
+        star.className = 'hb-star'; star.textContent = i%3 ? '✦' : '✧';
+        star.style.cssText = `left:${(i*37+5)%97}%;top:${16+(i*71+7)%76}%;font-size:${11+i%5*4}px`;
+        find('.hb-sky').append(star);
+      }
+      // Stagger the shorter rows so bubbles sit in the gaps above and below.
+      function layout() {
+        const width = field.clientWidth;
+        if (!width) return;
+        const rows = width>=735 ? [7,6,7,6] : width>=550 ? [5,5,6,5,5] : width>=430 ? [5,4,4,5,4,4] : width>=310 ? [4,3,4,4,3,4,4] : [3,3,3,3,2,3,3,3,3];
+        const step = Math.min(141,width/Math.max(...rows));
+        const rise = step*.97;
+        field.style.height = (rise*(rows.length-1)+step+10)+'px';
+        const scale = Math.log1p(Math.max(10,...Object.values(state.counts)));
+        let i=0;
+        rows.forEach((length,row) => {
+          for (let col=0;col<length;col++,i++) {
+            const b=balls[i], [id,name]=hobbies[i];
+            const level = Math.log1p(state.counts[id]||0)/scale;
+            const ratio = Math.max(name.length>4 ? .84 : 0, [.76,.84,.72,.82,.8,.74,.85][(i*3+row)%7]);
+            const size = Math.round(step*(ratio+(.93-ratio)*level));
+            const jitter = step*(.045-level*.04);
+            const wave = width>=735 ? Math.sin(i*1.91)*step*.066*(1-level) : 0;
+            b.style.setProperty('--x',`${width/2+(col-(length-1)/2)*step+Math.sin(i*17)*jitter}px`);
+            b.style.setProperty('--y',`${5+step/2+rise*row+Math.cos(i*3)*jitter+wave}px`);
+            b.style.setProperty('--diam',size+'px');
+            b.style.setProperty('--label', Math.min(16, size*.215, (size*.87)/name.length)+'px');
+            b.style.setProperty('--level',level);
+            b.style.setProperty('--core', (97-level*14)+'%');
+            b.style.setProperty('--rim',(84-level*22)+'%');
+          }
+        });
+      }
+      function updateDialog() {
+        if (current == null) return;
+        const id=hobbies[current][0], done=state.today.includes(id);
+        choose.textContent = done ? '今天许过啦' : draft.has(id) ? '移出心愿单' : '加入心愿单';
+        choose.disabled = busy || !ready || done;
+        const n = state.counts[id]||0;
+        find('.hb-total').textContent = !ready ? status.textContent : `♥ 愿望值 ${n.toLocaleString('zh-CN')}`;
+      }
+      function open(i,random) {
+        current = i;
+        const [,name,hue,description] = hobbies[i];
+        find('#hb-name').textContent = name;
+        find('.hb-kicker').textContent = random ? '抽到了！今天就去……' : `爱好 ${String(i+1).padStart(2,'0')} / ${hobbies.length}`;
+        find('.hb-detail').textContent = description;
+        find('.hb-emblem').style.setProperty('--h',hue);
+        find('.hb-emblem').replaceChildren(balls[i].firstElementChild.cloneNode(true));
+        updateDialog();
+        dialog.showModal();
+      }
+      function paint() {
+        pocket.replaceChildren();
+        balls.forEach((b,i) => {
+          const [id,name,hue] = hobbies[i], picked = draft.has(id), done=state.today.includes(id);
+          b.classList.toggle('hb-draft',picked);
+          b.setAttribute('aria-label',name+(done ? '，今天已许愿' : picked ? '，在心愿单里' : ''));
+          b.setAttribute('aria-pressed',String(picked || done));
+          b.title = ready ? `${name} · 愿望值 ${state.counts[id]||0}` : name;
+          if (!picked) return;
+          const chip = document.createElement('button');
+          chip.type='button'; chip.className='hb-chip'; chip.style.setProperty('--h',hue);
+          chip.disabled=busy; chip.textContent=name+' ×'; chip.setAttribute('aria-label','移出心愿单：'+name);
+          chip.onclick = () => save(id,false);
+          pocket.append(chip);
+        });
+        find('.hb-count').textContent = draft.size ? `选了 ${draft.size} 颗` : `今天已许 ${state.today.length} 颗`;
+        if (!draft.size) pocket.textContent = state.today.length===hobbies.length ? '全都许过啦，明天见！' : '今天想让猫猫做什么呀？';
+        submit.disabled=!draft.size || !ready || busy;
+        layout(); updateDialog();
+      }
+      function demo(date,options) {
+        const data=JSON.parse(localStorage.getItem(demoKey)) || {counts:{},history:[]};
+        if (data.day!==date) { data.day=date; data.today=[]; }
+        if (options.history) {
+          // Count from the oldest end so a new wish doesn't shift later pages.
+          const remaining=options.before ?? data.history.length, start=data.history.length-remaining;
+          return {history:data.history.slice(start,start+50),next:remaining>50 ? remaining-50 : null};
+        }
+        const items=(options.items||[]).filter(id=>!data.today.includes(id));
+        if (items.length) {
+          data.today.push(...items);
+          for (const id of items) data.counts[id]=(data.counts[id]||0)+1;
+          data.history.unshift({alias:options.alias,time:Date.now(),items});
+          localStorage.setItem(demoKey,JSON.stringify(data));
+        }
+        return {day:date,counts:data.counts,today:data.today,added:items.length};
+      }
+      async function request(date,options={}) {
+        if (!origin) return demo(date,options);
+        const response=await fetch(origin+'/wishes',{
+          method:'POST',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',
+          headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(12000),
+          body:JSON.stringify({day:date,visitor:options.history ? undefined : visitor(date,!!options.items),...options})
+        });
+        if (!response.ok) throw Error('Sync failed');
+        return response.json();
+      }
+      async function sync(send=false) {
+        if (busy || (send && (!ready || !draft.size))) return;
+        const date=day(), changed=date!==state.day;
+        if (changed) send=false;
+        busy=true;
+        nickname.readOnly=send;
+        status.textContent=send ? '许愿中…' : '读取中…';
+        paint();
+        try {
+          const result=await request(date,send ? {items:[...draft],alias:submittedName()} : {});
+          if (stopped) return;
+          state=result;
+          if (changed) {
+            draft.clear();
+            nickname.placeholder=defaultName(state.day);
+          }
+          if (send || changed) nickname.value='';
+          for (const id of state.today) draft.delete(id);
+          saveDraft();
+          ready=true;
+          status.textContent=changed ? '新的一天啦，再挑几颗吧' : send ?
+            (state.added ? `许愿成功！${state.added} 颗泡泡的愿望值各 +1` : '这几颗今天已经许过啦') :
+            '点心愿单里的 × 可以移除泡泡';
+          if (send && origin) {
+            try {localStorage.setItem('cottage.wishes.refresh',String(Date.now()));} catch {}
+          }
+        } catch (error) {
+          ready=false;
+          status.textContent=!origin || error.message==='Storage unavailable' ? '请允许浏览器存储后再试' :
+            draft.size ? '心愿单还在，重新读取后可核对提交结果' : '没连上愿望池，仍可摇一摇';
+        } finally {
+          nickname.readOnly=false;
+          busy=false; retry.hidden=ready; paint();
+        }
+      }
+      function save(id,picked) {
+        if (busy || state.today.includes(id) || (picked && !ready)) return;
+        if (day()!==state.day) {sync();return;}
+        if (picked) draft.add(id); else draft.delete(id);
+        saveDraft(); paint();
+        if (ready) status.textContent=draft.size ? '选好啦？点「许个愿」送给猫猫吧～' : '再挑一颗试试？';
+        if (!quiet.matches) bag.animate([{scale:1},{scale:1.04},{scale:1}],{duration:320});
+      }
+      submit.onclick=()=>sync(true);
+      const records=find('.hb-records'), more=find('.hb-more');
+      let historyRead=0;
+      async function loadHistory(before) {
+        const read=++historyRead;
+        more.disabled=true;
+        more.textContent='读取中…';
+        try {
+          const {history:rows,next}=await request(day(),{history:true,before});
+          if (read!==historyRead) return;
+          if (!before) records.textContent=rows.length ? '' : '还没有足迹，来许下第一颗愿望吧～';
+          for (const {alias,time,items} of rows) {
+            const row=document.createElement('div'), name=document.createElement('strong');
+            const when=document.createElement('time'), list=document.createElement('div');
+            row.className='hb-entry'; name.dir='auto'; name.textContent=alias;
+            when.dateTime=new Date(time).toISOString();
+            when.textContent=new Date(time+28800000).toISOString().slice(0,16).replace('T',' ');
+            for (const id of items) {
+              const item=hobbies.find(h=>h[0]===id);
+              if (!item) continue;
+              const tag=document.createElement('span');
+              tag.className='hb-chip'; tag.style.setProperty('--h',item[2]);tag.textContent=item[1];
+              list.append(tag);
+            }
+            row.append(name,when,list); records.append(row);
+          }
+          more.hidden=!next;
+          more.textContent='加载更多';
+          more.onclick=()=>loadHistory(next);
+        } catch {
+          if (read!==historyRead) return;
+          if (!before) records.textContent='暂时读不到足迹。';
+          more.hidden=false;
+          more.textContent='重新加载';
+          more.onclick=()=>loadHistory(before);
+        } finally {
+          if (read===historyRead) more.disabled=false;
+        }
+      }
+      find('.hb-trace').onclick=()=>{
+        records.textContent='正在翻看心愿足迹…';
+        more.hidden=true;
+        history.showModal();
+        entries.scrollTop=0;
+        loadHistory();
+      };
+      function roll() {
+        if (rolling || drag) return;
+        rolling = true; shake.disabled = true;
+        const candidates = hobbies.map((_,i)=>i).filter(i=>i!==current);
+        const next = candidates[Math.floor(Math.random()*candidates.length)];
+        if (!quiet.matches) balls.forEach((b,i) => {
+          const sign = i%2 ? -1 : 1;
+          b.animate([{}, {transform:`translate(${sign*10}px,-12px) rotate(12deg)`},
+            {transform:`translate(${-sign*12}px,8px) rotate(-12deg)`},
+            {transform:`translate(${sign*5}px,-5px) rotate(5deg)`},{}],{duration:520,delay:i%5*29});
+        });
+        timer=setTimeout(()=>{ rolling=false;shake.disabled=false; open(next,true); },quiet.matches ? 0 : 680);
+      }
+      shake.onclick=roll;
+      find('.hb-again').onclick=()=>{ dialog.close();roll(); };
+      for (const modal of [dialog,history]) {
+        modal.querySelector('.hb-x').onclick=()=>modal.close();
+        modal.onclick=e=>{if(e.target===modal && !inside(modal,e)) modal.close();};
+      }
+      choose.onclick=()=>{ const id=hobbies[current][0]; dialog.close();save(id,!draft.has(id)); };
+      retry.onclick=()=>sync();
+      function inside(el,e) {
+        const r=el.getBoundingClientRect();
+        return e.clientX>=r.left && e.clientX<=r.right && e.clientY>=r.top && e.clientY<=r.bottom;
+      }
+      field.onpointerdown=e=>{
+        const ball=e.target.closest('.hb-ball');
+        if (!ball || drag || rolling || e.button!==0 || !e.isPrimary) return;
+        ball.setPointerCapture(e.pointerId);
+        drag={ball,x:e.clientX,y:e.clientY,pointer:e.pointerId};
+      };
+      field.onpointermove=e=>{
+        if (!drag || drag.pointer!==e.pointerId) return;
+        const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+        if (!drag.moved && Math.hypot(dx,dy)<8) return;
+        drag.moved=true;
+        drag.ball.classList.add('hb-moving');
+        drag.ball.style.transform=`translate(${dx}px,${dy}px)`;
+        bag.classList.toggle('hb-over',inside(bag,e));
+      };
+      function finish(e) {
+        if (!drag || drag.pointer!==e.pointerId) return;
+        const {ball,moved}=drag;
+        drag=null;
+        ball.classList.remove('hb-moving');ball.style.removeProperty('transform');
+        bag.classList.remove('hb-over');
+        if (!moved) return;
+        if (e.type==='pointerup') {
+          // Ignore only the synthetic click directly following a drag.
+          const cancel = ev=>{ev.preventDefault();ev.stopImmediatePropagation();};
+          ball.addEventListener('click',cancel,{capture:true,once:true});
+          setTimeout(()=>ball.removeEventListener('click',cancel,true),0);
+          if (inside(bag,e)) save(ball.dataset.id,true);
+        }
+      }
+      field.onpointerup=field.onpointercancel=field.onlostpointercapture=finish;
+      const resize = new ResizeObserver(layout); resize.observe(field);
+      const refresh = () => {if (!document.hidden && !busy && !stopped) sync();};
+      const tick = setInterval(()=>{if (ready && day()!==state.day) refresh();},30000);
+      const stored=e=>{if (!e.key || e.key===(origin ? 'cottage.wishes.refresh' : demoKey)) refresh();};
+      window.addEventListener('storage',stored);
+      document.addEventListener('visibilitychange',refresh);
+      this.stop=()=>{
+        stopped=true;
+        clearTimeout(timer);clearInterval(tick);resize.disconnect();
+        window.removeEventListener('storage',stored);
+        document.removeEventListener('visibilitychange',refresh);
+      };
+      paint();sync();
+    }
+  });
+})();
+</script>

@@ -32,11 +32,14 @@ layout: sidebar
       <span class="count">{{ site.posts | size }} 篇</span>
     </div>
     <ul class="post-rows">
-      {%- for post in site.posts %}
+      {%- assign pinned = site.posts | where: 'pinned', true %}
+      {%- assign recent = site.posts | where_exp: 'post', 'post.pinned != true' %}
+      {%- assign ordered = pinned | concat: recent %}
+      {%- for post in ordered %}
       <li class="post-row slim">
         <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m.%d' }}</time>
         <div class="post-row-main">
-          <a class="post-row-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          <a class="post-row-title" href="{{ post.url | relative_url }}">{% if post.pinned %}<span class="post-pin">置顶</span>{% endif %}{{ post.title }}</a>
           <p class="post-row-excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncate: 64 }}</p>
         </div>
       </li>
