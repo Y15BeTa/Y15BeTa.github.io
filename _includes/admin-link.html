@@ -1,0 +1,5 @@
+{% if site.visitor_endpoint %}
+<a class="admin-link" href="{{ site.visitor_endpoint | replace: '/view', '/admin/' | escape }}" target="_blank" rel="noopener noreferrer nofollow" title="访客统计后台（新窗口登录）">
+  <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="3" y="7" width="10" height="8" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2M8 10v2"/></svg>管理员入口
+</a>
+{% endif %}

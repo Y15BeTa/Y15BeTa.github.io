@@ -186,6 +186,9 @@ main.wrap{flex:1 0 auto; padding-top:52px; padding-bottom:64px}
 .has-sidebar .site-footer .wrap{width:min(1040px,100%)}
 .has-sidebar .site-footer .wrap{text-align:center}
 .footer-meta{margin:0 0 6px; font-size:11px; color:#9cb2c4; font-family:var(--mono); letter-spacing:.04em}
+:is(.footer-meta,.rail-links) .admin-link{display:inline-flex;align-items:center;gap:4px;margin-left:8px;min-height:24px;
+  font:12px/1.5 -apple-system,"PingFang SC",sans-serif;white-space:nowrap;vertical-align:middle;color:var(--ink-soft)}
+html[data-theme=y2k] .footer-meta .admin-link{color:inherit}
 .footer-note{margin:0 auto; font-size:10.5px; line-height:1.85; color:#a8bccb; max-width:46em}
 
 /* ── 时间线 ──────────────────────────────────────── */

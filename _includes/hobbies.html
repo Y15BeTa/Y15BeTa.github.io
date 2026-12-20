@@ -120,6 +120,45 @@
 }
 @container(max-width:415px){.hb-top{display:grid;grid-template-columns:auto 1fr auto}.hb-top>div{display:contents}.hb-hint{grid-column:1/-1;text-align:center}.hb .hb-shake{grid-row:1;grid-column:3}.hb-mascot{width:42px}.hb .hb-shake svg{display:none}}
 @container(max-width:305px){.hb-nick{padding:0 7px;gap:3px}.hb .hb-submit{padding-inline:10px}.hb-mascot{width:31px}.hb-top{gap:5px;padding-inline:8px}.hb .hb-shake{padding:8px 10px}.hb-title{font-size:15px}.hb-hint{font-size:11px}.hb-bag{gap:5px}.hb-pouch{width:30px}}
+/* Fit the whole desktop play area, leaving the article and the mobile layout scrollable. */
+@media(min-width:861px){
+ .main-col:has(.hb){padding:16px clamp(12px,2vw,30px) 24px}
+ .card.bag-column{max-width:1100px;margin-inline:auto}
+ html:not([data-theme=y2k]) .card:has(.hb){padding:14px clamp(12px,1.6vw,24px)}
+ .card:has(.hb) :is(.page-title,.post-title){font-size:22px;line-height:1.4;margin-bottom:0}
+ .card:has(.hb) .post-header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:8px;margin-bottom:8px}
+ .card.bag-column .lede,.post-content:has(.hb)>p{margin:6px 0;line-height:1.6;font-size:14px}
+ /* Keep the Y2K navigation and cat wordmark without the full-height landscape banner. */
+ html[data-theme=y2k] .layout-sidebar:has(.hb) .side{--strip:clamp(42px,7vh,74px);height:calc(var(--bar) + var(--strip))}
+ html[data-theme=y2k] .layout-sidebar:has(.hb) .side :is(.side-site,.side-links){top:calc(var(--bar) + var(--strip)*.5);transform:translateY(-50%)}
+ html[data-theme=y2k] .layout-sidebar:has(.hb) .side-site{left:max(4%,50% - 550px);font-size:calc(var(--strip)*.49)}
+ html[data-theme=y2k] .layout-sidebar:has(.hb) .side-links{left:auto;right:max(4%,50% - 550px)}
+ html[data-theme=y2k] .layout-sidebar:has(.hb) :is(.side-bio,.side-site span){display:none}
+ html[data-theme=y2k] .card:has(.hb) :is(.post-header,.page-title){display:flex;align-items:center;min-height:42px;padding:6px 18px;margin-bottom:8px}
+ html[data-theme=y2k] .card:has(.hb) .post-meta{padding-left:0}
+ .hb{margin:9px auto 0;font-size:14px}
+ .hb-top{padding:9px 18px 0;gap:10px}.hb-mascot{width:54px}.hb-top .hb-title{font-size:18px}
+ .hb .hb-world .hb-primary{font-size:14px;padding:8px 15px}.hb-shake svg{width:19px;height:19px}
+ .hb .hb-bag{position:relative;bottom:auto;width:96%;max-width:820px;margin:6px auto 10px;padding:9px 16px;gap:4px 10px}
+ .hb-pouch{width:39px}.hb-label{font-size:14px}.hb-pocket{padding:2px;height:42px;max-height:42px;gap:4px}
+ .hb-pocket .hb-chip{padding:4px 8px}.hb-nick{height:35px;width:165px}.hb .hb-nick input{font-size:14px}
+ .hb-disclosure{padding-top:3px}.hb-disclosure strong{display:inline;margin-right:6px}
+ .hb-foot{margin:5px 3px 0;font-size:12px}.hb-ball svg{height:calc(var(--diam)*.31)}
+ @container(max-width:700px){
+  .hb .hb-bag{grid-template-columns:auto auto minmax(0,1fr) auto;gap:4px 7px;padding-inline:12px}
+  .hb-sign{grid-column:auto;gap:6px}.hb-nick{width:147px;padding-inline:8px}.hb .hb-submit{padding-inline:10px}
+  .hb-pocket{font-size:12px}.hb-disclosure{font-size:11px}
+ }
+}
+@media(min-width:861px) and (max-height:639px){
+ .main-col:has(.hb){padding-top:6px}
+ .card:has(.hb) .post-header{margin-bottom:4px;padding-bottom:4px}
+ html[data-theme=y2k] .layout-sidebar:has(.hb) .side{--strip:34px}
+ html[data-theme=y2k] .card:has(.hb) :is(.post-header,.page-title){min-height:35px;padding-block:2px;margin-bottom:4px}
+ .hb{margin-top:4px}.hb-top{padding-top:5px}.hb-mascot{width:44px}
+ .hb-top>div{display:flex;gap:10px;align-items:center}.hb-hint{font-size:12px}
+ .hb .hb-bag{margin-block:4px 6px;padding-block:7px}
+}
 @media(prefers-reduced-motion:reduce){.hb .hb-ball,.hb *{transition:none;animation:none}}
 </style>
 <hobby-bubbles class="hb" data-origin="{{ site.hobby_origin | escape }}">
@@ -305,12 +344,25 @@
         find('.hb-sky').append(star);
       }
       // Stagger the shorter rows so bubbles sit in the gaps above and below.
+      const desktop = matchMedia('(min-width:861px)');
+      const foot = find('.hb-foot');
       function layout() {
         const width = field.clientWidth;
         if (!width) return;
-        const rows = width>=735 ? [7,6,7,6] : width>=550 ? [5,5,6,5,5] : width>=430 ? [5,4,4,5,4,4] : width>=310 ? [4,3,4,4,3,4,4] : [3,3,3,3,2,3,3,3,3];
-        const step = Math.min(141,width/Math.max(...rows));
-        const rise = step*.97;
+        // Measure the space left below the title, independent of current scroll position.
+        const compact = desktop.matches;
+        let available = Infinity;
+        if (compact) {
+          let top = 0;
+          for (let el=field;el;el=el.offsetParent) top += el.offsetTop;
+          available = window.innerHeight - top - bag.offsetHeight - foot.offsetHeight - 52;
+        }
+        const rows = compact && width>=690 && available<340 ? [9,8,9] :
+          (compact || width>=735) ? [7,6,7,6] : width>=550 ? [5,5,6,5,5] : width>=430 ? [5,4,4,5,4,4] : width>=310 ? [4,3,4,4,3,4,4] : [3,3,3,3,2,3,3,3,3];
+        const pitch = width/Math.max(...rows);
+        const step = compact ? Math.min(116,pitch,Math.max(76,(available-10)/(1+.95*(rows.length-1)))) : Math.min(141,pitch);
+        const spacing = compact ? Math.min(pitch,step*1.32) : step;
+        const rise = step*(compact ? .95 : .97);
         field.style.height = (rise*(rows.length-1)+step+10)+'px';
         const scale = Math.log1p(Math.max(10,...Object.values(state.counts)));
         let i=0;
@@ -318,14 +370,14 @@
           for (let col=0;col<length;col++,i++) {
             const b=balls[i], [id,name]=hobbies[i];
             const level = Math.log1p(state.counts[id]||0)/scale;
-            const ratio = Math.max(name.length>4 ? .84 : 0, [.76,.84,.72,.82,.8,.74,.85][(i*3+row)%7]);
+            const ratio = Math.max(name.length>4 ? (compact ? .9 : .84) : 0, [.76,.84,.72,.82,.8,.74,.85][(i*3+row)%7]);
             const size = Math.round(step*(ratio+(.93-ratio)*level));
-            const jitter = step*(.045-level*.04);
+            const jitter = step*((compact ? .03 : .045)*(1-level)+.005*level);
             const wave = width>=735 ? Math.sin(i*1.91)*step*.066*(1-level) : 0;
-            b.style.setProperty('--x',`${width/2+(col-(length-1)/2)*step+Math.sin(i*17)*jitter}px`);
+            b.style.setProperty('--x',`${width/2+(col-(length-1)/2)*spacing+Math.sin(i*17)*jitter}px`);
             b.style.setProperty('--y',`${5+step/2+rise*row+Math.cos(i*3)*jitter+wave}px`);
             b.style.setProperty('--diam',size+'px');
-            b.style.setProperty('--label', Math.min(16, size*.215, (size*.87)/name.length)+'px');
+            b.style.setProperty('--label', Math.min(compact ? 14 : 16, size*.215, size*(compact ? .81 : .87)/name.length)+'px');
             b.style.setProperty('--level',level);
             b.style.setProperty('--core', (97-level*14)+'%');
             b.style.setProperty('--rim',(84-level*22)+'%');
@@ -543,7 +595,9 @@
         }
       }
       field.onpointerup=field.onpointercancel=field.onlostpointercapture=finish;
-      const resize = new ResizeObserver(layout); resize.observe(field);
+      const resize = new ResizeObserver(layout);
+      for (const el of [field,bag,foot,find('.hb-top')]) resize.observe(el);
+      window.addEventListener('resize',layout);
       const refresh = () => {if (!document.hidden && !busy && !stopped) sync();};
       const tick = setInterval(()=>{if (ready && day()!==state.day) refresh();},30000);
       const stored=e=>{if (!e.key || e.key===(origin ? 'cottage.wishes.refresh' : demoKey)) refresh();};
@@ -552,6 +606,7 @@
       this.stop=()=>{
         stopped=true;
         clearTimeout(timer);clearInterval(tick);resize.disconnect();
+        window.removeEventListener('resize',layout);
         window.removeEventListener('storage',stored);
         document.removeEventListener('visibilitychange',refresh);
       };

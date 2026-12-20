@@ -1,6 +1,8 @@
 <footer class="site-footer">
   <div class="wrap">
-    <p class="footer-meta">© {{ site.time | date: '%Y' }} {{ site.author }}　·　用 Jekyll 手写，托管在 GitHub Pages　·　构建 {{ site.time | date: '%m-%d %H:%M' }}</p>
+    <p class="footer-meta">© {{ site.time | date: '%Y' }} {{ site.author }}　·　用 Jekyll 手写，托管在 GitHub Pages　·　构建 {{ site.time | date: '%m-%d %H:%M' }}
+      {% include admin-link.html %}
+    </p>
     {% if site.visitor_endpoint %}
     <p class="footer-note" id="visit-privacy" hidden>
       小屋用每日随机编号统计访问，按国家或地区、来源和设备汇总。统计库不保存原始 IP。
